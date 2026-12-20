@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Printer Showing Offline &amp; Laptop No Sound / Mic Not Working Fix Guide | PCFixIndia</title>
+  <meta name="description" content="Clear stuck Windows Print Spooler queues (HP, Canon, Epson, Brother) and fix missing speaker sound or dead Zoom/Meet microphones." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://pcfixindia.pages.dev/fix/printer-offline-no-sound-mic-fix/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PCFixIndia" />
+  <meta property="og:title" content="Printer Showing Offline &amp; Laptop No Sound / Mic Not Working Fix Guide | PCFixIndia" />
+  <meta property="og:description" content="Clear stuck Windows Print Spooler queues (HP, Canon, Epson, Brother) and fix missing speaker sound or dead Zoom/Meet microphones." />
+  <meta property="og:url" content="https://pcfixindia.pages.dev/fix/printer-offline-no-sound-mic-fix/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Printer Showing Offline & Laptop No Sound / Mic Not Working Fix Guide", "description": "Clear stuck Windows Print Spooler queues (HP, Canon, Epson, Brother) and fix missing speaker sound or dead Zoom/Meet microphones.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "PCFixIndia"}, "publisher": {"@type": "Organization", "name": "PCFixIndia"}, "mainEntityOfPage": "https://pcfixindia.pages.dev/fix/printer-offline-no-sound-mic-fix/"}, {"@type": "HowTo", "name": "Printer Showing Offline & Laptop No Sound / Mic Not Working Fix Guide", "description": "Clear stuck Windows Print Spooler queues (HP, Canon, Epson, Brother) and fix missing speaker sound or dead Zoom/Meet microphones.", "step": [{"@type": "HowToStep", "position": 1, "name": "Fix Stuck Print Queue & 'Printer Offline' Status", "text": "Stop the Spooler service, delete stuck spool files inside System32\\spool\\PRINTERS, and restart Spooler.", "url": "https://pcfixindia.pages.dev/fix/printer-offline-no-sound-mic-fix/#step-1"}, {"@type": "HowToStep", "position": 2, "name": "Fix Laptop No Sound (Speaker Output & Realtek Rollback)", "text": "Select the correct playback device on the taskbar and run Playing Audio troubleshooter or roll back Realtek Audio driver.", "url": "https://pcfixindia.pages.dev/fix/printer-offline-no-sound-mic-fix/#step-2"}, {"@type": "HowToStep", "position": 3, "name": "Fix Microphone Not Working in Chrome, Meet & Zoom", "text": "Enable Microphone access in Windows Privacy & security settings and test input volume in Sound settings.", "url": "https://pcfixindia.pages.dev/fix/printer-offline-no-sound-mic-fix/#step-3"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my Wi-Fi printer go offline every morning?", "acceptedAnswer": {"@type": "Answer", "text": "Home routers assign a new dynamic IP address to the printer overnight. Set a static/reserved IP for your printer inside your router settings, or plug via USB printer cable for daily reliability."}}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-badge">PF</span>
+        <span>PCFix<span class="brand-sub">India</span></span>
+      </a>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="/" class="">Home</a>
+        <a href="/all-guides/" class="">All Guides</a>
+        <a href="/category/speed-performance/" class="">Slow PC</a>
+        <a href="/category/wifi-network/" class="">Wi-Fi &amp; BT</a>
+        <a href="/category/errors-updates/" class="">BSOD &amp; Errors</a>
+        <a href="/category/hardware-battery/" class="">Battery &amp; Heat</a>
+        <a href="/about/" class="">About</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button">Dark</button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  
+  <div class="article-layout">
+    <article class="article-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo;
+        <a href="/category/peripherals-devices/">USB, Printer &amp; Audio</a> &rsaquo;
+        <span>Printer Offline &amp; Audio Fix</span>
+      </nav>
+      <h1>Printer Showing Offline &amp; Laptop No Sound / Mic Not Working Fix Guide</h1>
+      <div class="article-meta-bar">
+        <span>Updated: 2026-12-20</span>
+        <span>Works on: Windows 10 &amp; 11</span>
+        <span>Safety: Beginner Safe</span>
+        <span>Time: 5 min fix</span>
+      </div>
+      <p>Two everyday office &amp; WFH emergencies happen right before deadlines: your HP/Canon printer says &#x27;Offline&#x27; with 5 stuck pages, or nobody can hear you on a Google Meet / Zoom call.</p>
+
+      <div class="quick-box">
+        <h2>30-Second Quick Summary</h2>
+        <ul>
+          <li>Printer Offline: Uncheck 'Use Printer Offline' and clear C:\Windows\System32\spool\PRINTERS while Print Spooler is stopped.</li>
+        <li>No Sound: Click taskbar speaker icon -> Select sound output -> switch between Speakers (Realtek) and Headphones.</li>
+        <li>Mic Not Working: Check Settings -> Privacy & security -> Microphone and turn ON Let desktop apps access your microphone.</li>
+        </ul>
+      </div>
+
+      <section id="step-1" class="step-card"><h3><span class="step-num">1</span> Fix Stuck Print Queue &amp; &#x27;Printer Offline&#x27; Status</h3><ol><li>Go to <strong>Settings</strong> &rarr; <strong>Bluetooth &amp; devices</strong> &rarr; <strong>Printers &amp; scanners</strong> &rarr; click your printer &rarr; <strong>Open print queue</strong> and make sure <strong>Use Printer Offline</strong> is unchecked.</li><li>If documents stay stuck on <em>Deleting</em> forever, run this clean command in <strong>Administrator Command Prompt</strong>:</li></ol><div class="cmd-box"><code id="cmd-1">net stop spooler &amp;&amp; del /f /q %windir%\System32\spool\PRINTERS\* &amp;&amp; net start spooler</code><button class="copy-btn" type="button" data-copy="cmd-1">Copy</button></div></section><section id="step-2" class="step-card"><h3><span class="step-num">2</span> Fix Laptop No Sound (Speaker Output &amp; Realtek Rollback)</h3><ol><li>Click the <strong>Volume icon</strong> on the bottom-right taskbar, click the arrow next to the volume slider, and select <strong>Speakers (Realtek Audio)</strong> (sometimes Bluetooth/HDMI TV stays selected silently).</li><li>If audio broke after a Windows Update, open <strong>Device Manager</strong> &rarr; <strong>Sound, video and game controllers</strong> &rarr; right-click <strong>Realtek(R) Audio</strong> &rarr; <strong>Properties</strong> &rarr; <strong>Driver</strong> &rarr; <strong>Roll Back Driver</strong>.</li></ol></section><section id="step-3" class="step-card"><h3><span class="step-num">3</span> Fix Microphone Not Working in Chrome, Meet &amp; Zoom</h3><p>Windows blocks microphones globally by default for privacy:</p><ol><li>Open <strong>Settings</strong> &rarr; <strong>Privacy &amp; security</strong> &rarr; <strong>Microphone</strong>.</li><li>Ensure <strong>Microphone access</strong> and <strong>Let apps access your microphone</strong> are both <strong>On</strong>.</li><li>Check your laptop keyboard for a dedicated <strong>Mic Mute (F4 / F8)</strong> function key light that may be switched on!</li></ol></section>
+      <div class="callout callout-danger"><strong>When to Visit a Technician:</strong> If the taskbar speaker shows a red X saying &#x27;No Audio Output Device is Installed&#x27; even after installing drivers from HP/Dell/Lenovo support, the onboard audio codec chip or speaker ribbon may need servicing.</div>
+      <section id="faq" style="margin-top:1.75rem;"><h2>Frequently Asked Questions</h2><div class="faq-list"><details><summary>Why does my Wi-Fi printer go offline every morning?</summary><p>Home routers assign a new dynamic IP address to the printer overnight. Set a static/reserved IP for your printer inside your router settings, or plug via USB printer cable for daily reliability.</p></details></div></section>
+      
+      
+    </article>
+
+    <aside class="sidebar">
+      <div class="side-widget">
+        <h3>Jump to Steps</h3>
+        <ul class="toc-list">
+          <li><a href="#step-1">1. Fix Stuck Print Queue &amp; &#x27;Printer Offline&#x27; Status</a></li><li><a href="#step-2">2. Fix Laptop No Sound (Speaker Output &amp; Realtek Rollback)</a></li><li><a href="#step-3">3. Fix Microphone Not Working in Chrome, Meet &amp; Zoom</a></li><li><a href="#faq">Frequently Asked Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="side-widget">
+        <h3>Related PC Fixes</h3>
+        <ul class="toc-list">
+          <li><a href="/fix/usb-not-recognized-corrupted-pen-drive-fix/">&#x27;USB Device Not Recognized&#x27; or &#x27;Format Disk&#x27; Pen Drive Error Fix</a></li>
+<li><a href="/fix/laptop-hanging-slow-windows-10-11/">Laptop Hanging or Running Slow? 6 Safe Fixes for Windows 10 &amp; 11</a></li>
+<li><a href="/fix/wifi-connected-no-internet-windows/">Wi-Fi Connected But No Internet on Windows 11/10 (JioFiber, Airtel &amp; ACT Fix)</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <span class="brand-badge">PF</span>
+            <span>PCFix<span class="brand-sub">India</span></span>
+          </a>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.7rem 0 0;">
+            Simple, Safe Fixes for Everyday Windows &amp; Laptop Problems. Built to help Indian students, office users, and families solve everyday Windows 10/11 &amp; laptop issues safely without expensive service-center trips.
+          </p>
+        </div>
+        <div>
+          <h3 style="margin: 0 0 0.65rem; font-size: 1rem;">Popular Fixes</h3>
+          <ul class="footer-links">
+            <li><a href="/fix/laptop-hanging-slow-windows-10-11/">Slow Laptop &amp; Hanging Fix</a></li>
+            <li><a href="/fix/wifi-connected-no-internet-windows/">Wi-Fi Connected, No Internet</a></li>
+            <li><a href="/fix/blue-screen-bsod-fix-windows/">Blue Screen (BSOD) Recovery</a></li>
+            <li><a href="/fix/c-drive-full-free-space-windows/">C Drive Full Red Bar Fix</a></li>
+            <li><a href="/fix/laptop-overheating-shutting-down-fix/">Laptop Overheating Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin: 0 0 0.65rem; font-size: 1rem;">Trust &amp; Legal</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About Us</a></li>
+            <li><a href="/contact/">Contact Us</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/disclaimer/">Disclaimer &amp; Affiliate Disclosure</a></li>
+            <li><a href="/terms/">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 PCFixIndia. All rights reserved.</span>
+        <span>We only recommend genuine hardware or cables you actually need. Some links may earn a small affiliate commission at ₹0 extra cost to you.</span>
+      </div>
+    </div>
+  </footer>
+
+  
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

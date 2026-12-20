@@ -1,0 +1,48 @@
+{
+  "slug": "laptop-plugged-in-not-charging-battery-fix",
+  "priority": 6,
+  "category": "hardware-battery",
+  "title": "Laptop 'Plugged In, Not Charging' or Battery Draining Fast? Health Report & Fix",
+  "short_title": "Not Charging / Battery Drain",
+  "summary": "Check true laptop battery health in 10 seconds using Windows powercfg, reset ACPI battery drivers, and spot dangerous swollen batteries.",
+  "intro": "Seeing 'Plugged in, not charging' or watching your laptop drop from 80% to 0% in 15 minutes does not always mean the battery is dead. Brand battery-saver limits (80% cap), voltage fluctuations, or stuck ACPI drivers are frequent culprits.",
+  "os": "Windows 10 & 11",
+  "safety": "Beginner Safe",
+  "read_time": "4 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "battery",
+  "diag_label": "Battery / Not Charging",
+  "keywords": ["plugged in not charging", "battery draining fast", "powercfg batteryreport", "laptop battery health", "lenovo vantage 80 limit"],
+  "quick_fixes": [
+    "Check Lenovo Vantage, MyASUS, or HP Battery Care for an intentional 60%/80% Conservation Mode cap.",
+    "Run powercfg /batteryreport in Command Prompt to compare Design Capacity vs Full Charge Capacity.",
+    "Test another wall socket or surge-protected extension strip to rule out loose power pins."
+  ],
+  "steps": [
+    {
+      "title": "Check Brand Battery Conservation Mode (80% Stop Limit)",
+      "plain_text": "Open Lenovo Vantage, MyASUS, or Dell Power Manager to see if battery charge limit is set to 80%.",
+      "body_html": "<p>Many laptops stay stuck at <strong>60% or 80% — Plugged in, not charging</strong> on purpose because <em>Battery Conservation / Health Charging</em> mode is active to extend battery lifespan. Check <strong>Lenovo Vantage</strong>, <strong>MyASUS</strong>, or <strong>Dell Power Manager</strong> if yours stops cleanly at 60% or 80%.</p>"
+    },
+    {
+      "title": "Generate Official Windows Battery Health Report",
+      "plain_text": "Run powercfg /batteryreport in Command Prompt and open battery-report.html to check capacity wear.",
+      "body_html": "<p>Windows measures exact battery wear out of the box — no third-party app needed:</p><ol><li>Open <strong>Command Prompt</strong> (<kbd>Win</kbd>, type <code>cmd</code>).</li><li>Run the command below, then open the printed HTML file path in Chrome or Edge.</li><li>Compare <strong>DESIGN CAPACITY</strong> with <strong>FULL CHARGE CAPACITY</strong>. Below 50% means the battery cells have aged out.</li></ol>",
+      "command": "powercfg /batteryreport"
+    },
+    {
+      "title": "Reinstall Microsoft ACPI-Compliant Control Method Battery Driver",
+      "plain_text": "Uninstall Microsoft ACPI-Compliant Control Method Battery in Device Manager and reboot.",
+      "body_html": "<ol><li>Open <strong>Device Manager</strong> &rarr; expand <strong>Batteries</strong>.</li><li>Right-click <strong>Microsoft ACPI-Compliant Control Method Battery</strong> &rarr; <strong>Uninstall device</strong> (do NOT unplug charger).</li><li>Restart your laptop. Windows automatically reinstalls a clean driver and resets stuck percentage readings.</li></ol>"
+    }
+  ],
+  "when_to_visit_service_center": "If the laptop touchpad bulges upward, the keyboard lifts, or the laptop turns off the instant the charger moves, stop using it immediately — a swollen lithium-ion battery is a fire hazard and must be replaced.",
+  "faqs": [
+    {"q": "Should I keep my laptop plugged in all day while working?", "a": "Modern laptops automatically bypass the battery once charged to 100% (or 80% in Conservation Mode). Using a surge protector against Indian voltage spikes is far more important."},
+    {"q": "Can a duplicate local charger damage my laptop?", "a": "Cheap non-original adapters often deliver unstable voltage that damages the charging IC on the motherboard. Always prefer genuine OEM chargers."}
+  ],
+  "gear": [
+    {"name": "Belkin / APC Surge Protector Extension Strip", "reason": "Protects laptop adapters and routers from sudden Indian power spikes.", "url": "https://www.amazon.in/s?k=apc+surge+protector+extension"}
+  ]
+}

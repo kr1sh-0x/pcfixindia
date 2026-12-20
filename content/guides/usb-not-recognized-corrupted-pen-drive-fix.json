@@ -1,0 +1,44 @@
+{
+  "slug": "usb-not-recognized-corrupted-pen-drive-fix",
+  "priority": 11,
+  "category": "peripherals-devices",
+  "title": "'USB Device Not Recognized' or 'Format Disk' Pen Drive Error Fix",
+  "short_title": "USB & Pen Drive Repair",
+  "summary": "Fix dead USB ports, yellow warning triangles in Device Manager, and recover RAW corrupted pen drives using Windows CHKDSK without formatting.",
+  "intro": "Pulling a pen drive out suddenly or experiencing a power cut during file copy often corrupts the file system so Windows asks 'You need to format the disk before you can use it'. Do NOT click Format right away if your files are inside!",
+  "os": "Windows 10 & 11",
+  "safety": "Caution: Check Drive Letter",
+  "read_time": "4 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "usb",
+  "diag_label": "USB / Pen Drive Error",
+  "keywords": ["usb device not recognized", "you need to format disk", "corrupted pen drive repair", "chkdsk usb", "raw drive fix"],
+  "quick_fixes": [
+    "Test rear motherboard USB ports on desktops or another USB port on laptops first.",
+    "Run chkdsk E: /f (replace E: with your pen drive letter) to repair corrupted file tables WITHOUT erasing data.",
+    "Reinstall broken USB Host Controllers in Device Manager."
+  ],
+  "steps": [
+    {
+      "title": "Repair Corrupted Pen Drive Without Formatting (CHKDSK)",
+      "plain_text": "Identify the pen drive letter in This PC and run chkdsk <letter>: /f in Administrator Command Prompt.",
+      "body_html": "<p>First check <strong>This PC</strong> to note the exact drive letter of your pen drive (for example, <strong>E:</strong> or <strong>F:</strong> — <em>never</em> confuse it with C:). Open <strong>Command Prompt as Administrator</strong> and run:</p>",
+      "command": "chkdsk E: /f",
+      "warning": "Replace E: with your exact pen drive letter shown in This PC before pressing Enter."
+    },
+    {
+      "title": "Reset Faulty USB Controllers in Device Manager",
+      "plain_text": "In Device Manager under Universal Serial Bus controllers, uninstall any Unknown USB Device with a yellow icon and restart.",
+      "body_html": "<ol><li>Open <strong>Device Manager</strong> &rarr; expand <strong>Universal Serial Bus controllers</strong>.</li><li>Right-click any item showing <strong>Unknown USB Device</strong> or a yellow warning triangle &rarr; <strong>Uninstall device</strong>.</li><li>Restart Windows cleanly so fresh USB controller drivers reload.</li></ol>"
+    }
+  ],
+  "when_to_visit_service_center": "If a pen drive heats up intensely or shows '0 bytes' in Disk Management across two different computers, its NAND flash controller chip has physically failed — seek a professional data recovery specialist if files are critical.",
+  "faqs": [
+    {"q": "Why does my pen drive corrupt easily on a desktop PC?", "a": "Front panel USB ports on budget PC cabinets often have loose wiring and voltage drops. Always plug external hard disks and pen drives into the rear motherboard USB ports."},
+    {"q": "Should I format to FAT32, exFAT, or NTFS?", "a": "Choose NTFS for Windows-only backups (>4GB files), or exFAT if you plug the pen drive into MacBooks, Android phones (OTG), and Smart TVs."}
+  ],
+  "gear": [
+    {"name": "SanDisk Ultra Dual Drive 64GB USB 3.2 + Type-C", "reason": "Reliable replacement drive that works directly with both PCs and Android phones.", "url": "https://www.amazon.in/s?k=sandisk+ultra+dual+drive+64gb"}
+  ]
+}

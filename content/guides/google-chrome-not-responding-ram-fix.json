@@ -1,0 +1,41 @@
+{
+  "slug": "google-chrome-not-responding-ram-fix",
+  "priority": 10,
+  "category": "speed-performance",
+  "title": "Google Chrome Not Responding or Slow on 4GB/8GB RAM Laptops? Quick Fix",
+  "short_title": "Chrome Slow / Not Responding",
+  "summary": "Stop Chrome freezes during government portals, banking, WhatsApp Web, and YouTube by turning on Memory Saver and cleaning bad extensions.",
+  "intro": "On 4GB or 8GB RAM laptops commonly used across India, leaving 10+ Chrome tabs open (YouTube, WhatsApp Web, coaching portals, PDF viewers) rapidly exhausts RAM and freezes the whole browser.",
+  "os": "Windows 10 & 11",
+  "safety": "Beginner Safe",
+  "read_time": "3 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "keywords": ["chrome not responding", "chrome slow", "chrome eating ram", "shift esc chrome", "memory saver"],
+  "quick_fixes": [
+    "Press Shift + Esc inside Chrome to kill the single frozen tab without losing your other tabs.",
+    "Enable Chrome Memory Saver under Settings -> Performance so inactive tabs free up RAM.",
+    "Disable unused browser extensions and clear Cached images and files."
+  ],
+  "steps": [
+    {
+      "title": "Kill Frozen Tabs Instantly With Chrome Task Manager",
+      "plain_text": "Press Shift + Esc inside Chrome, select the tab using high CPU/RAM, and click End process.",
+      "body_html": "<p>Instead of closing the whole browser, click inside Chrome and press <kbd>Shift</kbd> + <kbd>Esc</kbd>. Select the frozen tab or extension using huge memory and click <strong>End process</strong>.</p>"
+    },
+    {
+      "title": "Turn On Chrome Memory Saver",
+      "plain_text": "Open Chrome Settings -> Performance and toggle Memory Saver ON.",
+      "body_html": "<ol><li>Open Chrome menu (<code>&#8942;</code>) &rarr; <strong>Settings</strong> &rarr; <strong>Performance</strong>.</li><li>Switch <strong>Memory Saver</strong> to <strong>On</strong> (Balanced). Chrome automatically puts background tabs to sleep and frees hundreds of megabytes of RAM.</li></ol>"
+    },
+    {
+      "title": "Remove Heavy Extensions & Toggle Graphics Acceleration",
+      "plain_text": "Visit chrome://extensions to remove unwanted toolbars/extensions and test toggling Hardware Acceleration if Chrome shows black pages.",
+      "body_html": "<p>Type <code>chrome://extensions</code> in the address bar and remove unrecognized PDF/coupon extensions. If Chrome videos flicker or turn black, go to <strong>Settings</strong> &rarr; <strong>System</strong> and toggle <strong>Use graphics acceleration when available</strong>.</p>",
+      "command": "chrome://extensions"
+    }
+  ],
+  "faqs": [
+    {"q": "Which browser uses less RAM on older 4GB RAM Windows laptops?", "a": "Microsoft Edge with Efficiency Mode enabled or Google Chrome with Memory Saver enabled both work well on 4GB RAM once heavy extensions are removed."}
+  ]
+}

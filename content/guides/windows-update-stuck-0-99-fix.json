@@ -1,0 +1,38 @@
+{
+  "slug": "windows-update-stuck-0-99-fix",
+  "priority": 9,
+  "category": "errors-updates",
+  "title": "Windows Update Stuck at 0%, 99%, or Downloading Forever? Clean Reset Fix",
+  "short_title": "Windows Update Stuck Fix",
+  "summary": "Unstick frozen Windows 10 & 11 updates safely by resetting the corrupted SoftwareDistribution download folder.",
+  "intro": "Interrupted downloads on mobile hotspots or slow connections often corrupt Windows Update cache files, trapping the progress bar at 0%, 20%, or 99% for hours.",
+  "os": "Windows 10 & 11",
+  "safety": "Beginner Safe",
+  "read_time": "4 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "keywords": ["windows update stuck", "windows update error", "softwaredistribution clear", "update 99 percent stuck"],
+  "quick_fixes": [
+    "Run the built-in Windows Update Troubleshooter in Settings -> System -> Troubleshoot.",
+    "Stop wuauserv and bits services, clear C:\\Windows\\SoftwareDistribution, and restart services.",
+    "Ensure C: drive has at least 15GB of free space before retrying cumulative updates."
+  ],
+  "steps": [
+    {
+      "title": "Run the Official Windows Update Troubleshooter",
+      "plain_text": "Open Settings -> System -> Troubleshoot -> Other troubleshooters -> Run Windows Update.",
+      "body_html": "<p>Open <strong>Settings</strong> &rarr; <strong>System</strong> &rarr; <strong>Troubleshoot</strong> &rarr; <strong>Other troubleshooters</strong>, click <strong>Run</strong> next to <strong>Windows Update</strong>, and apply recommended fixes.</p>"
+    },
+    {
+      "title": "Clear Corrupted SoftwareDistribution Update Cache",
+      "plain_text": "Stop Windows Update services, delete files in C:\\Windows\\SoftwareDistribution\\Download, and restart services.",
+      "body_html": "<p>Open <strong>Command Prompt as Administrator</strong> and run this safe sequence to wipe broken update downloads without touching your personal files:</p>",
+      "command": "net stop wuauserv && net stop bits && del /f /s /q %windir%\\SoftwareDistribution\\Download\\* && net start bits && net start wuauserv",
+      "note": "Make sure your C: drive has at least 10GB–15GB free before clicking Check for updates again."
+    }
+  ],
+  "when_to_visit_service_center": "If your PC has been stuck on 'Working on updates 100% — Don't turn off your PC' on boot for under 45 minutes, wait patiently. Only force-restart if frozen completely for over 3 hours.",
+  "faqs": [
+    {"q": "Is deleting SoftwareDistribution\\Download safe?", "a": "Yes. It only holds temporary Windows installer downloads. Your Windows activation, apps, and documents are untouched."}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "laptop-overheating-shutting-down-fix",
+  "priority": 5,
+  "category": "hardware-battery",
+  "title": "Laptop Overheating & Shutting Down Suddenly? Dust & Cooling Fix Guide",
+  "short_title": "Laptop Overheating Fix",
+  "summary": "Stop loud fan noise, burning keyboard heat, and sudden thermal shutdowns during Indian summer heat, gaming, or Zoom/Meet calls.",
+  "intro": "Across India's warm and dusty climate, cooling vents inside laptops clog with lint and fine dust within 12–18 months. When CPU temperatures hit 95°C–100°C, Windows forces an instant shutdown to protect the motherboard.",
+  "os": "All Windows Laptops",
+  "safety": "Beginner Safe",
+  "read_time": "4 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "heat",
+  "diag_label": "Overheating / Shutdown",
+  "keywords": ["laptop overheating", "laptop shutting down automatically", "fan noise loud", "thermal paste", "cooling pad"],
+  "quick_fixes": [
+    "Never place a laptop directly on a bed, pillow, or sofa — use a flat desk or hard book underneath.",
+    "Check Task Manager for runaway background apps keeping CPU at 90–100%.",
+    "If the laptop is 1.5+ years old, schedule internal fan cleaning and thermal paste replacement."
+  ],
+  "steps": [
+    {
+      "title": "Unblock Bottom Air Intake Vents Immediately",
+      "plain_text": "Move your laptop onto a hard flat table or elevated stand so bottom cooling vents can draw fresh air.",
+      "body_html": "<p>90% of laptops suck cool air from vents underneath the base and blow hot air out the side or hinge. Placing a laptop on a bedsheet or mattress traps 100% of that heat inside within 10 minutes.</p>"
+    },
+    {
+      "title": "Switch Windows Power Mode to Balanced (Stop Unnecessary Turbo Boost)",
+      "plain_text": "Set Power mode to Balanced or Best power efficiency under Settings -> System -> Power & battery.",
+      "body_html": "<p>Keeping Power mode on <em>Best performance</em> locks CPU clock speeds high even while reading PDFs or watching YouTube.</p><ol><li>Open <strong>Settings</strong> &rarr; <strong>System</strong> &rarr; <strong>Power &amp; battery</strong>.</li><li>Change <strong>Power mode</strong> from <em>Best performance</em> to <strong>Balanced</strong>.</li></ol>"
+    },
+    {
+      "title": "Clear Dust Vents Safely (Without Breaking Fan Blades)",
+      "plain_text": "Turn off and unplug the laptop, then blow short bursts of compressed air into the exhaust grilles.",
+      "body_html": "<p>Shut down completely and unplug the charger. Use a soft dry brush or short bursts of compressed air along the exhaust vents. <strong>Never</strong> blow with a vacuum cleaner or spin fans forcefully at high RPM, and never use wet wipes near vents.</p>"
+    }
+  ],
+  "when_to_visit_service_center": "If hot air barely blows out even while the fan screams loudly, dust has formed a thick felt mat inside the heatsink fins. A local technician can clean the heatsink and apply fresh thermal paste (MX-4 / Noctua / standard paste) in 30 minutes.",
+  "faqs": [
+    {"q": "Do laptop cooling pads actually work?", "a": "Yes — mainly because elevating the rear of the laptop on a mesh stand drops temperatures by 5°C to 10°C even before turning the fan on."},
+    {"q": "How often should thermal paste be changed in India?", "a": "Typically once every 1.5 to 2 years for daily heavy users or gamers, and every 2 to 3 years for normal office work."}
+  ],
+  "gear": [
+    {"name": "Adjustable Aluminum Laptop Stand / Cooling Pad", "reason": "Lifts bottom intake vents off desks and beds for immediate airflow.", "url": "https://www.amazon.in/s?k=laptop+cooling+pad+stand"}
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "site_name": "PCFixIndia",
+  "tagline": "Simple, Safe Fixes for Everyday Windows & Laptop Problems",
+  "description": "Free step-by-step troubleshooting guides for Windows 10, Windows 11, Wi-Fi, slow laptops, blue screen errors, overheating, and everyday computer problems in India.",
+  "site_url": "https://pcfixindia.pages.dev",
+  "language": "en-IN",
+  "contact_email": "support@pcfixindia.in",
+  "founded_year": 2026,
+  "brand_mark": "PF",
+  "monetization": {
+    "adsense_enabled": false,
+    "adsense_publisher_id": "ca-pub-XXXXXXXXXXXXXXXX",
+    "slots": {
+      "top_banner": "1111111111",
+      "in_article": "2222222222",
+      "sidebar": "3333333333",
+      "bottom_multiplex": "4444444444"
+    },
+    "amazon_in_tag": "",
+    "affiliate_disclosure_short": "We only recommend genuine hardware or cables you actually need. Some links may earn a small affiliate commission at ₹0 extra cost to you."
+  },
+  "social": {
+    "github": "https://github.com/kr1sh-0x/pcfixindia"
+  },
+  "categories": [
+    {
+      "slug": "speed-performance",
+      "name": "Speed & Storage",
+      "short_name": "Speed & Storage",
+      "icon": "⚡",
+      "description": "Fix laptop hanging, 100% disk usage, C drive full warnings, and sluggish Chrome tabs."
+    },
+    {
+      "slug": "wifi-network",
+      "name": "Wi-Fi & Bluetooth",
+      "short_name": "Wi-Fi & Bluetooth",
+      "icon": "📶",
+      "description": "Solve Wi-Fi connected with no internet, JioFiber/Airtel drops, and missing Bluetooth icons."
+    },
+    {
+      "slug": "errors-updates",
+      "name": "BSOD & Updates",
+      "short_name": "BSOD & Updates",
+      "icon": "🛠️",
+      "description": "Recover from Blue Screen stop codes, black screens, and stuck Windows updates safely."
+    },
+    {
+      "slug": "hardware-battery",
+      "name": "Battery & Heat",
+      "short_name": "Battery & Heat",
+      "icon": "🔋",
+      "description": "Stop laptop overheating shutdowns, plugged-in not charging errors, and rapid battery drain."
+    },
+    {
+      "slug": "peripherals-devices",
+      "name": "USB, Printer & Audio",
+      "short_name": "USB, Printer & Audio",
+      "icon": "🖨️",
+      "description": "Fix corrupted pen drives, printer offline queues, missing laptop sound, and mic failures."
+    }
+  ]
+}

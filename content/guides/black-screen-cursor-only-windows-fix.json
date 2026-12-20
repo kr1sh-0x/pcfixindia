@@ -1,0 +1,44 @@
+{
+  "slug": "black-screen-cursor-only-windows-fix",
+  "priority": 8,
+  "category": "errors-updates",
+  "title": "Black Screen After Login (Mouse Cursor Only)? Instant Shortcut & Fix",
+  "short_title": "Black Screen (Cursor Only)",
+  "summary": "Fix a blank black Windows 10/11 screen showing only a moving mouse arrow using the graphics reset shortcut and Explorer restart.",
+  "intro": "Turning on your laptop and seeing nothing but a black screen with a movable mouse cursor usually means Windows Explorer failed to launch or your graphics driver crashed during startup.",
+  "os": "Windows 10 & 11",
+  "safety": "Beginner Safe",
+  "read_time": "3 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "black",
+  "diag_label": "Black Screen",
+  "keywords": ["black screen mouse cursor", "win ctrl shift b", "explorer.exe black screen", "display driver crash"],
+  "quick_fixes": [
+    "Press Win + Ctrl + Shift + B simultaneously to immediately reset the graphics driver.",
+    "Press Ctrl + Shift + Esc to open Task Manager -> Run new task -> type explorer.exe.",
+    "Test connecting an external HDMI TV/monitor to rule out a disconnected laptop display cable."
+  ],
+  "steps": [
+    {
+      "title": "Press the Emergency Graphics Reset Shortcut",
+      "plain_text": "Press Win + Ctrl + Shift + B together to reload Windows display drivers cleanly.",
+      "body_html": "<p>Press <kbd>Win</kbd> + <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> at the same time. The screen will flicker briefly and you may hear a short beep — Windows is reloading your GPU driver without closing open apps.</p>"
+    },
+    {
+      "title": "Manually Start explorer.exe via Task Manager",
+      "plain_text": "Open Task Manager with Ctrl + Shift + Esc, click Run new task, type explorer.exe, and press Enter.",
+      "body_html": "<ol><li>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> to force open Task Manager (even on a black screen).</li><li>Click <strong>Run new task</strong> (or <strong>File</strong> &rarr; <strong>Run new task</strong> in Windows 10).</li><li>Type <code>explorer.exe</code> and press <kbd>Enter</kbd>. Your desktop icons and taskbar should reappear instantly.</li></ol>",
+      "command": "explorer.exe"
+    },
+    {
+      "title": "Roll Back Glitchy Display Drivers in Safe Mode",
+      "plain_text": "If the black screen returns on every boot, enter Safe Mode and roll back or reinstall Intel/NVIDIA/AMD display drivers.",
+      "body_html": "<p>Once desktop loads (or from Safe Mode), open <strong>Device Manager</strong> &rarr; <strong>Display adapters</strong> &rarr; right-click your GPU &rarr; <strong>Properties</strong> &rarr; <strong>Driver</strong> &rarr; <strong>Roll Back Driver</strong>.</p>"
+    }
+  ],
+  "when_to_visit_service_center": "If not even the brand logo (HP/Dell/Lenovo) or mouse cursor appears, shine a flashlight closely on the screen — faint images indicate a dead backlight/display cable requiring repair.",
+  "faqs": [
+    {"q": "Why does Windows show a black screen for 2 minutes right after a big update?", "a": "After major monthly updates, Windows finishes migrating user profiles before drawing the desktop. Give it 3–5 minutes once before forcing a power-off."}
+  ]
+}

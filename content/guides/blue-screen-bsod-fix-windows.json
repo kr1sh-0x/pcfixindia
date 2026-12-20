@@ -1,0 +1,52 @@
+{
+  "slug": "blue-screen-bsod-fix-windows",
+  "priority": 3,
+  "category": "errors-updates",
+  "title": "Blue Screen of Death (BSOD) Fix: Safe Mode & Stop Code Recovery Guide",
+  "short_title": "Blue Screen (BSOD) Fix",
+  "summary": "Fix Windows Blue Screen errors like CRITICAL_PROCESS_DIED, MEMORY_MANAGEMENT, and IRQL_NOT_LESS_OR_EQUAL without losing data.",
+  "intro": "Seeing 'Your device ran into a problem and needs to restart' on a bright blue screen is scary, especially if Windows gets stuck restarting in a loop. Most BSODs are caused by a buggy update, display driver, or loose RAM stick.",
+  "os": "Windows 10 & 11",
+  "safety": "Caution: Back Up First",
+  "read_time": "6 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "bsod",
+  "diag_label": "Blue Screen (BSOD)",
+  "keywords": ["blue screen fix", "bsod windows 11", "critical process died", "memory management", "irql not less or equal", "safe mode"],
+  "quick_fixes": [
+    "Note the exact Stop Code at the bottom (e.g. MEMORY_MANAGEMENT or IRQL_NOT_LESS_OR_EQUAL) and unplug external USB hubs.",
+    "Interrupt boot 3 times to enter Windows Recovery -> Startup Settings -> F4 for Safe Mode.",
+    "Uninstall the latest Windows Update or graphics driver inside Safe Mode, then run Windows Memory Diagnostic."
+  ],
+  "steps": [
+    {
+      "title": "Boot into Windows Recovery & Safe Mode",
+      "plain_text": "Power off during Windows loading 3 times to trigger Automatic Repair, then go to Troubleshoot -> Advanced options -> Startup Settings -> F4.",
+      "body_html": "<p>If Windows cannot reach the desktop:</p><ol><li>Turn the PC on, and as soon as the Windows logo/spinning dots appear, hold the Power button for 10 seconds to turn it off.</li><li>Repeat this 3 times. On the 4th boot, Windows enters <strong>Preparing Automatic Repair</strong>.</li><li>Select <strong>Advanced options</strong> &rarr; <strong>Troubleshoot</strong> &rarr; <strong>Advanced options</strong> &rarr; <strong>Startup Settings</strong> &rarr; <strong>Restart</strong>.</li><li>Press <kbd>4</kbd> or <kbd>F4</kbd> to start in <strong>Safe Mode</strong>.</li></ol>"
+    },
+    {
+      "title": "Uninstall Recently Installed Faulty Updates",
+      "plain_text": "In Safe Mode or Recovery, remove the most recent Quality or Feature update that triggered the Blue Screen.",
+      "body_html": "<p>Many BSOD waves begin immediately after a cumulative Windows Update conflicts with Realtek or NVIDIA/AMD drivers.</p><ol><li>In Safe Mode, open <strong>Settings</strong> &rarr; <strong>Windows Update</strong> &rarr; <strong>Update history</strong> &rarr; <strong>Uninstall updates</strong>.</li><li>Remove the newest update listed at the top and restart normally.</li></ol>"
+    },
+    {
+      "title": "Run DISM & SFC Repair Commands",
+      "plain_text": "Run DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow in Administrator Command Prompt.",
+      "body_html": "<p>Once inside Safe Mode with Networking or normal Windows, repair system image corruption with:</p>",
+      "command": "DISM /Online /Cleanup-Image /RestoreHealth && sfc /scannow"
+    },
+    {
+      "title": "Test Your RAM With Windows Memory Diagnostic",
+      "plain_text": "Press Win + R, run mdsched.exe, and restart to test RAM modules for hardware faults.",
+      "body_html": "<p>Stop codes like <code>MEMORY_MANAGEMENT</code> or <code>PAGE_FAULT_IN_NONPAGED_AREA</code> often point to dusty or failing RAM. Run the command below and choose <strong>Restart now and check for problems</strong>.</p>",
+      "command": "mdsched.exe",
+      "warning": "If Memory Diagnostic reports hardware errors, get your RAM stick cleaned/reseated or replaced at a repair shop."
+    }
+  ],
+  "when_to_visit_service_center": "If Windows Memory Diagnostic finds hardware problems or BSOD happens even inside the BIOS/Recovery screen, a RAM module or SSD may need physical replacement.",
+  "faqs": [
+    {"q": "Does entering Safe Mode delete my files?", "a": "No. Safe Mode simply starts Windows with minimal drivers so you can remove broken updates or drivers without crashing."},
+    {"q": "Why does UNMOUNTABLE_BOOT_VOLUME happen after a power cut?", "a": "A sudden power outage during disk write can corrupt the SSD/HDD boot sector. Startup Repair or chkdsk from Recovery Mode usually fixes it."}
+  ]
+}

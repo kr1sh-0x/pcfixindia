@@ -1,0 +1,44 @@
+{
+  "slug": "printer-offline-no-sound-mic-fix",
+  "priority": 12,
+  "category": "peripherals-devices",
+  "title": "Printer Showing Offline & Laptop No Sound / Mic Not Working Fix Guide",
+  "short_title": "Printer Offline & Audio Fix",
+  "summary": "Clear stuck Windows Print Spooler queues (HP, Canon, Epson, Brother) and fix missing speaker sound or dead Zoom/Meet microphones.",
+  "intro": "Two everyday office & WFH emergencies happen right before deadlines: your HP/Canon printer says 'Offline' with 5 stuck pages, or nobody can hear you on a Google Meet / Zoom call.",
+  "os": "Windows 10 & 11",
+  "safety": "Beginner Safe",
+  "read_time": "5 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "audio",
+  "diag_label": "Printer / Sound / Mic",
+  "keywords": ["printer offline fix", "print spooler clear", "no sound windows 11", "mic not working zoom", "realtek audio rollback"],
+  "quick_fixes": [
+    "Printer Offline: Uncheck 'Use Printer Offline' and clear C:\\Windows\\System32\\spool\\PRINTERS while Print Spooler is stopped.",
+    "No Sound: Click taskbar speaker icon -> Select sound output -> switch between Speakers (Realtek) and Headphones.",
+    "Mic Not Working: Check Settings -> Privacy & security -> Microphone and turn ON Let desktop apps access your microphone."
+  ],
+  "steps": [
+    {
+      "title": "Fix Stuck Print Queue & 'Printer Offline' Status",
+      "plain_text": "Stop the Spooler service, delete stuck spool files inside System32\\spool\\PRINTERS, and restart Spooler.",
+      "body_html": "<ol><li>Go to <strong>Settings</strong> &rarr; <strong>Bluetooth &amp; devices</strong> &rarr; <strong>Printers &amp; scanners</strong> &rarr; click your printer &rarr; <strong>Open print queue</strong> and make sure <strong>Use Printer Offline</strong> is unchecked.</li><li>If documents stay stuck on <em>Deleting</em> forever, run this clean command in <strong>Administrator Command Prompt</strong>:</li></ol>",
+      "command": "net stop spooler && del /f /q %windir%\\System32\\spool\\PRINTERS\\* && net start spooler"
+    },
+    {
+      "title": "Fix Laptop No Sound (Speaker Output & Realtek Rollback)",
+      "plain_text": "Select the correct playback device on the taskbar and run Playing Audio troubleshooter or roll back Realtek Audio driver.",
+      "body_html": "<ol><li>Click the <strong>Volume icon</strong> on the bottom-right taskbar, click the arrow next to the volume slider, and select <strong>Speakers (Realtek Audio)</strong> (sometimes Bluetooth/HDMI TV stays selected silently).</li><li>If audio broke after a Windows Update, open <strong>Device Manager</strong> &rarr; <strong>Sound, video and game controllers</strong> &rarr; right-click <strong>Realtek(R) Audio</strong> &rarr; <strong>Properties</strong> &rarr; <strong>Driver</strong> &rarr; <strong>Roll Back Driver</strong>.</li></ol>"
+    },
+    {
+      "title": "Fix Microphone Not Working in Chrome, Meet & Zoom",
+      "plain_text": "Enable Microphone access in Windows Privacy & security settings and test input volume in Sound settings.",
+      "body_html": "<p>Windows blocks microphones globally by default for privacy:</p><ol><li>Open <strong>Settings</strong> &rarr; <strong>Privacy &amp; security</strong> &rarr; <strong>Microphone</strong>.</li><li>Ensure <strong>Microphone access</strong> and <strong>Let apps access your microphone</strong> are both <strong>On</strong>.</li><li>Check your laptop keyboard for a dedicated <strong>Mic Mute (F4 / F8)</strong> function key light that may be switched on!</li></ol>"
+    }
+  ],
+  "when_to_visit_service_center": "If the taskbar speaker shows a red X saying 'No Audio Output Device is Installed' even after installing drivers from HP/Dell/Lenovo support, the onboard audio codec chip or speaker ribbon may need servicing.",
+  "faqs": [
+    {"q": "Why does my Wi-Fi printer go offline every morning?", "a": "Home routers assign a new dynamic IP address to the printer overnight. Set a static/reserved IP for your printer inside your router settings, or plug via USB printer cable for daily reliability."}
+  ]
+}

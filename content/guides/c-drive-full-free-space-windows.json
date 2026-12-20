@@ -1,0 +1,50 @@
+{
+  "slug": "c-drive-full-free-space-windows",
+  "priority": 4,
+  "category": "speed-performance",
+  "title": "C Drive Full Red Bar Fix: Free 20GB+ Space Without Deleting Personal Files",
+  "short_title": "C Drive Full Red Bar Fix",
+  "summary": "Clear Windows.old, update leftovers, browser caches, and move Downloads/Desktop safely off C Drive in Windows 10 & 11.",
+  "intro": "When your C: drive turns red in 'This PC', Windows updates fail, apps crash, and laptops slow to a crawl. Almost every Indian laptop has 15GB–35GB of hidden Windows update leftovers and Downloads sitting silently on C:.",
+  "os": "Windows 10 & 11",
+  "safety": "Beginner Safe",
+  "read_time": "5 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "cdrive",
+  "diag_label": "C Drive Full (Red)",
+  "keywords": ["c drive full", "free up space c drive", "windows.old delete", "storage sense", "low disk space"],
+  "quick_fixes": [
+    "Run Disk Cleanup -> Clean up system files -> delete Previous Windows installations (Windows.old) & Update Cleanup.",
+    "Turn on Storage Sense in Settings -> System -> Storage for automatic weekly temp cleanup.",
+    "Move heavy videos/PDFs from Desktop and Downloads over to D: or E: drive."
+  ],
+  "steps": [
+    {
+      "title": "Delete Hidden Windows Update & Windows.old Leftovers",
+      "plain_text": "Open Disk Cleanup (cleanmgr), click Clean up system files, and select Windows Update Cleanup and Previous Windows installations.",
+      "body_html": "<ol><li>Press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>cleanmgr</code>, and press <kbd>Enter</kbd> (select Drive <strong>C:</strong>).</li><li>Click the <strong>Clean up system files</strong> button at the bottom-left.</li><li>Check <strong>Windows Update Cleanup</strong>, <strong>Temporary Files</strong>, <strong>Delivery Optimization Files</strong>, and <strong>Previous Windows installation(s)</strong> if shown.</li><li>Click <strong>OK</strong> &rarr; <strong>Delete Files</strong>.</li></ol>",
+      "note": "Only delete 'Previous Windows installation(s)' if you do not plan to downgrade back to an older Windows version."
+    },
+    {
+      "title": "Enable Storage Sense for Automatic Cleanup",
+      "plain_text": "Go to Settings -> System -> Storage and turn on Storage Sense.",
+      "body_html": "<p>Open <strong>Settings</strong> &rarr; <strong>System</strong> &rarr; <strong>Storage</strong> and switch <strong>Storage Sense</strong> to <strong>On</strong>. Click it to check <em>Delete files in Recycle Bin if they have been there for over 30 days</em>.</p>"
+    },
+    {
+      "title": "Move Downloads & Desktop Files to D: or E: Drive",
+      "plain_text": "Cut and paste large movies, WhatsApp Desktop media, and college PDFs from C:/Users/Downloads to D: drive.",
+      "body_html": "<p>Windows saves everything in <strong>Desktop</strong>, <strong>Documents</strong>, and <strong>Downloads</strong> directly onto Drive C:. Open <strong>Downloads</strong>, sort by <strong>Size</strong>, and move large installers (<code>.exe</code>, <code>.iso</code>) and videos to Drive <strong>D:</strong> or an external drive.</p>"
+    },
+    {
+      "title": "Clear WhatsApp Desktop & Browser Media Cache",
+      "plain_text": "Clear cached images and files inside Chrome/Edge settings without deleting saved passwords.",
+      "body_html": "<p>In Chrome or Edge, press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Delete</kbd>, set Time range to <strong>All time</strong>, check ONLY <strong>Cached images and files</strong> (uncheck Passwords and Browsing history), and click <strong>Clear data</strong>.</p>"
+    }
+  ],
+  "when_to_visit_service_center": "If your entire C: partition was created too small (under 80GB) on a 500GB/1TB drive, ask a technician to resize partitions or install a larger SSD.",
+  "faqs": [
+    {"q": "Will Disk Cleanup delete my personal photos or documents?", "a": "No, unless you manually check the 'Downloads' folder inside Disk Cleanup. Leave Downloads unchecked if you store files there."},
+    {"q": "Why does C drive still show full right after deleting files?", "a": "Empty your Recycle Bin! Deleted files remain on C: drive inside the Recycle Bin until you right-click it and choose Empty Recycle Bin."}
+  ]
+}

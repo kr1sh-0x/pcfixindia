@@ -1,0 +1,49 @@
+{
+  "slug": "wifi-connected-no-internet-windows",
+  "priority": 2,
+  "category": "wifi-network",
+  "title": "Wi-Fi Connected But No Internet on Windows 11/10 (JioFiber, Airtel & ACT Fix)",
+  "short_title": "Wi-Fi Connected, No Internet",
+  "summary": "Solve 'No internet, secured' or slow DNS loading on Indian home broadband routers (JioFiber, Airtel Xstream, ACT, BSNL) in 3 minutes.",
+  "intro": "Your phone Wi-Fi works fine, your laptop shows the Wi-Fi bars, yet Chrome says 'No internet' or 'DNS_PROBE_FINISHED'. This happens due to stale IP leases, corrupt DNS cache, or buggy Wi-Fi drivers.",
+  "os": "Windows 10 & 11",
+  "safety": "Beginner Safe",
+  "read_time": "4 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "wifi",
+  "diag_label": "Wi-Fi No Internet",
+  "keywords": ["wifi connected no internet", "jiofiber laptop problem", "airtel wifi windows", "ipconfig flushdns", "network reset"],
+  "quick_fixes": [
+    "Restart your JioFiber/Airtel router for 30 seconds and forget/reconnect to your Wi-Fi network.",
+    "Run ipconfig /release, ipconfig /renew, and ipconfig /flushdns in Administrator Command Prompt.",
+    "Switch Windows DNS to Google (8.8.8.8) or Cloudflare (1.1.1.1) or run Windows Network Reset."
+  ],
+  "steps": [
+    {
+      "title": "Flush Stale IP & DNS Cache in Command Prompt",
+      "plain_text": "Run ipconfig /release, ipconfig /renew, and ipconfig /flushdns in an elevated Command Prompt.",
+      "body_html": "<p>Indian fiber routers frequently reassign local IP addresses after brief power flickers, leaving Windows stuck on an expired lease.</p><ol><li>Press <kbd>Win</kbd>, type <strong>cmd</strong>, right-click <strong>Command Prompt</strong> &rarr; <strong>Run as administrator</strong>.</li><li>Run the combined reset command below and press <kbd>Enter</kbd>.</li></ol>",
+      "command": "ipconfig /release && ipconfig /renew && ipconfig /flushdns"
+    },
+    {
+      "title": "Update or Roll Back Your Wi-Fi Driver",
+      "plain_text": "Open Device Manager, expand Network adapters, and either Update driver or Roll Back Driver if Wi-Fi broke after a Windows Update.",
+      "body_html": "<ol><li>Right-click the <strong>Start</strong> button and select <strong>Device Manager</strong>.</li><li>Expand <strong>Network adapters</strong> and find your wireless card (Intel Wi-Fi, Realtek, or MediaTek).</li><li>Right-click &rarr; <strong>Properties</strong> &rarr; <strong>Driver</strong> tab. If Wi-Fi stopped working right after an update, click <strong>Roll Back Driver</strong>; otherwise click <strong>Update driver</strong>.</li></ol>"
+    },
+    {
+      "title": "Use Windows Network Reset (Nuclear Clean Fix)",
+      "plain_text": "Go to Settings -> Network & internet -> Advanced network settings -> Network reset -> Reset now.",
+      "body_html": "<p>If nothing else restores internet, Network Reset reinstalls all network adapters cleanly and wipes broken VPN/proxy rules.</p><ol><li>Open <strong>Settings</strong> (<kbd>Win</kbd> + <kbd>I</kbd>) &rarr; <strong>Network &amp; internet</strong>.</li><li>Click <strong>Advanced network settings</strong> &rarr; <strong>Network reset</strong> &rarr; <strong>Reset now</strong>.</li><li>Restart your PC and re-enter your Wi-Fi password.</li></ol>",
+      "warning": "You will need to re-enter your saved Wi-Fi passwords after Network Reset completes."
+    }
+  ],
+  "when_to_visit_service_center": "If your laptop cannot see ANY Wi-Fi network name at all and Bluetooth also vanished, check the Wi-Fi card antenna connector or test a cheap USB Wi-Fi adapter.",
+  "faqs": [
+    {"q": "Why does my phone get Wi-Fi on JioFiber while my laptop says No Internet?", "a": "Usually your laptop holds an old DNS/IP lease or Windows Proxy/VPN setting got stuck. Running ipconfig /flushdns or Network Reset fixes this in most cases."},
+    {"q": "Can I use a USB Wi-Fi dongle if my laptop's built-in Wi-Fi card fails?", "a": "Yes, a compact dual-band USB Wi-Fi adapter plugs straight into any USB port and restores 5GHz Wi-Fi instantly without opening the laptop."}
+  ],
+  "gear": [
+    {"name": "TP-Link AC600 Dual-Band USB Wi-Fi Adapter", "reason": "Instant plug-and-play Wi-Fi fix if your internal laptop Wi-Fi card fails.", "url": "https://www.amazon.in/s?k=tp-link+ac600+usb+wifi+adapter"}
+  ]
+}

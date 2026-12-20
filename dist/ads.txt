@@ -1,0 +1,2 @@
+# Replace ca-pub-XXXXXXXXXXXXXXXX with your AdSense publisher ID and set adsense_enabled=true in site_config.json
+# google.com, ca-pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

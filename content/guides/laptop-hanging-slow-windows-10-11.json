@@ -1,0 +1,57 @@
+{
+  "slug": "laptop-hanging-slow-windows-10-11",
+  "priority": 1,
+  "category": "speed-performance",
+  "title": "Laptop Hanging or Running Slow? 6 Safe Fixes for Windows 10 & 11",
+  "short_title": "Laptop Hanging & Slow Fix",
+  "summary": "Fix slow boot times, freezing apps, and 100% disk usage on Windows 10/11 laptops without formatting or losing personal files.",
+  "intro": "If your laptop takes 5 minutes to start, freezes when opening Chrome or Excel, or shows 100% Disk usage in Task Manager, you do not need to format Windows immediately. Follow these safe steps used by technicians across India.",
+  "os": "Windows 10 & 11",
+  "safety": "Beginner Safe",
+  "read_time": "5 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "slow",
+  "diag_label": "Laptop Hanging / Slow",
+  "keywords": ["laptop hanging", "pc slow", "100 disk usage", "speed up windows 11", "ssd upgrade"],
+  "quick_fixes": [
+    "Press Ctrl + Shift + Esc to open Task Manager -> Startup apps and disable heavy auto-launching apps.",
+    "Clear temporary junk via Windows Disk Cleanup without deleting personal documents.",
+    "Check Performance tab: if Disk C: says HDD instead of SSD, upgrading to an SSD makes it 5x faster."
+  ],
+  "steps": [
+    {
+      "title": "Disable Heavy Startup Programs",
+      "plain_text": "Open Task Manager using Ctrl + Shift + Esc, switch to Startup apps, and disable programs you do not need immediately on boot.",
+      "body_html": "<p>Apps like Teams, OneDrive, Spotify, Torrent clients, and updaters automatically start when you switch on your laptop, choking 4GB or 8GB RAM laptops.</p><ol><li>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> together to open <strong>Task Manager</strong>.</li><li>Click the <strong>Startup apps</strong> tab (or speedometer icon in Windows 11).</li><li>Look at the <strong>Startup impact</strong> column. Right-click unnecessary apps with <em>High</em> impact and choose <strong>Disable</strong>.</li></ol>",
+      "note": "Keep Windows Security notification icon enabled so your antivirus protection stays active."
+    },
+    {
+      "title": "Run System File Checker (SFC) to Repair Slow Windows Files",
+      "plain_text": "Open Command Prompt as Administrator and run sfc /scannow to automatically repair corrupted Windows system files.",
+      "body_html": "<p>Corrupted system files after power cuts or incomplete updates frequently make Windows Explorer stutter. Microsoft's built-in scanner fixes them automatically.</p><ol><li>Search <strong>cmd</strong> in the Start menu, right-click <strong>Command Prompt</strong>, and select <strong>Run as administrator</strong>.</li><li>Paste the command below and press <kbd>Enter</kbd>. Wait until verification reaches 100%.</li></ol>",
+      "command": "sfc /scannow"
+    },
+    {
+      "title": "Turn Off Windows Fast Startup (Fixes Laggy Sleep/Shutdown Loops)",
+      "plain_text": "Disable Turn on fast startup in Control Panel Power Options so Windows clears RAM caches cleanly on shutdown.",
+      "body_html": "<p>With Fast Startup enabled, Shut Down never truly clears memory clutter. Turning it off often solves random hanging after days of use.</p><ol><li>Open <strong>Control Panel</strong> &rarr; <strong>Hardware and Sound</strong> &rarr; <strong>Power Options</strong>.</li><li>Click <strong>Choose what the power buttons do</strong> on the left.</li><li>Click <strong>Change settings that are currently unavailable</strong>, uncheck <strong>Turn on fast startup</strong>, and click <strong>Save changes</strong>.</li></ol>"
+    },
+    {
+      "title": "Clear Temp Files Safely & Check HDD vs SSD",
+      "plain_text": "Press Win + R, open cleanmgr, clean temporary files, and verify in Task Manager whether your C drive is an HDD or SSD.",
+      "body_html": "<p>Open <strong>Task Manager</strong> &rarr; <strong>Performance</strong> tab &rarr; click <strong>Disk 0 (C:)</strong>. If it says <strong>HDD</strong> and stays stuck at <strong>100% Active Time</strong>, modern Windows 10/11 has outgrown mechanical hard drives. Installing a 256GB or 500GB SSD transforms a 6-year-old laptop into a snappy machine.</p>",
+      "command": "cleanmgr"
+    }
+  ],
+  "when_to_visit_service_center": "If Disk usage stays at 100% on an older HDD laptop or you hear clicking noises from the drive, back up important files immediately and upgrade to a SATA/NVMe SSD.",
+  "faqs": [
+    {"q": "Will disabling Startup apps delete those programs?", "a": "No. The apps stay installed and work normally whenever you open them manually. They simply stop slowing down your laptop during startup."},
+    {"q": "Should I install third-party RAM cleaner or PC booster apps?", "a": "No. Free PC booster apps often show fake warnings and consume extra background RAM themselves. Built-in Windows Task Manager and Disk Cleanup are safer and cleaner."},
+    {"q": "Is 4GB RAM enough for Windows 11 in 2026?", "a": "4GB RAM works only for basic single-tab browsing. Upgrading to 8GB or 16GB RAM along with an SSD gives the biggest performance jump."}
+  ],
+  "gear": [
+    {"name": "Crucial / WD 500GB NVMe M.2 SSD", "reason": "Best upgrade if your laptop still boots from a slow HDD (5x faster boot).", "url": "https://www.amazon.in/s?k=500gb+nvme+ssd"},
+    {"name": "Crucial 8GB DDR4 Laptop RAM", "reason": "Eliminates Chrome hanging on 4GB laptops with an open RAM slot.", "url": "https://www.amazon.in/s?k=8gb+ddr4+laptop+ram"}
+  ]
+}

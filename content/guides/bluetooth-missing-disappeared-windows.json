@@ -1,0 +1,48 @@
+{
+  "slug": "bluetooth-missing-disappeared-windows",
+  "priority": 7,
+  "category": "wifi-network",
+  "title": "Bluetooth Missing or Disappeared in Windows 10/11? 4 Working Fixes",
+  "short_title": "Bluetooth Missing Fix",
+  "summary": "Bring back a missing Bluetooth toggle in Action Center, restart Bluetooth Support Service, and recover hidden adapters after Windows updates.",
+  "intro": "Trying to connect TWS earbuds or a Bluetooth speaker only to find the Bluetooth icon completely vanished from Settings and Device Manager is one of the most common post-update bugs in Windows 10 & 11.",
+  "os": "Windows 10 & 11",
+  "safety": "Beginner Safe",
+  "read_time": "4 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "bluetooth",
+  "diag_label": "Bluetooth Missing",
+  "keywords": ["bluetooth missing windows 11", "bluetooth disappeared", "bluetooth support service", "tws earbuds laptop"],
+  "quick_fixes": [
+    "Open services.msc, set Bluetooth Support Service to Automatic, and click Restart.",
+    "In Device Manager, click View -> Show hidden devices to unhide and re-enable your Bluetooth adapter.",
+    "Perform a 30-second Power Drain (shut down, unplug charger, hold Power button 30 seconds) to re-initialize the wireless chip."
+  ],
+  "steps": [
+    {
+      "title": "Restart Bluetooth Support Service",
+      "plain_text": "Open services.msc via Win + R, open Bluetooth Support Service, set Startup type to Automatic, and click Start/Restart.",
+      "body_html": "<ol><li>Press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>services.msc</code>, and hit <kbd>Enter</kbd>.</li><li>Scroll to <strong>Bluetooth Support Service</strong> and double-click it.</li><li>Set <strong>Startup type</strong> to <strong>Automatic</strong>, click <strong>Start</strong> (or Stop &rarr; Start), then click <strong>OK</strong>.</li></ol>",
+      "command": "services.msc"
+    },
+    {
+      "title": "Show Hidden Devices in Device Manager",
+      "plain_text": "Enable Show hidden devices in Device Manager, uninstall the grayed-out Bluetooth adapter (without deleting driver software unless instructed), and scan for hardware changes.",
+      "body_html": "<ol><li>Right-click <strong>Start</strong> &rarr; <strong>Device Manager</strong>.</li><li>At the top menu, click <strong>View</strong> &rarr; <strong>Show hidden devices</strong>.</li><li>Expand <strong>Bluetooth</strong>. If your Intel/Realtek adapter is faded or has a yellow triangle, right-click &rarr; <strong>Update driver</strong> or <strong>Uninstall device</strong>, then reboot.</li></ol>"
+    },
+    {
+      "title": "30-Second Motherboard Power Reset (Hardware Re-Detect)",
+      "plain_text": "Shut down Windows completely, disconnect the charger and USB accessories, hold the power button for 30 seconds, then boot normally.",
+      "body_html": "<p>Static buildup often freezes the combo Wi-Fi/Bluetooth card on laptops. Shut down completely, unplug the power cable and all USB devices, press and hold the <strong>Power button for 30 full seconds</strong>, then release and turn the laptop back on.</p>"
+    }
+  ],
+  "when_to_visit_service_center": "If you use an older desktop PC without built-in Bluetooth, or the internal Bluetooth radio stays missing even after installing the official Intel/Realtek driver from your laptop brand's website, a ₹350 USB Bluetooth 5.3 dongle solves it instantly.",
+  "faqs": [
+    {"q": "My earbuds connect to Bluetooth, why is audio still stuttering?", "a": "In Sound settings, disable 'Hands-Free Telephony' for music listening, or move away from crowded 2.4GHz Wi-Fi routers (switch Wi-Fi to 5GHz if supported)."},
+    {"q": "Does every desktop PC have Bluetooth built-in?", "a": "No. Most budget/office desktops in India lack built-in Bluetooth unless the motherboard specifically includes Wi-Fi/BT or you plug in a USB Bluetooth dongle."}
+  ],
+  "gear": [
+    {"name": "TP-Link UB500 Nano USB Bluetooth 5.3 Adapter", "reason": "Instant reliable Bluetooth for desktops or laptops with dead wireless cards.", "url": "https://www.amazon.in/s?k=tp-link+ub500+bluetooth+adapter"}
+  ]
+}
