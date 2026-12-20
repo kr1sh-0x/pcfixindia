@@ -1,0 +1,58 @@
+{
+  "slug": "govt-form-last-date-server-down-session-expired-fix",
+  "priority": 4,
+  "channel": "jobs",
+  "category": "form-errors",
+  "title": "Govt Form Server Down, Session Expired & Correction Window Guide (SSC, RRB, IBPS)",
+  "short_title": "Server Down & Correction Fix",
+  "summary": "Beat last-48-hour govt website crashes, 'Session Expired' logout loops, and understand official Application Form Correction Windows before deadlines close.",
+  "intro": "Trying to submit an SSC, Railway, UPSSSC, or Police recruitment form on the final two days only to hit '504 Gateway Timeout', spinning login wheels, or 'Session Expired'? Here is how Indian candidates reliably complete submission without losing draft progress.",
+  "os": "Chrome / Edge / Mobile & PC",
+  "safety": "Deadline Safe",
+  "read_time": "4 min guide",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "server-down",
+  "diag_label": "Portal Server Down / Timeout",
+  "keywords": ["ssc site not working", "govt form session expired error", "504 gateway timeout sarkari form", "form correction window fee rules", "best time to fill govt form"],
+  "exam_info": {
+    "board": "SSC / RRB / IBPS / UPSC / State Selection Boards",
+    "portal": "All High-Traffic .gov.in / .org.in Portals",
+    "fee": "Initial Form: Official Fee | Correction Fee: Typically Rs. 200 (1st) / Rs. 500 (2nd)",
+    "qualification": "Save Every Draft Step Before Timing Out",
+    "official_url": "https://ssc.gov.in",
+    "doc_specs": "Use Incognito Chrome + Early Morning Slot (12 AM - 6:30 AM IST)"
+  },
+  "quick_fixes": [
+    "Apply during off-peak Indian hours: 12:30 AM to 6:30 AM IST when cyber cafes and daytime mobile traffic drop by 80%.",
+    "Never keep a single portal tab open in two browser windows at once — it immediately triggers 'Session Expired' tokens.",
+    "Made a mistake after paying? Wait for the board's official 'Application Correction Window' instead of registering a second fake account."
+  ],
+  "steps": [
+    {
+      "title": "Switch to Off-Peak IST Hours & Clean Incognito Chrome Window",
+      "plain_text": "Close duplicate tabs, open a clean Incognito window in Chrome/Edge, disable VPNs, and submit between midnight and 6:30 AM IST.",
+      "body_html": "<p>During the final 3 days of major exams (like SSC GD or RRB Group D with 1+ crore applicants), servers throttle daytime cyber-cafe traffic between 10 AM and 9 PM IST.</p><ol><li>Open a fresh <strong>Incognito Window</strong> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>) so stale cookies from failed attempts do not corrupt your login session.</li><li>Turn OFF any VPN, Cloudflare WARP, or ad-blocking extensions (foreign IPs are frequently geo-blocked by Indian NIC/CDAC servers).</li><li>Try between <strong>1:00 AM and 6:30 AM IST</strong> for smooth page loads.</li></ol>"
+    },
+    {
+      "title": "Stop 'Session Expired' Loops While Filling Long Forms",
+      "plain_text": "Prepare all typed details and pre-resized JPGs in a local folder before logging in so you finish each step inside the 10-minute server idle timeout.",
+      "body_html": "<p>Government portals expire your CSRF/session token if you pause 10&ndash;15 minutes hunting for marksheets or resizing photos.</p><ul><li>Keep a folder ready with <code>photo.jpg</code>, <code>sign.jpg</code>, certificate numbers, dates, and post preference codes written in Notepad BEFORE you log in.</li><li>Click <strong>Save Draft</strong> / <strong>Save &amp; Next</strong> after every single section rather than waiting until the end.</li></ul>"
+    },
+    {
+      "title": "Fix Mistake After Submission Using the Official Correction Window",
+      "plain_text": "Never submit a duplicate application if you spotted a typo after final payment — use the scheduled Correction Window instead.",
+      "body_html": "<p>Boards like SSC, RRB, and NTA open a dedicated <strong>2-to-3 day Correction Window</strong> roughly 3&ndash;7 days after closing date:</p><ul><li><strong>SSC Correction Fee:</strong> Usually <strong>Rs. 200</strong> for first modification and <strong>Rs. 500</strong> for second modification (flat across all categories including Female/SC/ST — check notice!).</li><li><strong>Duplicate forms warning:</strong> Submitting a second registration for the same post usually cancels BOTH applications automatically under official de-duplication rules.</li></ul>",
+      "warning": "Note that UPSC CSE / IBPS generally DO NOT permit category/key changes easily after final closure — verify every field in Preview twice before clicking Final Submit!"
+    },
+    {
+      "title": "Always Download & Verify the 'Final Submitted' Application PDF",
+      "plain_text": "Confirm your printed PDF does not carry a 'Provisional', 'Fee Not Paid', or blank signature watermark.",
+      "body_html": "<p>Store two copies (your laptop + Google Drive/Pen Drive) of the <strong>Final Application Print PDF</strong> and <strong>Payment Receipt</strong> — you will need the exact Registration ID &amp; Password months later to download your Admit Card and Answer Key.</p>"
+    }
+  ],
+  "faqs": [
+    {"q": "Will SSC or RRB extend the last date if the server is slow?", "a": "Almost never! Official notifications explicitly warn candidates not to wait for the last week and state that server congestion on closing days is NOT grounds for date extension."},
+    {"q": "Why does the OTP take 10 minutes or never arrive on last day?", "a": "SMS gateways get choked on closing nights. Check your Email inbox (and Spam folder) because boards like SSC/UPSC send the same login OTP to both Email and SMS."}
+  ]
+}

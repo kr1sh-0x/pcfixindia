@@ -1,0 +1,58 @@
+{
+  "slug": "govt-job-fee-payment-deducted-showing-pending-fix",
+  "priority": 2,
+  "channel": "jobs",
+  "category": "form-errors",
+  "title": "Govt Exam Fee Deducted From UPI/Bank But Showing Pending or Unsuccessful? 5 Steps",
+  "short_title": "Fee Deducted / Pending Fix",
+  "summary": "Wait before paying twice! Fix SBI ePay, BharatKosh, Razorpay, and UPI fee deducted but status 'Pending' errors on SSC, RRB, IBPS, and UPSC portals.",
+  "intro": "Nothing causes more panic while filling a government exam form than seeing money debited from your PhonePe, GPay, Paytm, or SBI account while the portal says 'Payment Pending', 'Incomplete', or 'Failed'. Follow these exact verification steps before risking a double payment or missing the deadline.",
+  "os": "SBI ePay / BharatKosh / UPI / Cards",
+  "safety": "Payment Safe",
+  "read_time": "4 min guide",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "fee-pending",
+  "diag_label": "Fee Deducted But Pending",
+  "keywords": ["govt form fee deducted pending", "ssc payment status failed money deducted", "rrb fee payment pending", "ibps fee deducted twice", "double verification of payment"],
+  "exam_info": {
+    "board": "SSC / RRB / IBPS / UPSC / NTA / State Portals",
+    "portal": "SBI MOPS / BharatKosh / BillDesk / Razorpay",
+    "fee": "Wait 24-48h Auto-Reconciliation (Unless Last Day)",
+    "qualification": "Save UTR / Transaction Reference Number Immediately",
+    "official_url": "https://ssc.gov.in",
+    "doc_specs": "Check 'Double Verification of Payment' button inside Applicant Dashboard"
+  },
+  "quick_fixes": [
+    "Save a screenshot of the bank/UPI SMS showing the 12-digit UTR / Reference ID and exact timestamp right away.",
+    "Log back into your exam dashboard and click 'Double Verification of Payment' or 'Payment History' — portals sync bank webhooks after a delay.",
+    "Never click Pay Again within 12-24 hours unless it is the final closing window and Double Verification explicitly shows 'Failed' (not 'Pending')."
+  ],
+  "steps": [
+    {
+      "title": "Check 'Double Verification of Payment' Inside Your Candidate Dashboard",
+      "plain_text": "Re-login to the exam portal, go to Payment Status or Application History, and run Double Verification of Payment to force a fresh bank sync.",
+      "body_html": "<p>High traffic on Indian govt portals (especially SSC, RRB, and NTA) frequently breaks the redirect back from SBI/UPI to the exam server even though your money succeeded.</p><ol><li>Close the stuck payment tab and open a fresh tab to the official portal login.</li><li>Look inside <strong>My Applications</strong> / <strong>Payment Status</strong> for a button labeled <strong>Double Verification of Payment</strong>, <strong>Verify Payment</strong>, or <strong>Reconcile</strong>.</li><li>Click it once and wait 30 seconds. In many SSC and Railway cases, your status instantly updates to <strong>Success</strong> and unlocks the Application Print button.</li></ol>"
+    },
+    {
+      "title": "Wait for T+1 / 24-48 Hour Bank Auto-Reconciliation (How Refunds Work)",
+      "plain_text": "If status remains 'Pending', bank gateways automatically settle or auto-refund unsettled UPI/NetBanking transactions within 2 to 7 working days.",
+      "body_html": "<p>When UPI or SBI ePay times out mid-handshake, the gateway holds the transaction in settlement batch:</p><ul><li>If the bank confirms success to the board within 24&ndash;48 hours, your form updates to Paid automatically.</li><li>If the transaction dropped at the gateway, NPCI/your bank marks it <strong>Failed/Unsettled</strong> and auto-refunds the money within <strong>3&ndash;7 bank working days</strong>.</li></ul>",
+      "note": "Check official exam notices: SSC, UPSC, and RRB clearly state that duplicate fee payments are usually non-refundable once confirmed against separate clicks — wait 24 hours whenever the deadline allows."
+    },
+    {
+      "title": "Know What to Do on the Final 2 Days Before Form Deadline",
+      "plain_text": "If less than 24 hours remain before form closure and Double Verification says 'Transaction Failed', try a fresh payment using NetBanking or Debit Card rather than busy UPI servers.",
+      "body_html": "<p>If the form deadline closes tonight and your portal still blocks Final Print:</p><ol><li>Run <strong>Double Verification</strong> once more and take a timestamped screenshot.</li><li>If the bank status explicitly displays <strong>Failure</strong> (not Pending) and deadline is hours away, pay once more using <strong>SBI NetBanking or RuPay/Visa Debit Card</strong> (typically more stable than peak-hour UPI QR).</li><li>Raise a grievance/ticket on the portal Helpdesk attaching both Transaction IDs if you had to pay twice on closing day.</li></ol>"
+    },
+    {
+      "title": "Prevent Browser & Pop-up Breaks Before Paying Any Exam Fee",
+      "plain_text": "Avoid pressing Back/Refresh during payment, disable adblockers on .gov.in and bank domains, and keep strong mobile/Wi-Fi signal.",
+      "body_html": "<p>Follow these three rules before clicking <em>Make Payment</em>:</p><ul><li>Never press browser <strong>Back</strong> or <strong>Refresh (F5)</strong> while the SBI/BillDesk page says <em>Processing...</em></li><li>Disable Brave Shields, uBlock, or VPNs so 3D-Secure OTP &amp; callback URLs are not blocked.</li><li>Download and store the <strong>Fee Receipt PDF</strong> + <strong>Final Submitted Application PDF</strong> immediately after payment succeeds.</li></ul>"
+    }
+  ],
+  "faqs": [
+    {"q": "My form shows 'Payment Pending' — will my application be accepted without printing the final PDF?", "a": "No! An application is valid ONLY when payment status says Completed/Success and you can download the Final Application Print without 'Provisional/Unpaid' watermark."},
+    {"q": "How long do failed SBI ePay / UPI refunds take?", "a": "Standard UPI/IMPS failures refund within 24 to 72 hours. Debit/Credit card and NetBanking settlement reversals usually take 5 to 7 working days automatically."}
+  ]
+}

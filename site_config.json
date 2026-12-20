@@ -1,12 +1,14 @@
 {
-  "site_name": "PCFixIndia",
-  "tagline": "Simple, Safe Fixes for Everyday Windows & Laptop Problems",
-  "description": "Free step-by-step troubleshooting guides for Windows 10, Windows 11, Wi-Fi, slow laptops, blue screen errors, overheating, and everyday computer problems in India.",
-  "site_url": "https://pcfixindia.pages.dev",
+  "site_name": "MadadKaro",
+  "brand_prefix": "Madad",
+  "brand_suffix": "Karo",
+  "tagline": "PC Fixes, Govt Job Forms & Digital Help for India",
+  "description": "Free step-by-step Windows & laptop troubleshooting guides plus Sarkari exam form-filling tutorials, photo/signature KB rules, and error fixes for India.",
+  "site_url": "https://madadkaro.in",
   "language": "en-IN",
-  "contact_email": "support@pcfixindia.in",
+  "contact_email": "support@madadkaro.in",
   "founded_year": 2026,
-  "brand_mark": "PF",
+  "brand_mark": "MK",
   "monetization": {
     "adsense_enabled": false,
     "adsense_publisher_id": "ca-pub-XXXXXXXXXXXXXXXX",
@@ -17,7 +19,7 @@
       "bottom_multiplex": "4444444444"
     },
     "amazon_in_tag": "",
-    "affiliate_disclosure_short": "We only recommend genuine hardware or cables you actually need. Some links may earn a small affiliate commission at ₹0 extra cost to you."
+    "affiliate_disclosure_short": "Informational portal only (not an official govt website). Hardware links may earn a small Amazon.in commission at Rs. 0 extra cost."
   },
   "social": {
     "github": "https://github.com/kr1sh-0x/pcfixindia"
@@ -25,6 +27,7 @@
   "categories": [
     {
       "slug": "speed-performance",
+      "channel": "fix",
       "name": "Speed & Storage",
       "short_name": "Speed & Storage",
       "icon": "⚡",
@@ -32,6 +35,7 @@
     },
     {
       "slug": "wifi-network",
+      "channel": "fix",
       "name": "Wi-Fi & Bluetooth",
       "short_name": "Wi-Fi & Bluetooth",
       "icon": "📶",
@@ -39,6 +43,7 @@
     },
     {
       "slug": "errors-updates",
+      "channel": "fix",
       "name": "BSOD & Updates",
       "short_name": "BSOD & Updates",
       "icon": "🛠️",
@@ -46,6 +51,7 @@
     },
     {
       "slug": "hardware-battery",
+      "channel": "fix",
       "name": "Battery & Heat",
       "short_name": "Battery & Heat",
       "icon": "🔋",
@@ -53,10 +59,51 @@
     },
     {
       "slug": "peripherals-devices",
-      "name": "USB, Printer & Audio",
-      "short_name": "USB, Printer & Audio",
+      "channel": "fix",
+      "name": "USB, Keyboard & Audio",
+      "short_name": "USB & Peripherals",
       "icon": "🖨️",
-      "description": "Fix corrupted pen drives, printer offline queues, missing laptop sound, and mic failures."
+      "description": "Fix corrupted pen drives, laptop keyboards/touchpads, printer offline queues, and sound failures."
+    },
+    {
+      "slug": "digital-portals",
+      "channel": "fix",
+      "name": "Aadhaar, PDF & Portal Errors",
+      "short_name": "Portals & PDF",
+      "icon": "📄",
+      "description": "Solve e-Aadhaar signature not verified, DSC token Chrome errors, and govt portal PDF upload blocks."
+    },
+    {
+      "slug": "form-errors",
+      "channel": "jobs",
+      "name": "Form Upload & Payment Fixes",
+      "short_name": "Form Error Fixes",
+      "icon": "🧩",
+      "description": "Fix photo/signature KB errors, fee deducted but pending, SSC OTR Aadhaar mismatches, and server timeouts."
+    },
+    {
+      "slug": "ssc-railway",
+      "channel": "jobs",
+      "name": "SSC & Railway Form Guides",
+      "short_name": "SSC & Railway",
+      "icon": "🚆",
+      "description": "Step-by-step online form filling guides for SSC CGL, CHSL, MTS, GD, RRB NTPC, Group D, and ALP."
+    },
+    {
+      "slug": "banking-upsc",
+      "channel": "jobs",
+      "name": "Banking, UPSC & India Post",
+      "short_name": "Banking & UPSC",
+      "icon": "🏛️",
+      "description": "Detailed application guides for IBPS PO/Clerk/RRB, UPSC CSE Prelims, and India Post GDS merit forms."
+    },
+    {
+      "slug": "certificates-rules",
+      "channel": "jobs",
+      "name": "Certificates & Eligibility",
+      "short_name": "Category & Docs",
+      "icon": "📑",
+      "description": "Understand Central OBC-NCL, EWS, and SC/ST certificate formats, crucial dates, and annexure rules."
     }
   ]
 }

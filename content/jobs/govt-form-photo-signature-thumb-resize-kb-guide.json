@@ -1,0 +1,59 @@
+{
+  "slug": "govt-form-photo-signature-thumb-resize-kb-guide",
+  "priority": 1,
+  "channel": "jobs",
+  "category": "form-errors",
+  "title": "Govt Form Photo, Signature, Thumb & Handwritten Declaration Resize Guide (SSC, IBPS, RRB)",
+  "short_title": "Photo & Signature KB Fix",
+  "summary": "Exact KB size, pixel dimensions, JPG format, and SSC Live Photo rules to stop 'Invalid File Size / Dimension' errors on SSC, IBPS, RRB, and UPSC forms.",
+  "intro": "Almost 60% of Indian government job application rejections happen due to blurred photos, caps/sunglasses, wrong pixel dimensions, or oversized KB files. Use this exact specification chart and free Windows/browser method to resize documents cleanly without uploading sensitive files to shady websites.",
+  "os": "All Govt Portals (SSC, IBPS, RRB, UPSC)",
+  "safety": "Form Upload Safe",
+  "read_time": "5 min guide",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "photo-kb",
+  "diag_label": "Photo / Signature KB Error",
+  "keywords": ["govt job photo size kb", "ssc photo signature resize", "ibps handwritten declaration size", "rrb photo dimension pixel", "photo upload error invalid file"],
+  "exam_info": {
+    "board": "SSC / IBPS / RRB / UPSC / State PSC",
+    "portal": "Official Recruitment Portals",
+    "fee": "Free DIY Resize (Zero Cyber Cafe Cost)",
+    "qualification": "Applies to All Exam Applicants",
+    "official_url": "https://ssc.gov.in",
+    "doc_specs": "Photo: 20-50 KB JPG | Signature: 10-20 KB JPG | LTI/Declaration: 20-100 KB"
+  },
+  "quick_fixes": [
+    "NEVER rename a .png or .webp file to .jpg in Windows Explorer — portals check the true image header. Always Export/Save As JPEG.",
+    "For IBPS & RRB signatures: sign with a BLACK ink pen on plain white unlined paper (never in ALL CAPITAL letters).",
+    "For SSC new portal (ssc.gov.in): live webcam/app photo capture replaces old passport uploads in most CGL/CHSL/MTS/GD forms — keep a plain light wall behind you."
+  ],
+  "steps": [
+    {
+      "title": "Check Exact Exam-Wise Photo, Signature & Declaration Specifications",
+      "plain_text": "Verify the target KB range, DPI, and pixel dimensions required by SSC, IBPS, RRB, or UPSC before cropping your image.",
+      "body_html": "<p>Different Indian boards enforce strict byte and pixel limits. Match your target exam below (always cross-check the latest official notification PDF):</p><ul><li><strong>SSC Exams (ssc.gov.in):</strong> Live Photo via webcam/mySSC app with plain background &amp; both ears visible (no spectacles/cap). Signature: <strong>10 KB to 20 KB</strong>, JPEG, approx. <code>4.0 cm x 2.0 cm</code> (horizontal, clear black/blue ink, never blurred or rotated).</li><li><strong>IBPS Banking (PO / Clerk / RRB):</strong> Photo <strong>20 KB to 50 KB</strong> (<code>200 x 230 px</code>). Signature <strong>10 KB to 20 KB</strong> (<code>140 x 60 px</code>, black ink, NOT all caps). Left Thumb Impression <strong>20 KB to 50 KB</strong> (<code>240 x 240 px</code>). Handwritten Declaration <strong>50 KB to 100 KB</strong> (<code>800 x 400 px</code>, black ink on white paper).</li><li><strong>Railway RRB (NTPC / Group D / ALP):</strong> Photo <strong>30 KB to 70 KB</strong> (<code>320 x 240 px</code> to <code>35x45 mm</code> color, white background). Signature <strong>30 KB to 70 KB</strong> (running handwriting, not block letters).</li><li><strong>UPSC (OTR / CSE / NDA):</strong> Photo <strong>20 KB to 300 KB</strong> (<code>350x350</code> to <code>1000x1000 px</code>, name + photo date required in recent cycles). Signature <strong>20 KB to 300 KB</strong>.</li></ul>",
+      "note": "Avoid using WhatsApp to transfer scanned photos — WhatsApp compresses dimensions and can blur small signatures."
+    },
+    {
+      "title": "Resize Pixel Dimensions Offline Using Built-in Windows Photos or Paint",
+      "plain_text": "Open the image in Windows Paint or Photos, crop tightly around the photo/signature, resize by pixels (uncheck Maintain aspect ratio only if exact box is demanded), and Save as JPEG.",
+      "body_html": "<p>You do not need Photoshop or risky online uploaders to hit exact pixels cleanly on Windows 10/11:</p><ol><li>Right-click your photo or cropped signature &rarr; <strong>Open with</strong> &rarr; <strong>Paint</strong> (or <strong>Photos</strong>).</li><li>Use the <strong>Select</strong> &amp; <strong>Crop</strong> tool to trim extra empty white space around your signature so it looks wide and readable.</li><li>Press <kbd>Ctrl</kbd> + <kbd>W</kbd> (Resize) &rarr; switch from <em>Percentage</em> to <strong>Pixels</strong>. Enter width and height (for example <code>200</code> x <code>230</code> for IBPS photo or <code>140</code> x <code>60</code> for signature).</li><li>Click <strong>File</strong> &rarr; <strong>Save as</strong> &rarr; <strong>JPEG picture</strong> (<code>.jpg</code>).</li></ol>"
+    },
+    {
+      "title": "Fix 'Invalid File Name' & '.jpeg vs .jpg' Portal Rejections",
+      "plain_text": "Rename files using simple letters/underscores without spaces or brackets, and verify file properties say JPG.",
+      "body_html": "<p>Old ASP.NET and PHP govt portals reject filenames containing spaces, parentheses like <code>photo (1).jpg</code>, dots, or special symbols.</p><ol><li>Rename your files simply to <code>photo.jpg</code>, <code>sign.jpg</code>, <code>lti.jpg</code>, and <code>declaration.jpg</code>.</li><li>Right-click &rarr; <strong>Properties</strong> &rarr; confirm <strong>Size</strong> (not Size on disk!) sits comfortably inside the middle of the allowed range (e.g., <strong>35 KB</strong> for a 20&ndash;50 KB rule).</li></ol>"
+    },
+    {
+      "title": "How to Capture SSC Live Photo Without Getting Rejected",
+      "plain_text": "Stand facing a bright window or LED light against a plain white/cream wall, remove glasses and hats, and keep your head centered inside the frame.",
+      "body_html": "<p>SSC's MySSC app and webcam capture reject slanted, dark, or cropped faces automatically:</p><ul><li>Use a <strong>plain light-colored wall</strong> behind you with zero posters, curtains, or extra people.</li><li>Keep light <strong>in front of your face</strong> (not behind your head) so there are no shadows.</li><li><strong>Remove spectacles/glasses completely</strong> even if you wear them daily — glare causes instant form rejection.</li></ul>",
+      "warning": "Once your form preview loads, zoom in and confirm your signature is horizontal (not rotated 90 degrees sideways) before clicking Final Submit."
+    }
+  ],
+  "faqs": [
+    {"q": "Why does the portal say 'File size must be between 10KB and 20KB' even when Windows shows 19.8 KB?", "a": "Check 'Size' (exact bytes) in Properties, not 'Size on disk'. Stay around 14-17 KB so binary KB (1024 bytes) vs decimal KB (1000 bytes) never crosses the boundary."},
+    {"q": "Can I sign in BLUE ink instead of BLACK ink?", "a": "SSC accepts clear dark blue or black ink, while IBPS and RRB notifications explicitly specify BLACK ink on white unlined paper. Using a bold black gel/ball pen on plain A4 paper works everywhere."}
+  ]
+}

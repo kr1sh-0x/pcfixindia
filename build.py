@@ -1,6 +1,5 @@
 import html
 import json
-import os
 import shutil
 from datetime import date
 from pathlib import Path
@@ -9,6 +8,7 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 CONTENT_DIR = ROOT / "content"
 GUIDES_DIR = CONTENT_DIR / "guides"
+JOBS_DIR = CONTENT_DIR / "jobs"
 PAGES_DIR = CONTENT_DIR / "pages"
 
 
@@ -19,6 +19,20 @@ def load_json(path: Path):
 
 def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
+
+
+def guide_channel(guide: dict) -> str:
+    return guide.get("channel", "fix")
+
+
+def guide_url(guide: dict) -> str:
+    return f"/{guide_channel(guide)}/{guide['slug']}/"
+
+
+def render_brand_wordmark(cfg: dict) -> str:
+    prefix = cfg.get("brand_prefix", "Madad")
+    suffix = cfg.get("brand_suffix", "Karo")
+    return f'{esc(prefix)}<span class="brand-sub">{esc(suffix)}</span>'
 
 
 def render_ad_slot(cfg: dict, slot_key: str, label: str = "Advertisement") -> str:
@@ -68,14 +82,15 @@ def render_layout(
     canonical = f"{site_url}{canonical_path}"
     site_name = cfg["site_name"]
     ads_head = adsense_head_script(cfg)
+    wordmark = render_brand_wordmark(cfg)
+    brand_mark = esc(cfg.get("brand_mark", "MK"))
 
     nav_links = [
         ("/", "Home", "home"),
+        ("/fix/", "PC Fixes", "channel-fix"),
+        ("/jobs/", "Govt Jobs & Forms", "channel-jobs"),
+        ("/category/form-errors/", "Form Errors", "form-errors"),
         ("/all-guides/", "All Guides", "all"),
-        ("/category/speed-performance/", "Slow PC", "speed-performance"),
-        ("/category/wifi-network/", "Wi-Fi & BT", "wifi-network"),
-        ("/category/errors-updates/", "BSOD & Errors", "errors-updates"),
-        ("/category/hardware-battery/", "Battery & Heat", "hardware-battery"),
         ("/about/", "About", "about"),
     ]
     nav_html = "\n        ".join(
@@ -107,8 +122,8 @@ def render_layout(
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <span class="brand-badge">{esc(cfg.get("brand_mark", "PF"))}</span>
-        <span>PCFix<span class="brand-sub">India</span></span>
+        <span class="brand-badge">{brand_mark}</span>
+        <span>{wordmark}</span>
       </a>
       <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         {nav_html}
@@ -127,30 +142,30 @@ def render_layout(
       <div class="footer-grid">
         <div>
           <a class="brand" href="/">
-            <span class="brand-badge">{esc(cfg.get("brand_mark", "PF"))}</span>
-            <span>PCFix<span class="brand-sub">India</span></span>
+            <span class="brand-badge">{brand_mark}</span>
+            <span>{wordmark}</span>
           </a>
           <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.7rem 0 0;">
-            {esc(cfg["tagline"])}. Built to help Indian students, office users, and families solve everyday Windows 10/11 &amp; laptop issues safely without expensive service-center trips.
+            {esc(cfg["tagline"])}. Helping Indian students, job aspirants, and families fix Windows &amp; laptop errors safely and fill SSC, RRB, IBPS, and UPSC forms cleanly without cyber-cafe mistakes.
           </p>
         </div>
         <div>
-          <h3 style="margin: 0 0 0.65rem; font-size: 1rem;">Popular Fixes</h3>
+          <h3 style="margin: 0 0 0.65rem; font-size: 1rem;">Popular Channels &amp; Guides</h3>
           <ul class="footer-links">
-            <li><a href="/fix/laptop-hanging-slow-windows-10-11/">Slow Laptop &amp; Hanging Fix</a></li>
-            <li><a href="/fix/wifi-connected-no-internet-windows/">Wi-Fi Connected, No Internet</a></li>
-            <li><a href="/fix/blue-screen-bsod-fix-windows/">Blue Screen (BSOD) Recovery</a></li>
-            <li><a href="/fix/c-drive-full-free-space-windows/">C Drive Full Red Bar Fix</a></li>
-            <li><a href="/fix/laptop-overheating-shutting-down-fix/">Laptop Overheating Guide</a></li>
+            <li><a href="/jobs/">Govt Job Form &amp; Sarkari Guides</a></li>
+            <li><a href="/jobs/govt-form-photo-signature-thumb-resize-kb-guide/">Photo &amp; Signature KB Resize Rules</a></li>
+            <li><a href="/jobs/govt-job-fee-payment-deducted-showing-pending-fix/">Fee Deducted / Payment Pending Fix</a></li>
+            <li><a href="/fix/">All PC &amp; Laptop Troubleshooting</a></li>
+            <li><a href="/fix/aadhaar-pan-pdf-password-signature-not-verified-fix/">e-Aadhaar PDF Password &amp; Green Tick</a></li>
           </ul>
         </div>
         <div>
           <h3 style="margin: 0 0 0.65rem; font-size: 1rem;">Trust &amp; Legal</h3>
           <ul class="footer-links">
-            <li><a href="/about/">About Us</a></li>
+            <li><a href="/about/">About {esc(site_name)}</a></li>
             <li><a href="/contact/">Contact Us</a></li>
             <li><a href="/privacy-policy/">Privacy Policy</a></li>
-            <li><a href="/disclaimer/">Disclaimer &amp; Affiliate Disclosure</a></li>
+            <li><a href="/disclaimer/">Disclaimer &amp; Non-Govt Notice</a></li>
             <li><a href="/terms/">Terms &amp; Conditions</a></li>
           </ul>
         </div>
@@ -171,21 +186,69 @@ def render_layout(
 
 def render_guide_card(guide: dict, cat_map: dict) -> str:
     cat = cat_map[guide["category"]]
-    safety_class = "badge-warn" if "Caution" in guide.get("safety", "") else "badge-safe"
-    return f"""<article class="guide-card" data-category="{esc(guide["category"])}">
+    ch = guide_channel(guide)
+    safety = guide.get("safety", "Beginner Safe")
+    if "Caution" in safety or "Verify" in safety:
+        safety_class = "badge-warn"
+    else:
+        safety_class = "badge-safe"
+    href = guide_url(guide)
+    footer_left = guide.get("os", "All Govt Portals" if ch == "jobs" else "Win 10 & 11")
+    footer_right = guide.get("read_time", "5 min guide")
+    return f"""<article class="guide-card" data-channel="{esc(ch)}" data-category="{esc(guide["category"])}">
   <div>
     <div class="card-meta">
       <span class="badge badge-cat">{esc(cat["icon"])} {esc(cat["short_name"])}</span>
-      <span class="badge {safety_class}">{esc(guide.get("safety", "Beginner Safe"))}</span>
+      <span class="badge {safety_class}">{esc(safety)}</span>
     </div>
-    <h3><a href="/fix/{esc(guide["slug"])}/">{esc(guide["title"])}</a></h3>
+    <h3><a href="{esc(href)}">{esc(guide["title"])}</a></h3>
     <p>{esc(guide["summary"])}</p>
   </div>
   <div class="card-footer">
-    <span>{esc(guide.get("os", "Win 10 & 11"))}</span>
-    <span>{esc(guide.get("read_time", "4 min fix"))}</span>
+    <span>{esc(footer_left)}</span>
+    <span>{esc(footer_right)}</span>
   </div>
 </article>"""
+
+
+def render_exam_tracker_table(job_guides: list) -> str:
+    rows = []
+    for g in job_guides:
+        info = g.get("exam_info")
+        if not info:
+            continue
+        official_url = info.get("official_url", "")
+        official_cell = (
+            f'<a href="{esc(official_url)}" target="_blank" rel="noopener noreferrer">{esc(official_url.replace("https://", ""))}</a>'
+            if official_url else "&mdash;"
+        )
+        rows.append(
+            f"<tr>"
+            f"<td><strong><a href=\"{esc(guide_url(g))}\">{esc(g['short_title'])}</a></strong></td>"
+            f"<td>{esc(info.get('board', '-'))}</td>"
+            f"<td>{esc(info.get('qualification', '-'))}</td>"
+            f"<td>{esc(info.get('fee', '-'))}</td>"
+            f"<td>{official_cell}</td>"
+            f"<td><a class=\"mini-cta\" href=\"{esc(guide_url(g))}\">Form Guide &rarr;</a></td>"
+            f"</tr>"
+        )
+    if not rows:
+        return ""
+    return (
+        '<div class="tracker-wrap">'
+        '<table class="tracker-table">'
+        '<thead><tr>'
+        '<th>Exam / Form Guide</th>'
+        '<th>Board / Agency</th>'
+        '<th>Qualification / Scope</th>'
+        '<th>Fee &amp; Rules Summary</th>'
+        '<th>Official Portal</th>'
+        '<th>Walkthrough</th>'
+        '</tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody>'
+        '</table>'
+        '</div>'
+    )
 
 
 def format_gear_url(cfg: dict, item: dict) -> str:
@@ -197,13 +260,45 @@ def format_gear_url(cfg: dict, item: dict) -> str:
     return url
 
 
+def render_exam_facts_box(guide: dict) -> str:
+    info = guide.get("exam_info")
+    if not info:
+        return ""
+    fields = [
+        ("Board / Body", info.get("board")),
+        ("Official Portal", info.get("portal")),
+        ("Fee Structure", info.get("fee")),
+        ("Age Limit", info.get("age_limit")),
+        ("Eligibility / Scope", info.get("qualification")),
+        ("Photo / Upload Spec", info.get("doc_specs")),
+    ]
+    items_html = []
+    for label, val in fields:
+        if not val:
+            continue
+        if isinstance(val, str) and val.startswith("http"):
+            val_html = f'<a href="{esc(val)}" target="_blank" rel="noopener noreferrer">{esc(val)}</a>'
+        else:
+            val_html = esc(val)
+        items_html.append(
+            f'<div class="fact-item"><span class="fact-label">{esc(label)}</span><span class="fact-value">{val_html}</span></div>'
+        )
+    return (
+        '<section class="exam-facts">'
+        '<h2>Official Portal &amp; Quick Facts Summary</h2>'
+        f'<div class="facts-grid">{"".join(items_html)}</div>'
+        '</section>'
+    )
+
+
 def render_guide_page(cfg: dict, guide: dict, cat_map: dict, all_guides: list) -> str:
     cat = cat_map[guide["category"]]
+    ch = guide_channel(guide)
     site_url = cfg["site_url"].rstrip("/")
-    canonical_path = f"/fix/{guide['slug']}/"
+    canonical_path = guide_url(guide)
     full_url = f"{site_url}{canonical_path}"
 
-    quick_items = "\n        ".join(f"<li>{item}</li>" for item in guide.get("quick_fixes", []))
+    quick_items = "\n        ".join(f"<li>{esc(item)}</li>" for item in guide.get("quick_fixes", []))
 
     steps_html_parts = []
     toc_items = []
@@ -233,7 +328,6 @@ def render_guide_page(cfg: dict, guide: dict, cat_map: dict, all_guides: list) -
             f'{cmd_block}{note_block}{warn_block}'
             f'</section>'
         )
-        # Insert unobtrusive in-article AdSense slot after step 2
         if idx == 2:
             ad_mid = render_ad_slot(cfg, "in_article", "Sponsored")
             if ad_mid:
@@ -283,9 +377,10 @@ def render_guide_page(cfg: dict, guide: dict, cat_map: dict, all_guides: list) -
 
     related = [g for g in all_guides if g["slug"] != guide["slug"] and g["category"] == guide["category"]][:3]
     if len(related) < 3:
-        related += [g for g in all_guides if g["slug"] != guide["slug"] and g not in related][: 3 - len(related)]
+        same_ch = [g for g in all_guides if g["slug"] != guide["slug"] and guide_channel(g) == ch and g not in related]
+        related += same_ch[: 3 - len(related)]
     related_html = "\n".join(
-        f'<li><a href="/fix/{esc(r["slug"])}/">{esc(r["title"])}</a></li>' for r in related
+        f'<li><a href="{esc(guide_url(r))}">{esc(r["title"])}</a></li>' for r in related
     )
 
     ld_graph = [
@@ -323,23 +418,41 @@ def render_guide_page(cfg: dict, guide: dict, cat_map: dict, all_guides: list) -
             f'</div>'
         )
 
+    channel_crumb_url = "/jobs/" if ch == "jobs" else "/fix/"
+    channel_crumb_label = "Govt Jobs & Forms" if ch == "jobs" else "PC Fixes"
+    meta_env_label = "Applies to" if ch == "jobs" else "Works on"
+    related_heading = "Related Form Guides" if ch == "jobs" else "Related PC Fixes"
+
+    non_govt_notice = ""
+    if ch == "jobs":
+        non_govt_notice = (
+            '<div class="callout callout-warn">'
+            '<strong>Informational Guide Notice:</strong> MadadKaro.in is NOT an official government website. '
+            'Always confirm closing dates, vacancy changes, and fees on the official board portal before submitting.'
+            '</div>'
+        )
+
     body_html = f"""<main class="container">
   {top_ad}
   <div class="article-layout">
     <article class="article-main">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> &rsaquo;
+        <a href="{channel_crumb_url}">{channel_crumb_label}</a> &rsaquo;
         <a href="/category/{esc(cat["slug"])}/">{esc(cat["name"])}</a> &rsaquo;
         <span>{esc(guide["short_title"])}</span>
       </nav>
       <h1>{esc(guide["title"])}</h1>
       <div class="article-meta-bar">
         <span>Updated: {esc(guide.get("updated", "Dec 2026"))}</span>
-        <span>Works on: {esc(guide.get("os", "Windows 10 & 11"))}</span>
-        <span>Safety: {esc(guide.get("safety", "Beginner Safe"))}</span>
+        <span>{meta_env_label}: {esc(guide.get("os", "Windows 10 & 11"))}</span>
+        <span>Status: {esc(guide.get("safety", "Beginner Safe"))}</span>
         <span>Time: {esc(guide.get("read_time", "5 mins"))}</span>
       </div>
       <p>{esc(guide["intro"])}</p>
+
+      {non_govt_notice}
+      {render_exam_facts_box(guide)}
 
       <div class="quick-box">
         <h2>30-Second Quick Summary</h2>
@@ -364,7 +477,7 @@ def render_guide_page(cfg: dict, guide: dict, cat_map: dict, all_guides: list) -
       </div>
       {side_ad}
       <div class="side-widget">
-        <h3>Related PC Fixes</h3>
+        <h3>{related_heading}</h3>
         <ul class="toc-list">
           {related_html}
         </ul>
@@ -380,7 +493,7 @@ def render_guide_page(cfg: dict, guide: dict, cat_map: dict, all_guides: list) -
         canonical_path=canonical_path,
         body_html=body_html,
         extra_head=schema_script,
-        active_nav=guide["category"],
+        active_nav="channel-jobs" if ch == "jobs" else "channel-fix",
     )
 
 
@@ -392,10 +505,10 @@ def build_search_index(guides: list, cat_map: dict) -> str:
             "summary": g["summary"],
             "keywords": " ".join(g.get("keywords", [])),
             "categoryName": cat_map[g["category"]]["short_name"],
-            "readTime": g.get("read_time", "4 min fix"),
-            "url": f"/fix/{g['slug']}/",
+            "readTime": g.get("read_time", "5 min guide"),
+            "url": guide_url(g),
         })
-    return "window.PCFIX_INDEX = " + json.dumps(items) + ";"
+    return "window.MADAD_INDEX = " + json.dumps(items) + ";"
 
 
 def build_diag_data(guides: list) -> str:
@@ -405,39 +518,41 @@ def build_diag_data(guides: list) -> str:
             diag[g["diag_key"]] = {
                 "heading": g["short_title"],
                 "quickCheck": g["quick_fixes"][0] if g.get("quick_fixes") else g["summary"],
-                "url": f"/fix/{g['slug']}/",
+                "url": guide_url(g),
             }
-    return "window.PCFIX_DIAG = " + json.dumps(diag) + ";"
+    return "window.MADAD_DIAG = " + json.dumps(diag) + ";"
 
 
-def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
-    cat_counts = {c["slug"]: 0 for c in cfg["categories"]}
+def render_cat_cards(categories: list, guides: list) -> str:
+    cat_counts = {c["slug"]: 0 for c in categories}
     for g in guides:
         cat_counts[g["category"]] = cat_counts.get(g["category"], 0) + 1
-
-    cat_cards = "\n".join(
+    return "\n".join(
         f'<a class="cat-card" href="/category/{esc(c["slug"])}/">'
         f'<div class="cat-icon">{esc(c["icon"])}</div>'
         f'<h3>{esc(c["name"])}</h3>'
         f'<p>{esc(c["description"])}</p>'
         f'<span class="cat-count">{cat_counts.get(c["slug"], 0)} Guides &rarr;</span>'
         f'</a>'
-        for c in cfg["categories"]
+        for c in categories
     )
 
-    filter_pills = '<button class="filter-pill active" type="button" data-filter="all">All Fixes</button>\n' + "\n".join(
-        f'<button class="filter-pill" type="button" data-filter="{esc(c["slug"])}">{esc(c["icon"])} {esc(c["short_name"])}</button>'
-        for c in cfg["categories"]
-    )
 
-    cards_html = "\n".join(render_guide_card(g, cat_map) for g in guides)
+def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
+    fix_guides = [g for g in guides if guide_channel(g) == "fix"]
+    job_guides = [g for g in guides if guide_channel(g) == "jobs"]
+    fix_cats = [c for c in cfg["categories"] if c.get("channel") == "fix"]
+    job_cats = [c for c in cfg["categories"] if c.get("channel") == "jobs"]
 
+    diag_guides = [g for g in guides if g.get("diag_key")]
     diag_chips = "\n".join(
         f'<button class="diag-chip{" active" if i == 0 else ""}" type="button" data-diag="{esc(g["diag_key"])}">{esc(g["diag_label"])}</button>'
-        for i, g in enumerate(guides)
-        if g.get("diag_key")
+        for i, g in enumerate(diag_guides)
     )
-    first_diag = next((g for g in guides if g.get("diag_key")), guides[0])
+    first_diag = diag_guides[0] if diag_guides else guides[0]
+
+    job_cards_html = "\n".join(render_guide_card(g, cat_map) for g in job_guides[:6])
+    fix_cards_html = "\n".join(render_guide_card(g, cat_map) for g in fix_guides[:6])
 
     website_ld = '<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org",
@@ -452,26 +567,26 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
     body_html = f"""<section class="hero">
   <div class="container hero-grid">
     <div>
-      <span class="hero-pill">100% Free &bull; Safe Windows 10/11 Guides</span>
-      <h1>Fix Everyday Computer &amp; Laptop Problems Yourself</h1>
-      <p>Clear, beginner-safe troubleshooting guides written for everyday users in India — from hanging laptops, JioFiber Wi-Fi drops, and C drive full warnings to Blue Screen crashes.</p>
+      <span class="hero-pill">100% Free &bull; PC Fixes + Govt Job Forms for India</span>
+      <h1>Solve PC Errors &amp; Fill Govt Job Forms Without Guesswork</h1>
+      <p>Your free Indian help hub: beginner-safe Windows 10/11 &amp; Aadhaar PDF repairs alongside step-by-step SSC, RRB, IBPS, UPSC &amp; India Post form-filling guides.</p>
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">&#128269;</span>
-        <input id="site-search" class="search-input" type="search" placeholder="Search problem (e.g. slow laptop, Wi-Fi no internet, BSOD, Bluetooth)..." autocomplete="off" aria-label="Search PC fix guides" />
+        <input id="site-search" class="search-input" type="search" placeholder="Search PC error or govt form (e.g. slow laptop, SSC OTR, photo 20KB, fee pending)..." autocomplete="off" aria-label="Search MadadKaro guides" />
         <div id="search-results" class="search-results" role="region" aria-live="polite"></div>
       </div>
     </div>
 
     <div class="diag-card">
-      <h2>30-Second Quick Problem Finder</h2>
-      <p class="diag-sub">Tap what is happening on your PC right now:</p>
+      <h2>30-Second Quick Problem &amp; Form Finder</h2>
+      <p class="diag-sub">Tap what you are stuck on right now:</p>
       <div class="diag-chips">
         {diag_chips}
       </div>
       <div id="diag-output" class="diag-output">
         <h3>{esc(first_diag["short_title"])}</h3>
-        <p>{first_diag["quick_fixes"][0]}</p>
-        <a class="diag-link" href="/fix/{esc(first_diag["slug"])}/">Open Full Step-by-Step Guide &rarr;</a>
+        <p>{esc(first_diag["quick_fixes"][0])}</p>
+        <a class="diag-link" href="{esc(guide_url(first_diag))}">Open Full Step-by-Step Guide &rarr;</a>
       </div>
     </div>
   </div>
@@ -480,16 +595,48 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
 <main class="container">
   {top_ad}
 
-  <section class="section">
+  <section class="section" style="padding-bottom: 0.75rem;">
+    <div class="channel-banner-grid">
+      <div class="channel-banner channel-jobs">
+        <div>
+          <span class="badge badge-jobs">Channel 1 &bull; Aspirants &amp; Sarkari Forms</span>
+          <h3 style="margin-top:0.55rem;">Govt Job Forms, Upload &amp; Certificate Guides</h3>
+          <p>Step-by-step walkthroughs for SSC, Railway RRB, IBPS, UPSC &amp; India Post GDS — plus fixes for photo KB limits, fee pending errors, and OBC-NCL/EWS formats.</p>
+        </div>
+        <div><a class="gear-cta" href="/jobs/">Open Govt Jobs Hub ({len(job_guides)} Guides) &rarr;</a></div>
+      </div>
+      <div class="channel-banner channel-fix">
+        <div>
+          <span class="badge badge-cat">Channel 2 &bull; Home &amp; Student Computers</span>
+          <h3 style="margin-top:0.55rem;">PC, Laptop, Wi-Fi &amp; Aadhaar PDF Fixes</h3>
+          <p>Fix hanging Windows laptops, JioFiber/Airtel drops, BSOD crashes, overheating, e-Aadhaar green tick signatures, and DSC EmSigner errors without formatting.</p>
+        </div>
+        <div><a class="gear-cta" href="/fix/">Open PC Fixes Hub ({len(fix_guides)} Guides) &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 1rem;">
     <div class="section-head">
       <div>
-        <h2>Browse by Problem Category</h2>
-        <p>Focused solutions for India&apos;s top searched PC, laptop &amp; peripheral issues</p>
+        <h2>Sarkari Job Form Quick Reference Tracker</h2>
+        <p>Instant fee, eligibility, photo specs &amp; official portal directory (verify notice before applying)</p>
       </div>
-      <a href="/all-guides/" style="font-weight:700;">View All {len(guides)} Guides &rarr;</a>
+      <a href="/jobs/" style="font-weight:700;">All {len(job_guides)} Govt Form Guides &rarr;</a>
     </div>
-    <div class="cat-grid">
-      {cat_cards}
+    {render_exam_tracker_table(job_guides)}
+  </section>
+
+  <section class="section" style="padding-top: 0.75rem;">
+    <div class="section-head">
+      <div>
+        <h2>Top Govt Job Form &amp; Error Guides</h2>
+        <p>Solve upload errors, fee timeouts, and apply accurately on official portals</p>
+      </div>
+      <a href="/jobs/" style="font-weight:700;">Browse Govt Channel &rarr;</a>
+    </div>
+    <div class="guide-grid">
+      {job_cards_html}
     </div>
   </section>
 
@@ -497,14 +644,30 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
     <div class="section-head">
       <div>
         <h2>Most Searched PC &amp; Laptop Fixes</h2>
-        <p>Verified steps that protect your personal files and photos</p>
+        <p>Verified built-in Windows fixes that protect your personal documents &amp; photos</p>
       </div>
-    </div>
-    <div class="filter-bar">
-      {filter_pills}
+      <a href="/fix/" style="font-weight:700;">Browse All {len(fix_guides)} PC Fixes &rarr;</a>
     </div>
     <div class="guide-grid">
-      {cards_html}
+      {fix_cards_html}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0.5rem;">
+    <div class="section-head">
+      <div>
+        <h2>Browse All Topics by Category</h2>
+        <p>{len(guides)} step-by-step tutorials organized cleanly across PC Fixes &amp; Govt Forms</p>
+      </div>
+      <a href="/all-guides/" style="font-weight:700;">Full Directory ({len(guides)}) &rarr;</a>
+    </div>
+    <div class="cat-group-title">&#127963;&#65039; Govt Jobs, Form Errors &amp; Certificates</div>
+    <div class="cat-grid">
+      {render_cat_cards(job_cats, guides)}
+    </div>
+    <div class="cat-group-title">&#128187; PC, Laptop, Network &amp; Portal Troubleshooting</div>
+    <div class="cat-grid">
+      {render_cat_cards(fix_cats, guides)}
     </div>
   </section>
 </main>"""
@@ -522,12 +685,67 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
     )
 
 
+def render_channel_hub_page(cfg: dict, channel: str, guides: list, cat_map: dict) -> str:
+    ch_guides = [g for g in guides if guide_channel(g) == channel]
+    ch_cats = [c for c in cfg["categories"] if c.get("channel") == channel]
+    filter_pills = f'<button class="filter-pill active" type="button" data-filter="all">All ({len(ch_guides)})</button>\n' + "\n".join(
+        f'<button class="filter-pill" type="button" data-filter="{esc(c["slug"])}">{esc(c["icon"])} {esc(c["short_name"])}</button>'
+        for c in ch_cats
+    )
+    cards_html = "\n".join(render_guide_card(g, cat_map) for g in ch_guides)
+
+    if channel == "jobs":
+        title = "Govt Jobs, Sarkari Form & Upload Error Guides"
+        desc = "Complete step-by-step form-filling guides for SSC, RRB, IBPS, UPSC, India Post GDS plus photo KB resize, fee pending, and OBC-NCL/EWS certificate fixes."
+        tracker_section = (
+            '<section class="section" style="padding: 1rem 0 0;">'
+            '<h2>Sarkari Job Form Quick Tracker</h2>'
+            '<p style="color:var(--text-muted); margin-top:0.2rem;">Non-government informational hub &mdash; verify final notification dates &amp; fee rules on the linked official portal.</p>'
+            f'{render_exam_tracker_table(ch_guides)}'
+            '</section>'
+        )
+        canonical_path = "/jobs/"
+        active_nav = "channel-jobs"
+    else:
+        title = "PC, Laptop, Wi-Fi & Aadhaar PDF Troubleshooting"
+        desc = "Free Windows 10 & 11 guides for slow laptops, Wi-Fi connected no internet, BSOD crashes, overheating, e-Aadhaar PDF signatures, and DSC portal fixes."
+        tracker_section = ""
+        canonical_path = "/fix/"
+        active_nav = "channel-fix"
+
+    body_html = f"""<main class="container">
+  <section class="section">
+    <nav class="breadcrumbs"><a href="/">Home</a> &rsaquo; <span>{esc(title)}</span></nav>
+    <h1>{esc(title)}</h1>
+    <p style="color:var(--text-muted); max-width:68ch;">{esc(desc)}</p>
+    <div class="cat-grid" style="margin:1.35rem 0 0.5rem;">
+      {render_cat_cards(ch_cats, ch_guides)}
+    </div>
+    {tracker_section}
+    <h2 style="margin-top:2rem;">Step-by-Step Guides ({len(ch_guides)})</h2>
+    <div class="filter-bar" style="margin-top:0.9rem;">{filter_pills}</div>
+    <div class="guide-grid">{cards_html}</div>
+  </section>
+</main>"""
+    return render_layout(
+        cfg,
+        title=f"{title} | {cfg['site_name']}",
+        description=desc,
+        canonical_path=canonical_path,
+        body_html=body_html,
+        active_nav=active_nav,
+    )
+
+
 def render_category_page(cfg: dict, cat: dict, guides: list, cat_map: dict) -> str:
     cat_guides = [g for g in guides if g["category"] == cat["slug"]]
+    ch = cat.get("channel", "fix")
+    parent_url = "/jobs/" if ch == "jobs" else "/fix/"
+    parent_label = "Govt Jobs & Forms" if ch == "jobs" else "PC Fixes"
     cards_html = "\n".join(render_guide_card(g, cat_map) for g in cat_guides)
     body_html = f"""<main class="container">
   <section class="section">
-    <nav class="breadcrumbs"><a href="/">Home</a> &rsaquo; <span>{esc(cat["name"])}</span></nav>
+    <nav class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="{parent_url}">{parent_label}</a> &rsaquo; <span>{esc(cat["name"])}</span></nav>
     <h1>{esc(cat["icon"])} {esc(cat["name"])}</h1>
     <p style="color:var(--text-muted); max-width:65ch; margin-bottom:1.5rem;">{esc(cat["description"])}</p>
     <div class="guide-grid">
@@ -537,33 +755,40 @@ def render_category_page(cfg: dict, cat: dict, guides: list, cat_map: dict) -> s
 </main>"""
     return render_layout(
         cfg,
-        title=f"{cat['name']} Fixes | {cfg['site_name']}",
+        title=f"{cat['name']} | {cfg['site_name']}",
         description=cat["description"],
         canonical_path=f"/category/{cat['slug']}/",
         body_html=body_html,
-        active_nav=cat["slug"],
+        active_nav=cat["slug"] if cat["slug"] == "form-errors" else f"channel-{ch}",
     )
 
 
 def render_all_guides_page(cfg: dict, guides: list, cat_map: dict) -> str:
-    filter_pills = '<button class="filter-pill active" type="button" data-filter="all">All ({len(guides)})</button>\n'.replace("{len(guides)}", str(len(guides))) + "\n".join(
-        f'<button class="filter-pill" type="button" data-filter="{esc(c["slug"])}">{esc(c["icon"])} {esc(c["short_name"])}</button>'
-        for c in cfg["categories"]
+    fix_count = sum(1 for g in guides if guide_channel(g) == "fix")
+    job_count = sum(1 for g in guides if guide_channel(g) == "jobs")
+    filter_pills = (
+        f'<button class="filter-pill active" type="button" data-filter="all">All ({len(guides)})</button>\n'
+        f'<button class="filter-pill" type="button" data-filter="channel:jobs">Govt Jobs &amp; Forms ({job_count})</button>\n'
+        f'<button class="filter-pill" type="button" data-filter="channel:fix">PC &amp; Laptop Fixes ({fix_count})</button>\n'
+        + "\n".join(
+            f'<button class="filter-pill" type="button" data-filter="{esc(c["slug"])}">{esc(c["icon"])} {esc(c["short_name"])}</button>'
+            for c in cfg["categories"]
+        )
     )
     cards_html = "\n".join(render_guide_card(g, cat_map) for g in guides)
     body_html = f"""<main class="container">
   <section class="section">
     <nav class="breadcrumbs"><a href="/">Home</a> &rsaquo; <span>All Guides</span></nav>
-    <h1>All PC &amp; Laptop Troubleshooting Guides</h1>
-    <p style="color:var(--text-muted); max-width:65ch;">Complete directory of free step-by-step computer fixes for Windows 10, Windows 11, Wi-Fi, printers, pen drives, and hardware.</p>
+    <h1>All {len(guides)} Guides: PC Fixes &amp; Govt Job Forms</h1>
+    <p style="color:var(--text-muted); max-width:68ch;">Complete directory of free step-by-step computer troubleshooting articles, Aadhaar PDF repairs, and Sarkari form-filling guides on {esc(cfg["site_name"])}.</p>
     <div class="filter-bar" style="margin-top:1.2rem;">{filter_pills}</div>
     <div class="guide-grid">{cards_html}</div>
   </section>
 </main>"""
     return render_layout(
         cfg,
-        title=f"All Troubleshooting Guides | {cfg['site_name']}",
-        description=f"Browse all {len(guides)} step-by-step Windows and laptop repair guides on {cfg['site_name']}.",
+        title=f"All Guides ({len(guides)}) | {cfg['site_name']}",
+        description=f"Browse all {len(guides)} Windows troubleshooting and Indian govt job form guides on {cfg['site_name']}.",
         canonical_path="/all-guides/",
         body_html=body_html,
         active_nav="all",
@@ -598,26 +823,31 @@ def main():
     cfg = load_json(ROOT / "site_config.json")
     cat_map = {c["slug"]: c for c in cfg["categories"]}
 
-    guides = [load_json(p) for p in sorted(GUIDES_DIR.glob("*.json"))]
-    guides.sort(key=lambda g: g.get("priority", 99))
+    pc_guides = [load_json(p) for p in sorted(GUIDES_DIR.glob("*.json"))]
+    for g in pc_guides:
+        g.setdefault("channel", "fix")
 
+    job_guides = [load_json(p) for p in sorted(JOBS_DIR.glob("*.json"))]
+    for g in job_guides:
+        g.setdefault("channel", "jobs")
+
+    guides = sorted(pc_guides + job_guides, key=lambda g: (0 if guide_channel(g) == "jobs" else 1, g.get("priority", 99)))
     static_pages = [load_json(p) for p in sorted(PAGES_DIR.glob("*.json"))]
 
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True, exist_ok=True)
 
-    # Copy assets & Cloudflare headers
     shutil.copytree(ROOT / "assets", DIST / "assets")
     if (DIST / "assets" / "_headers").exists():
         shutil.move(str(DIST / "assets" / "_headers"), str(DIST / "_headers"))
 
-    # Favicon SVG
+    brand_mark = esc(cfg.get("brand_mark", "MK"))
     favicon_svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
         '<rect width="64" height="64" rx="16" fill="#1d4ed8"/>'
-        '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" '
-        'font-family="Arial, sans-serif" font-weight="900" font-size="28" fill="#ffffff">PF</text>'
+        f'<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" '
+        f'font-family="Arial, sans-serif" font-weight="900" font-size="27" fill="#ffffff">{brand_mark}</text>'
         '</svg>'
     )
     write_page("assets/favicon.svg", favicon_svg)
@@ -625,45 +855,47 @@ def main():
     urls_for_sitemap = []
     today = date.today().isoformat()
 
-    # Home
     write_page("index.html", render_home_page(cfg, guides, cat_map))
     urls_for_sitemap.append(("/", "1.0", today))
 
-    # All Guides
+    write_page("fix/index.html", render_channel_hub_page(cfg, "fix", guides, cat_map))
+    urls_for_sitemap.append(("/fix/", "0.95", today))
+
+    write_page("jobs/index.html", render_channel_hub_page(cfg, "jobs", guides, cat_map))
+    urls_for_sitemap.append(("/jobs/", "0.95", today))
+
     write_page("all-guides/index.html", render_all_guides_page(cfg, guides, cat_map))
     urls_for_sitemap.append(("/all-guides/", "0.9", today))
 
-    # Categories
     for cat in cfg["categories"]:
         write_page(f"category/{cat['slug']}/index.html", render_category_page(cfg, cat, guides, cat_map))
         urls_for_sitemap.append((f"/category/{cat['slug']}/", "0.85", today))
 
-    # Guides
     for g in guides:
-        write_page(f"fix/{g['slug']}/index.html", render_guide_page(cfg, g, cat_map, guides))
-        urls_for_sitemap.append((f"/fix/{g['slug']}/", "0.9", g.get("updated", today)))
+        rel_out = f"{guide_channel(g)}/{g['slug']}/index.html"
+        write_page(rel_out, render_guide_page(cfg, g, cat_map, guides))
+        urls_for_sitemap.append((guide_url(g), "0.9", g.get("updated", today)))
 
-    # Static trust pages
     for page in static_pages:
         write_page(f"{page['slug']}/index.html", render_static_page(cfg, page))
         urls_for_sitemap.append((f"/{page['slug']}/", "0.5", today))
 
-    # 404 Page
     not_found_body = """<main class="container">
   <div class="page-card" style="text-align:center;">
-    <h1>404 &mdash; Fix Guide Not Found</h1>
-    <p style="color:var(--text-muted);">The page you looked for may have moved. Browse all computer &amp; laptop fixes below.</p>
-    <p style="margin-top:1.3rem;"><a class="gear-cta" href="/">Back to Home &rarr;</a> &nbsp; <a class="gear-cta" href="/all-guides/">Browse All Guides</a></p>
+    <h1>404 &mdash; Page Not Found</h1>
+    <p style="color:var(--text-muted);">The guide you looked for may have moved. Choose a channel below to browse all tutorials.</p>
+    <p style="margin-top:1.3rem;">
+      <a class="gear-cta" href="/jobs/">Govt Jobs &amp; Forms &rarr;</a> &nbsp;
+      <a class="gear-cta" href="/fix/">PC &amp; Laptop Fixes &rarr;</a> &nbsp;
+      <a class="gear-cta" href="/">Home</a>
+    </p>
   </div>
 </main>"""
     write_page("404.html", render_layout(cfg, title=f"Page Not Found | {cfg['site_name']}", description="Page not found.", canonical_path="/404.html", body_html=not_found_body))
 
-    # robots.txt
     site_url = cfg["site_url"].rstrip("/")
-    robots = f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n"
-    write_page("robots.txt", robots)
+    write_page("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n")
 
-    # ads.txt
     pub_id = cfg["monetization"]["adsense_publisher_id"]
     if cfg["monetization"].get("adsense_enabled") and "XXXX" not in pub_id:
         ads_txt = f"google.com, {pub_id}, DIRECT, f08c47fec0942fa0\n"
@@ -671,15 +903,13 @@ def main():
         ads_txt = "# Replace ca-pub-XXXXXXXXXXXXXXXX with your AdSense publisher ID and set adsense_enabled=true in site_config.json\n# google.com, ca-pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0\n"
     write_page("ads.txt", ads_txt)
 
-    # sitemap.xml
     url_nodes = "\n".join(
         f"  <url><loc>{esc(site_url + path)}</loc><lastmod>{esc(lastmod)}</lastmod><priority>{prio}</priority></url>"
         for path, prio, lastmod in urls_for_sitemap
     )
-    sitemap = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{url_nodes}\n</urlset>\n'
-    write_page("sitemap.xml", sitemap)
+    write_page("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{url_nodes}\n</urlset>\n')
 
-    print(f"Built {len(urls_for_sitemap)} pages + 404.html + sitemap.xml + robots.txt + ads.txt into {DIST}")
+    print(f"Built {len(urls_for_sitemap)} pages ({len(pc_guides)} PC + {len(job_guides)} Jobs) + 404/sitemap/robots/ads.txt into {DIST}")
 
 
 if __name__ == "__main__":

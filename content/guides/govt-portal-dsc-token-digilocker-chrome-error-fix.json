@@ -1,0 +1,55 @@
+{
+  "slug": "govt-portal-dsc-token-digilocker-chrome-error-fix",
+  "priority": 10,
+  "channel": "fix",
+  "category": "digital-portals",
+  "title": "DSC Token Not Detected, EmSigner & Govt Portal Pop-up Errors in Chrome/Edge",
+  "short_title": "DSC Token & Portal Error Fix",
+  "summary": "Fix USB DSC token not recognized, EmSigner failed to start, blocked payment pop-ups, and DigiLocker/Parivahan errors on Windows 10 & 11.",
+  "intro": "Trying to sign an Income Tax, GST, EPFO, e-Tender, or scholarship form using a USB DSC token (ePass2003 / ProxKey / mToken) or open a payment receipt pop-up, only to hit 'EmSigner not running' or 'Pop-up blocked'? Here is how to fix Indian portal compatibility issues on Windows.",
+  "os": "Windows 10 & 11",
+  "safety": "Beginner Safe",
+  "read_time": "5 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "portal-dsc",
+  "diag_label": "DSC / EmSigner / Portal Error",
+  "keywords": ["dsc token not detected", "emsigner error windows 11", "govt portal popup blocked", "epass2003 driver", "digilocker error chrome"],
+  "quick_fixes": [
+    "Always allow Pop-ups and Redirects in Chrome/Edge for the exact .gov.in portal URL before clicking Pay Fee or Print Receipt.",
+    "Plug USB DSC tokens directly into a motherboard USB 2.0/3.0 port — avoid loose front-panel hubs.",
+    "Run EmSigner as Administrator and allow Java/local loopback ports (1585 / 2015) if prompted by Windows Firewall."
+  ],
+  "steps": [
+    {
+      "title": "Allow Pop-ups for Payment Receipts & Admit Cards",
+      "plain_text": "Click the padlock/tune icon left of the URL bar in Chrome or Edge, open Site settings, and set Pop-ups and redirects to Allow.",
+      "body_html": "<p>Indian govt portals (SSC, IBPS, Parivahan, Income Tax) open payment gateways and print receipts in new pop-up windows that Chrome blocks by default.</p><ol><li>Open the govt portal in Chrome or Microsoft Edge.</li><li>Click the <strong>Tune / Lock icon</strong> just left of the website address.</li><li>Click <strong>Site settings</strong> &rarr; scroll to <strong>Pop-ups and redirects</strong> &rarr; change from <em>Block</em> to <strong>Allow</strong>.</li><li>Reload the tab and click Print/Pay again.</li></ol>"
+    },
+    {
+      "title": "Fix 'EmSigner Service Failed' or Connection Refused",
+      "plain_text": "Restart EmSigner as Administrator and enable Chrome allow-insecure-localhost flag only if localhost certificate prompts fail on older govt portals.",
+      "body_html": "<p>Portals like GST, MCA, and e-Tenders talk to your USB DSC through a local background helper called <strong>emSigner</strong>.</p><ol><li>Press <kbd>Win</kbd>, search <strong>emSigner</strong> (GST/MCA/EPFO version matching your portal), right-click and choose <strong>Run as administrator</strong>.</li><li>Right-click the Windows taskbar clock tray icon and confirm emSigner says <strong>Started</strong>.</li><li>If Chrome blocks local HTTPS loopback (`127.0.0.1`), open a new tab to <code>https://127.0.0.1:1585</code> (or the port shown in your portal FAQ), click <strong>Advanced</strong> &rarr; <strong>Proceed to localhost (unsafe)</strong> once, then retry signing on the portal.</li></ol>",
+      "note": "Do NOT install multiple emSigner versions running simultaneously — close GST emSigner before running EPFO/Income Tax emSigner because they compete for local ports."
+    },
+    {
+      "title": "Reinstall Official USB Token Drivers Without Losing the Certificate",
+      "plain_text": "Open This PC, locate the virtual CD drive created by your ePass2003/ProxKey USB token, and run the built-in setup installer as Administrator.",
+      "body_html": "<p>USB DSC tokens carry their own driver installer inside a built-in read-only CD partition.</p><ol><li>Plug in your DSC token and wait 10 seconds.</li><li>Open <strong>File Explorer</strong> (<kbd>Win</kbd> + <kbd>E</kbd>) &rarr; <strong>This PC</strong>.</li><li>Double-click the CD drive icon labeled <strong>ePass2003</strong>, <strong>WD PROXKEY</strong>, or <strong>mToken</strong> and run the driver setup.</li><li>Restart your browser completely after installation.</li></ol>",
+      "warning": "Never format or erase a DSC token using disk tools — its internal private key cannot be recovered once wiped."
+    },
+    {
+      "title": "Use Edge IE Mode for Legacy State Tenders & Scholarship Portals",
+      "plain_text": "Enable 'Allow sites to be reloaded in Internet Explorer mode' inside Microsoft Edge Settings -> Default browser for older ActiveX/Java portals.",
+      "body_html": "<p>Some state PWD/tender and legacy university portals still require Internet Explorer compatibility.</p><ol><li>Open <strong>Microsoft Edge</strong> &rarr; click <strong>...</strong> &rarr; <strong>Settings</strong> &rarr; <strong>Default browser</strong>.</li><li>Set <strong>Allow sites to be reloaded in Internet Explorer mode (IE mode)</strong> to <strong>Allow</strong> and restart Edge.</li><li>Open the legacy govt portal, click <strong>...</strong> &rarr; <strong>Reload in Internet Explorer mode</strong>.</li></ol>"
+    }
+  ],
+  "when_to_visit_service_center": "If the USB DSC token fails to appear in Device Manager or File Explorer on two different Windows PCs, the hardware chip or certificate validity has expired — contact your DSC issuer/Certifying Authority.",
+  "faqs": [
+    {"q": "Will reinstalling the ePass2003 or ProxKey driver delete my Digital Signature certificate?", "a": "No. The driver only lets Windows talk to the USB chip. Your certificate remains stored safely inside the hardware token PIN-protected memory."},
+    {"q": "Why does DigiLocker or SBI Collect fail on Brave browser?", "a": "Aggressive ad/tracker shields in Brave or third-party adblockers break bank SSO redirects. Disable shields temporarily or use clean Chrome/Edge in normal mode during govt transactions."}
+  ],
+  "gear": [
+    {"name": "4-Port Powered USB 3.0 Hub", "reason": "Helpful if your laptop only has USB-C ports and needs a stable connection for DSC tokens + external mouse.", "url": "https://www.amazon.in/s?k=usb+c+to+usb+3.0+hub"}
+  ]
+}

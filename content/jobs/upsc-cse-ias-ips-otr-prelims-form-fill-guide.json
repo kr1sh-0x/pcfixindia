@@ -1,0 +1,56 @@
+{
+  "slug": "upsc-cse-ias-ips-otr-prelims-form-fill-guide",
+  "priority": 10,
+  "channel": "jobs",
+  "category": "banking-upsc",
+  "title": "UPSC Civil Services (IAS/IPS) OTR & Prelims Form Guide: Attempts, Optional & Document Rules",
+  "short_title": "UPSC CSE & OTR Guide",
+  "summary": "Complete guide to UPSC One-Time Registration (upsconline.nic.in) and Civil Services Prelims application — photo name/date rule, attempt count, optional subject, and ID proof.",
+  "intro": "Filling the Union Public Service Commission (UPSC CSE / IFoS) form on upsconline.nic.in starts with One-Time Registration (OTR) and strict compliance with UPSC's updated photograph rules, Prelims exam center selection (first-apply-first-allot), and optional subject locking for Mains.",
+  "os": "upsconline.nic.in (UPSC OTR Portal)",
+  "safety": "First-Apply-First-Allot Centers",
+  "read_time": "6 min guide",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "keywords": ["upsc cse form kaise bhare", "upsc otr registration upsconline", "upsc photo name and date rule", "upsc prelims center allotment", "upsc attempt count rules"],
+  "exam_info": {
+    "board": "Union Public Service Commission (UPSC)",
+    "portal": "https://upsconline.nic.in",
+    "fee": "Gen / OBC / EWS Male: Rs. 100 | Female / SC / ST / PwBD: Rs. 0 (Exempt)",
+    "age_limit": "21-32 yrs (UR) + 3 yrs (OBC) + 5 yrs (SC/ST) as on Aug 1 cutoff",
+    "qualification": "Graduate Degree (Final year awaiting result allowed for Prelims per rules)",
+    "official_url": "https://upsc.gov.in",
+    "doc_specs": "Photo 20-300 KB (Name + Date Printed if required) + Sign 20-300 KB + Govt ID PDF"
+  },
+  "quick_fixes": [
+    "UPSC Prelims Exam Centers work on 'First-Apply-First-Allot' basis — popular centers like Delhi, Jaipur, Prayagraj, and Bengaluru fill up in the first few days!",
+    "Keep the EXACT original Photo ID Card (Aadhaar/PAN/Passport/Voter ID) PDF uploaded in Part-II ready — you must carry that same physical ID card to the exam hall.",
+    "Carefully check UPSC's photograph instruction in the current notification (recent cycles require a fresh photo with Candidate Name + Date of Photograph printed at the bottom)."
+  ],
+  "steps": [
+    {
+      "title": "Register UPSC OTR & Lock Permanent Identity Fields",
+      "plain_text": "Sign up once on upsconline.nic.in with your 10th Certificate Name, Parent Names, Gender, Email, and Mobile, verifying every field before locking OTR.",
+      "body_html": "<p>UPSC OTR is shared across Civil Services (IAS/IPS), CDS, NDA, CAPF, and IES:</p><ol><li>Visit <code>https://upsconline.nic.in</code> &rarr; click <strong>New Registration</strong>.</li><li>Fill Name &amp; DOB strictly per your <strong>Class 10th Board Certificate</strong>.</li><li>Note that UPSC allows <strong>only ONE lifetime modification window</strong> for key OTR profile fields after initial registration — double-check every spelling before submitting OTR.</li></ol>"
+    },
+    {
+      "title": "Complete Prelims Part-I (Reservation, Qualification, Attempts & Mains Medium/Optional)",
+      "plain_text": "Fill Part-I carefully, including Number of Attempts already availed, CSE/IFoS choice, Mains Language Medium, and Optional Subject (you commit these early for UPSC CSE).",
+      "body_html": "<p>Inside the active Civil Services Examination link:</p><ul><li><strong>Attempts Counted:</strong> Remember UPSC rules: merely <em>filling</em> the Prelims form and skipping both papers does NOT count as an attempt, whereas sitting in even ONE Prelims paper counts as an attempt used.</li><li><strong>CSE vs IFoS:</strong> Science/Engineering/Agriculture/Forestry graduates can tick <em>Both Civil Services &amp; Indian Forest Service</em> if interested (check IFoS degree list carefully!).</li><li><strong>Optional Subject &amp; Paper Medium:</strong> Select carefully; changing Optional/Center after submission is generally restricted outside narrow correction dates.</li></ul>"
+    },
+    {
+      "title": "Upload Photo (Check Name & Date Rule), Signature & Single PDF Govt ID",
+      "plain_text": "Format your photograph per latest UPSC pixel/name-date notice (20-300 KB JPG), signature (20-300 KB JPG), and merge front+back of your Govt Photo ID into a clean PDF (20-300 KB).",
+      "body_html": "<p>UPSC specifies 350x350 to 1000x1000 px dimensions and PDF upload for your Photo ID:</p><ul><li><strong>Photo Check:</strong> Check the latest CSE PDF to confirm whether <strong>Name + Date photo was taken</strong> (within 10 days of notification) is mandatory at the bottom of the photo, and 3/4th face coverage is visible.</li><li><strong>Govt Photo ID PDF:</strong> Combine front and back of Aadhaar/PAN/Voter ID/Passport cleanly into one <code>.pdf</code> file (20&ndash;300 KB, readable text).</li></ul>"
+    },
+    {
+      "title": "Lock Prelims Exam Center Early & Complete Part-II Fee Payment",
+      "plain_text": "Submit Rs. 100 via UPI/SBI/Card (or skip if exempt), immediately choose your preferred Prelims city before seats cap out, and save the Final Submitted Application PDF.",
+      "body_html": "<p>Never stop after Part-I! An application is incomplete until you pay Rs. 100 (for Gen/OBC/EWS male), upload Photo/Sign/ID, select your Prelims Examination Center (First-Apply-First-Allot), and see the final Registration ID receipt.</p>"
+    }
+  ],
+  "faqs": [
+    {"q": "If I fill the UPSC Prelims form and remain absent on exam day, does my attempt count?", "a": "No. Under UPSC rules, an attempt is counted only if you actually appear in at least one paper of the Preliminary Examination."},
+    {"q": "What if I forget my UPSC OTR password or registered mobile changed?", "a": "UPSC OTR dashboard includes Forgot Password and limited Contact/Email change links with OTP verification — keep your primary Gmail permanently active."}
+  ]
+}

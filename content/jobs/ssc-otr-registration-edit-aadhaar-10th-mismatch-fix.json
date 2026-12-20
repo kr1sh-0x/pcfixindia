@@ -1,0 +1,58 @@
+{
+  "slug": "ssc-otr-registration-edit-aadhaar-10th-mismatch-fix",
+  "priority": 3,
+  "channel": "jobs",
+  "category": "form-errors",
+  "title": "SSC OTR Registration, Aadhaar Mismatch & 10th Roll Number Edit Guide (ssc.gov.in)",
+  "short_title": "SSC OTR & Aadhaar Fix",
+  "summary": "Fix SSC One-Time Registration (OTR) mistakes, Aadhaar number already exists errors, wrong 10th marksheet name/DOB, and Edit OTR rules on ssc.gov.in.",
+  "intro": "Staff Selection Commission's portal (ssc.gov.in) uses One-Time Registration (OTR) for CGL, CHSL, MTS, GD, CPO, and Selection Post exams. Because OTR pulls permanent identity fields into every exam form, fixing a typo in your Name, Father's Name, DOB, or 10th Roll Number requires careful steps before final submission.",
+  "os": "ssc.gov.in (New OTR Portal)",
+  "safety": "Verify Against 10th Marksheet",
+  "read_time": "6 min guide",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "diag_key": "ssc-otr",
+  "diag_label": "SSC OTR / Aadhaar Mismatch",
+  "keywords": ["ssc otr edit kaise kare", "ssc otr aadhaar already exists", "ssc 10th roll number mismatch", "ssc.gov.in otr forgot password", "name mismatch aadhaar vs 10th certificate"],
+  "exam_info": {
+    "board": "Staff Selection Commission (SSC)",
+    "portal": "https://ssc.gov.in",
+    "fee": "OTR Registration is 100% Free",
+    "qualification": "10th / Matriculation Certificate is Master Proof",
+    "official_url": "https://ssc.gov.in",
+    "doc_specs": "Keep 10th Marksheet, Aadhaar/Voter ID/PAN & Active Email/Mobile Ready"
+  },
+  "quick_fixes": [
+    "SSC treats your Class 10th / Matriculation Certificate spelling and Date of Birth as the FINAL authority — match every OTR letter to your 10th marksheet, NOT Aadhaar typos.",
+    "Never create a second OTR with another email/mobile if Aadhaar says 'Already Exists' — duplicate OTRs can lead to debarment.",
+    "You can edit OTR details anytime BEFORE filling a live exam form (or outside active window restrictions) via Login -> My Profile -> Edit Details."
+  ],
+  "steps": [
+    {
+      "title": "Match Name & DOB Strictly to Class 10th Certificate (Not Aadhaar)",
+      "plain_text": "Enter your Name, Father's Name, Mother's Name, and DOB exactly as printed on your 10th Matriculation marksheet, without salutations like Mr./Shri/Late.",
+      "body_html": "<p>During SSC Document Verification (DV), officers compare your online form character-by-character against your <strong>Class 10th Board Certificate</strong>.</p><ul><li>Do NOT write <code>Shri</code>, <code>Smt</code>, <code>Late</code>, or <code>Km</code> before parents' names unless printed on your 10th marksheet.</li><li>If your Aadhaar card has a spelling error or missing middle name compared to your 10th certificate, still enter the <strong>10th certificate spelling</strong> in OTR and get Aadhaar corrected separately via UIDAI.</li></ul>"
+    },
+    {
+      "title": "Fix 'Aadhaar Number / Email Already Exists' Without Creating Duplicate OTR",
+      "plain_text": "Use Forgot Registration Number / Password on ssc.gov.in with your mobile or email rather than registering again with Voter ID or PAN.",
+      "body_html": "<p>Remember that older registrations on the retired <code>ssc.nic.in</code> domain do NOT automatically carry over to <code>ssc.gov.in</code> — every candidate creates ONE fresh OTR on <code>ssc.gov.in</code>. However, if you already created one on <code>ssc.gov.in</code> and forgot your ID:</p><ol><li>Go to <code>ssc.gov.in</code> &rarr; click <strong>Login or Register</strong> &rarr; click <strong>Forgot Password</strong>.</li><li>Enter your registered Email ID or Mobile Number &amp; verify OTP.</li><li>Your OTR Registration Number is emailed/shown instantly.</li></ol>",
+      "warning": "If someone accidentally linked your Aadhaar or you cannot recover access, contact SSC Regional Helpdesk immediately instead of using a sibling's ID."
+    },
+    {
+      "title": "How to Edit OTR Details Safely on ssc.gov.in",
+      "plain_text": "Log into ssc.gov.in, open your Dashboard profile/OTR section, click Edit, update incorrect board/roll number/address fields, and save with OTP.",
+      "body_html": "<p>Follow these steps when correcting OTR mistakes:</p><ol><li>Log in at <code>ssc.gov.in</code> using your OTR Registration Number &amp; Password.</li><li>Look for <strong>One Time Registration</strong> / <strong>Edit Registration Details</strong> inside your candidate dashboard.</li><li>Verify <strong>Education Board</strong>, <strong>10th Roll Number</strong> (enter exact digits/code printed under Roll No, without extra hyphens if disallowed), and <strong>Year of Passing</strong>.</li><li>Save and verify with OTP. Note that during an active exam correction window, OTR modifications may require a paid exam-specific correction fee for that submitted form.</li></ol>"
+    },
+    {
+      "title": "Fix Common 'Invalid 10th Roll Number' Errors (CBSE/UP/Bihar Boards)",
+      "plain_text": "Check instructions next to the Roll Number box: some state boards use Roll Code + Roll Number or pure numeric digits only.",
+      "body_html": "<p>Students from Bihar Board, UP Board, and CBSE often get confused by Roll Code vs Roll Number:</p><ul><li>Read the red hint line under SSC's Roll Number field: SSC asks strictly for what appears under <strong>Roll No.</strong> (for example CBSE uses 7 digits; do not enter Roll Code unless your board prints both together without a separate column).</li><li>Special characters like <code>/</code> or spaces are stripped — enter alphanumeric digits cleanly.</li></ul>"
+    }
+  ],
+  "faqs": [
+    {"q": "What if my Aadhaar name differs slightly from my 10th marksheet during SSC exam center entry?", "a": "Carry your 10th certificate AND an original alternate Govt ID (PAN Card, Voter ID, Driving License, or Passport) whose name matches 10th, plus update Aadhaar promptly at an Aadhaar Seva Kendra."},
+    {"q": "Did old ssc.nic.in registrations automatically move to ssc.gov.in?", "a": "No. SSC launched the new ssc.gov.in portal in 2024 and required all candidates to create one fresh OTR on ssc.gov.in."}
+  ]
+}

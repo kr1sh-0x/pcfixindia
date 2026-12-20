@@ -1,0 +1,53 @@
+{
+  "slug": "laptop-keyboard-touchpad-not-working-windows-fix",
+  "priority": 14,
+  "channel": "fix",
+  "category": "peripherals-devices",
+  "title": "Laptop Keyboard Typing Wrong Keys or Touchpad Not Working? 5 Fixes",
+  "short_title": "Keyboard & Touchpad Fix",
+  "summary": "Fix dead laptop keys, numbers typing instead of letters, stuck Fn lock, and frozen Windows 10/11 touchpads in minutes.",
+  "intro": "Is your laptop keyboard typing numbers like 4-5-6 instead of U-I-O, not responding at all, or has the touchpad pointer completely vanished on Windows 10/11? Before blaming hardware damage, test these safe keyboard-shortcut and driver fixes.",
+  "os": "Windows 10 & 11",
+  "safety": "Beginner Safe",
+  "read_time": "4 min fix",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "keywords": ["laptop keyboard not working", "touchpad not working windows 11", "keyboard typing numbers", "fn lock laptop", "i2c hid device error"],
+  "quick_fixes": [
+    "Check the Touchpad Lock key on your F-row (usually F5-F10 or Fn + F6/F7/F9) — a single accidental press disables the touchpad.",
+    "Disable Filter Keys (hold Shift for 8 seconds accidentally turns it on and blocks fast typing).",
+    "Press Fn + NumLk if letters like J/K/L/U/I/O suddenly type numbers."
+  ],
+  "steps": [
+    {
+      "title": "Unlock Touchpad Shortcut & NumLock / Filter Keys",
+      "plain_text": "Check the touchpad-off icon on F1-F12 keys, press Fn + Esc or Fn + NumLk, and disable Filter Keys under Windows Accessibility settings.",
+      "body_html": "<p>Almost half of sudden keyboard/touchpad stops are accidental shortcut toggles:</p><ul><li><strong>Touchpad dead:</strong> Look closely at keys <kbd>F1</kbd> through <kbd>F12</kbd> for a tiny rectangle with a line through it (common on Lenovo, HP, Asus, Acer). Press it once or with <kbd>Fn</kbd>.</li><li><strong>Letters typing numbers (U=4, I=5, O=6):</strong> Press <kbd>Fn</kbd> + <kbd>NumLk</kbd> (or <kbd>Insert</kbd> on compact keyboards).</li><li><strong>Keyboard needs long press to type:</strong> Go to <strong>Settings</strong> &rarr; <strong>Accessibility</strong> &rarr; <strong>Keyboard</strong> &rarr; turn OFF <strong>Filter Keys</strong>.</li></ul>"
+    },
+    {
+      "title": "Verify English (India) / English (US) Keyboard Layout",
+      "plain_text": "Press Win + Space to switch back to English (India) or English (US) if keys like @, \", or backslash appear swapped.",
+      "body_html": "<p>If typing <code>@</code> outputs <code>&quot;</code> instead, Windows switched to English (UK) layout. Press <kbd>Win</kbd> + <kbd>Space</kbd> to cycle back to <strong>ENG IN</strong> or <strong>ENG US</strong> in the bottom-right taskbar.</p>"
+    },
+    {
+      "title": "Reinstall Keyboard / I2C HID Touchpad Driver",
+      "plain_text": "Open Device Manager via Win + X, expand Mice and other pointing devices or Human Interface Devices (I2C HID), uninstall the driver without deleting files, and reboot.",
+      "body_html": "<p>Windows updates sometimes leave the I2C touchpad controller stuck with a yellow triangle.</p><ol><li>Press <kbd>Win</kbd> + <kbd>X</kbd> (or plug in a temporary USB mouse) and open <strong>Device Manager</strong>.</li><li>Expand <strong>Human Interface Devices</strong> and look for <strong>I2C HID Device</strong> (or expand <strong>Keyboards</strong> &rarr; <strong>Standard PS/2 Keyboard</strong>).</li><li>Right-click &rarr; <strong>Uninstall device</strong> (do NOT check 'Attempt to remove driver' if shown).</li><li>Restart your laptop so Windows reinstalls the clean factory driver automatically.</li></ol>",
+      "command": "devmgmt.msc"
+    },
+    {
+      "title": "Test Keys in BIOS or External USB Keyboard (Hardware Check)",
+      "plain_text": "Use On-Screen Keyboard (osk) or an external USB keyboard to separate Windows bugs from physical ribbon/liquid damage.",
+      "body_html": "<p>Press <kbd>Ctrl</kbd> + <kbd>Win</kbd> + <kbd>O</kbd> to launch the built-in <strong>On-Screen Keyboard</strong>. If a few specific keys (like W-A-S-D or Spacebar) fail even inside BIOS setup or after reboot, dust, moisture, or a loose internal ribbon cable is the likely cause.</p>",
+      "command": "osk"
+    }
+  ],
+  "when_to_visit_service_center": "If liquid spilled on the laptop keyboard or specific key rows fail inside BIOS while an external USB keyboard works, power off immediately and have a technician replace the internal keyboard assembly.",
+  "faqs": [
+    {"q": "My touchpad works in BIOS or Safe Mode but stops after login — why?", "a": "That proves hardware is healthy. Check Settings -> Bluetooth & devices -> Touchpad to ensure it is turned On, and update your laptop's Chipset/Serial IO driver from HP/Dell/Lenovo support."},
+    {"q": "Can I use a USB mouse while waiting to repair my touchpad?", "a": "Yes! Plugging in any wired or wireless USB mouse works immediately and lets you safely troubleshoot Device Manager."}
+  ],
+  "gear": [
+    {"name": "Logitech K120 / Dell Wired USB Keyboard + Mouse Combo", "reason": "Reliable backup combo while getting a damaged laptop keyboard replaced.", "url": "https://www.amazon.in/s?k=dell+usb+keyboard+mouse+combo"}
+  ]
+}

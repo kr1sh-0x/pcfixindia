@@ -1,0 +1,57 @@
+{
+  "slug": "ssc-cgl-chsl-online-form-kaise-bhare-step-by-step",
+  "priority": 6,
+  "channel": "jobs",
+  "category": "ssc-railway",
+  "title": "How to Fill SSC CGL & CHSL Online Form Step-by-Step (OTR, Live Photo & Preferences)",
+  "short_title": "SSC CGL & CHSL Form Guide",
+  "summary": "Complete beginner walkthrough for SSC CGL & CHSL applications on ssc.gov.in — from OTR login and webcam Live Photo capture to Signature upload and center choices.",
+  "intro": "Filling the SSC Combined Graduate Level (CGL) or Combined Higher Secondary Level (CHSL 10+2) form on the revamped ssc.gov.in portal is fast once your One-Time Registration (OTR) is complete. Follow this exact step-by-step checklist so your form never gets rejected for blurred live photos or inverted signatures.",
+  "os": "ssc.gov.in (Desktop Chrome + mySSC App)",
+  "safety": "Official Portal Walkthrough",
+  "read_time": "6 min guide",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "keywords": ["ssc cgl form kaise bhare", "ssc chsl online form step by step", "ssc live photo capture guide", "ssc.gov.in apply online", "ssc cgl post preference rules"],
+  "exam_info": {
+    "board": "Staff Selection Commission (SSC)",
+    "portal": "https://ssc.gov.in",
+    "fee": "UR / OBC / EWS Male: Rs. 100 | Women / SC / ST / PwBD / ESM: Rs. 0 (Exempt)",
+    "age_limit": "CHSL: 18-27 yrs | CGL: 18-30/32 yrs (post-wise, plus Govt relaxation)",
+    "qualification": "CHSL: 12th Pass | CGL: Bachelor's Degree (Final year rules per notice)",
+    "official_url": "https://ssc.gov.in",
+    "doc_specs": "Live Photo via Webcam/mySSC App + Signature 10-20 KB JPG"
+  },
+  "quick_fixes": [
+    "SSC fee is Rs. 100 for General/OBC/EWS male candidates and Rs. 0 (Exempt) for all Female, SC, ST, PwBD, and Ex-Servicemen applicants.",
+    "Do NOT wear glasses, sunglasses, caps, or headphones during Live Photo Capture — glare causes automatic rejection.",
+    "Always pick your 3 Exam Cities in strict order of travel convenience; changing center after submission is impossible."
+  ],
+  "steps": [
+    {
+      "title": "Complete or Verify Your One-Time Registration (OTR) on ssc.gov.in",
+      "plain_text": "Sign in at ssc.gov.in with your OTR number and password, or click Register Now if applying on the new portal for the first time.",
+      "body_html": "<p>Every SSC application starts from your OTR profile:</p><ol><li>Open <code>https://ssc.gov.in</code> &rarr; click <strong>Login or Register</strong>.</li><li>If new to <code>ssc.gov.in</code>, finish the 4-part OTR using your 10th Certificate Name/DOB, Roll Number, Aadhaar/ID, and Mobile + Email OTP.</li><li>Under <strong>Live Examinations</strong> on your dashboard, locate <em>Combined Graduate Level (CGL)</em> or <em>Combined Higher Secondary (10+2) Level (CHSL)</em> and click <strong>Apply</strong>.</li></ol>"
+    },
+    {
+      "title": "Fill Qualification, Center Preference & Reservation Details",
+      "plain_text": "Select your highest educational qualification, exact passing year/board details, disability/scribe options, and top 3 exam centers.",
+      "body_html": "<p>Your OTR identity fields auto-fill on screen. Carefully check the exam-specific sections:</p><ul><li><strong>Education Details:</strong> Choose <strong>12th Standard</strong> (for CHSL) or <strong>Graduation / Equivalent</strong> (for CGL), select Passed/Appearing per the official cutoff date in the notice, Board/University, Roll Number, and Percentage/CGPA.</li><li><strong>Exam Centers (3 Choices):</strong> Pick all 3 cities inside the <strong>same SSC Region</strong> (for example Delhi, Jaipur, Dehradun in NR; Prayagraj, Lucknow, Kanpur in CR) to avoid cross-region allotment glitches.</li><li><strong>Age Relaxation / PwBD:</strong> Claim relaxation ONLY if you hold supporting documents on the Crucial Date.</li></ul>"
+    },
+    {
+      "title": "Capture Clean Live Photo & Upload 10-20 KB Horizontal Signature",
+      "plain_text": "Use a bright plain background for Live Photo via laptop webcam or the official mySSC Android app, then upload a sharp 10-20 KB black-ink JPG signature.",
+      "body_html": "<p>SSC rejects thousands of forms at scrutiny strictly because of bad photo/signature uploads:</p><ol><li><strong>Live Photo:</strong> Stand in front of a plain light-colored wall, remove spectacles, keep face straight inside the green frame, and click Capture. (If your desktop lacks a webcam, install the official <strong>mySSC</strong> app from Google Play Store, log in with the same OTR, and scan/capture directly!)</li><li><strong>Signature Upload:</strong> Sign with black/blue ink on plain white paper, crop tightly horizontal, resize to <strong>10&ndash;20 KB</strong> (<code>.jpg</code>), and upload. Verify in the preview box that it is NOT sideways or blurry.</li></ol>",
+      "note": "Check our dedicated Photo & Signature KB Guide if your file exceeds 20 KB or gets rejected."
+    },
+    {
+      "title": "Pay Fee (If Applicable) & Download 'Submitted Application Print'",
+      "plain_text": "Review the full Declaration Preview, submit Rs. 100 online fee via UPI/NetBanking/Card (exempt categories skip payment), and save the final PDF.",
+      "body_html": "<p>Check every line of the Preview page &rarr; tick <strong>I Agree</strong> &rarr; enter Captcha &rarr; Submit. If Rs. 100 fee applies, pay immediately via UPI/SBI NetBanking, run Double Verification if needed, and download your <strong>Application Form PDF</strong> showing Status: <em>Completed / Fee Received</em>.</p>"
+    }
+  ],
+  "faqs": [
+    {"q": "When do we fill SSC CGL / CHSL Post Preferences (like ASO, Income Tax Inspector, LDC, PA/SA)?", "a": "SSC collects Option-cum-Preference for specific posts AFTER Tier-2 / Mains examination via an online window, not inside the initial Tier-1 registration form."},
+    {"q": "Can final-year college students apply for SSC CGL?", "a": "Usually yes, provided your final result is declared on or before the exact cutoff date mentioned in that year's SSC CGL notification."}
+  ]
+}

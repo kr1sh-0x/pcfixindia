@@ -1,0 +1,57 @@
+{
+  "slug": "india-post-gds-10th-merit-online-form-guide",
+  "priority": 11,
+  "channel": "jobs",
+  "category": "banking-upsc",
+  "title": "India Post GDS Online Form Guide: 10th Marks CGPA Conversion, Circle Choice & Merit Rules",
+  "short_title": "India Post GDS Form Guide",
+  "summary": "Step-by-step Gramin Dak Sevak (GDS / BPM / ABPM) online application guide on indiapostgdsonline.gov.in — CGPA to percentage formula, division selection, and local language rules.",
+  "intro": "India Post Gramin Dak Sevak (GDS — BPM, ABPM, Dak Sevak) recruits tens of thousands of Class 10th pass candidates every year strictly on 10th marks merit with NO written exam. Because merit calculates down to decimal points, entering wrong subject marks, CGPA conversions, or wrong Circle language can cancel your selection during physical verification.",
+  "os": "indiapostgdsonline.gov.in",
+  "safety": "Zero-Exam 10th Merit Rules",
+  "read_time": "5 min guide",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "keywords": ["india post gds form kaise bhare", "gds 10th marks cgpa conversion 9.5", "indiapostgdsonline apply", "gds circle division preference", "gds document verification rejection"],
+  "exam_info": {
+    "board": "Department of Posts (India Post)",
+    "portal": "https://indiapostgdsonline.gov.in",
+    "fee": "UR / OBC / EWS Male: Rs. 100 | Female / SC / ST / PwBD / Transwoman: Rs. 0",
+    "age_limit": "18-40 yrs (+ OBC 3 yrs, SC/ST 5 yrs relaxation)",
+    "qualification": "10th Pass with Mathematics & English + Studied Local Language till Class 10th",
+    "official_url": "https://indiapostgdsonline.gov.in",
+    "doc_specs": "Photo up to 50 KB (200x230 px) + Signature up to 20 KB (140x60 px)"
+  },
+  "quick_fixes": [
+    "Mandatory Local Language Rule: You MUST have studied the official local language of that Postal Circle at least up to Class 10th!",
+    "Never inflate or round UP your 10th marks/CGPA — even a 0.1 mark mismatch between entered marks and original marksheet leads to automatic DV disqualification.",
+    "You can apply in ONLY ONE Postal Division, though you can rank all available post offices inside that chosen Division."
+  ],
+  "steps": [
+    {
+      "title": "Check Official Local Language Eligibility for Your Target Circle",
+      "plain_text": "Verify in the official India Post GDS notification table that you passed Class 10th with the notified local language of your chosen State/Circle.",
+      "body_html": "<p>Many candidates look for lower-cutoff states (like Odisha, Maharashtra, Assam, Punjab) without noticing the strict language rule:</p><ul><li>You must have passed the circle's notified language (for example Hindi in UP/Bihar/MP/Rajasthan, Marathi in Maharashtra, Bengali in West Bengal, Odia in Odisha) as a compulsory/elective subject in Class 10th.</li><li>Also verify <strong>Mathematics</strong> and <strong>English</strong> were studied in Class 10th.</li></ul>"
+    },
+    {
+      "title": "Enter Exact Class 10th Subject Marks & CBSE CGPA Conversion",
+      "plain_text": "Enter marks subject-by-subject exactly as shown on your board marksheet; for CBSE CGPA grades (no marks printed), multiply Grade Point by 9.5 as specified in the GDS portal.",
+      "body_html": "<p>This is where most honest applicants make accidental errors:</p><ul><li>If your marksheet prints both <strong>Marks</strong> and <strong>Grades</strong>, ALWAYS enter the exact marks printed (do NOT convert marks via 9.5!).</li><li>Use <code>Grade Point x 9.5</code> ONLY if your board (like old CBSE 2010&ndash;2017 batches) issued pure CGPA/Grades without numerical marks, and follow the exact rounding/board table shown inside the India Post form.</li></ul>",
+      "warning": "India Post physically verifies 10th marksheets with your Board — entering higher marks than printed results in immediate rejection and blacklisting."
+    },
+    {
+      "title": "Choose Postal Division & Rank BPM / ABPM / Dak Sevak Preferences",
+      "plain_text": "Select ONE Postal Division inside your eligible Circle, then number preferences (1, 2, 3...) across all rural/town post offices listed inside that Division.",
+      "body_html": "<p>After Registration &amp; Fee Payment (Rs. 100 for UR/OBC/EWS male, Rs. 0 for Women/SC/ST/PwD):</p><ol><li>Pick <strong>one Division</strong> (e.g., Varanasi East, Patna, Pune City) carefully based on your travel &amp; accommodation comfort.</li><li>Assign preference numbers <code>1, 2, 3...</code> across as many suitable Branch Offices (BO/SO) as possible inside that Division so you do not miss selection if seat #1 fills at higher percentage.</li></ol>"
+    },
+    {
+      "title": "Upload 50 KB Photo / 20 KB Signature & Print Application",
+      "plain_text": "Upload a sharp passport photo (<50 KB JPG) and black-ink signature (<20 KB JPG), confirm declaration, and keep the printed PDF safely for Merit List DV calls.",
+      "body_html": "<p>Once shortlisted in Merit List I/II/III, India Post sends an SMS &amp; Email giving ~15 days to appear at the Divisional Head office with original 10th marksheet, Caste/EWS certificate, Aadhaar, and Medical fitness certificate.</p>"
+    }
+  ],
+  "faqs": [
+    {"q": "Is a separate CCC or 60-day computer certificate mandatory at GDS form submission?", "a": "India Post requires Basic Computer Knowledge; if you studied Computer as a subject in 10th/12th/Graduation or hold a basic certificate from a recognized institute, you are covered — verify exact DV requirement in the current notification."},
+    {"q": "Can I edit marks or post preferences after submitting India Post GDS?", "a": "India Post opens a short 2-3 day Edit Window right after registration closes — you cannot change basic OTR Circle/Registration details freely, only allowed correction fields."}
+  ]
+}

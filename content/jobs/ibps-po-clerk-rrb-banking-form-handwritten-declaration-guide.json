@@ -1,0 +1,59 @@
+{
+  "slug": "ibps-po-clerk-rrb-banking-form-handwritten-declaration-guide",
+  "priority": 9,
+  "channel": "jobs",
+  "category": "banking-upsc",
+  "title": "IBPS PO, Clerk & RRB Banking Form Guide: Exact Handwritten Declaration Text, LTI & Bank Order",
+  "short_title": "IBPS Banking Form Guide",
+  "summary": "Step-by-step IBPS PO, Clerk (CSA), and RRB Gramin Bank online application tutorial — exact Handwritten Declaration wording, Left Thumb Impression (LTI), and bank preference tips.",
+  "intro": "IBPS banking exams (PO/MT, Clerk/CSA, SO, and RRB Officer Scale/Office Assistant) are strict about four separate uploads: Live/Passport Photo, Black-Ink Signature, Left Thumb Impression (LTI), and a word-for-word Self-Handwritten Declaration. Missing even one comma or using ALL CAPS in your declaration can cause verification trouble.",
+  "os": "ibps.in / ibpsonline.ibps.in",
+  "safety": "Verify Exact Declaration Text",
+  "read_time": "6 min guide",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "keywords": ["ibps handwritten declaration text", "ibps po online form step by step", "ibps clerk left thumb impression size", "ibps rrb bank preference order", "ibps live photo capture"],
+  "exam_info": {
+    "board": "Institute of Banking Personnel Selection (IBPS)",
+    "portal": "https://www.ibps.in",
+    "fee": "Gen / OBC / EWS: Rs. 850 | SC / ST / PwBD: Rs. 175 (incl. GST)",
+    "age_limit": "Typically 20-28/30 yrs (Clerk/PO) | 18-28/30 yrs (RRB)",
+    "qualification": "Bachelor's Degree in any discipline (Local language proficiency for Clerk/RRB)",
+    "official_url": "https://www.ibps.in",
+    "doc_specs": "Photo 20-50KB + Sign 10-20KB + LTI 20-50KB + Handwritten Declaration 50-100KB"
+  },
+  "quick_fixes": [
+    "Copy the Handwritten Declaration ONLY in English in your own running handwriting with BLACK ink on white unlined paper (never typed or written in ALL CAPITAL letters).",
+    "For IBPS Clerk & RRB: check the Local Language Proficiency rule — applying from another state without having studied that state's official language triggers an LPT test after selection!",
+    "Save your IBPS Registration Number & Password SMS/Email immediately — IBPS does NOT open an edit/correction window after Final Submit."
+  ],
+  "steps": [
+    {
+      "title": "Write the Exact IBPS Handwritten Declaration Word-for-Word",
+      "plain_text": "Write 'I, [Your Full Name], hereby declare that all the information submitted by me in the application form is correct, true and valid...' in black ink on white paper in normal handwriting.",
+      "body_html": "<p>Write the following standard IBPS declaration in English in your <strong>own running handwriting</strong> with a <strong>black ink pen</strong> on plain white paper (replace <em>(Name of the candidate)</em> with your full name as printed on your 10th/ID):</p>",
+      "command": "I, _______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.",
+      "note": "Always double-check the exact quote in that year's official IBPS notification PDF before scanning, and resize cleanly to 50-100 KB (800x400 px JPG)."
+    },
+    {
+      "title": "Prepare Left Thumb Impression (LTI) & Black-Ink Signature",
+      "plain_text": "Stamp your left thumb clearly using black or blue stamp pad on white paper (avoid smudging), and crop LTI to 20-50 KB (240x240 px) and Signature to 10-20 KB (140x60 px).",
+      "body_html": "<p>Avoid smudged ink blobs on your Left Thumb Impression:</p><ul><li>Press your clean left thumb lightly onto a <strong>blue or black ink pad</strong>, dab once gently on scrap paper if too wet, then press firmly once straight down on white paper so fingerprint ridges show clearly.</li><li>Resize LTI to <strong>20&ndash;50 KB</strong> (approx. <code>240 x 240 px</code> JPG).</li><li>Signature: Black ink, normal running script (NOT block capitals), <strong>10&ndash;20 KB</strong> (approx. <code>140 x 60 px</code> JPG).</li><li><strong>Live Photo + Passport Photo:</strong> Keep both ready since IBPS added webcam Live Photo capture alongside the standard uploaded passport photo in recent cycles.</li></ul>"
+    },
+    {
+      "title": "Rank Participating Bank Preferences & Check CIBIL / Local Language Rules",
+      "plain_text": "Order Public Sector Banks / Regional Rural Banks based on branch network in your home state, and confirm local language readiness for Clerk/RRB posts.",
+      "body_html": "<p>Inside the IBPS PO / Clerk form you must check and rank participating banks:</p><ul><li>Check how many vacancies each bank declared in the notification annexure (never skip banks with high vacancies!).</li><li>Many aspirants prioritize large home-region branch networks first (e.g., Bank of Baroda, PNB, Canara Bank, Union Bank, Indian Bank, Bank of India) based on their state.</li><li><strong>Credit History Notice:</strong> Recent IBPS notices require joining candidates to maintain a healthy CIBIL / credit status (no defaulted loans) at final joining.</li></ul>"
+    },
+    {
+      "title": "Preview Every Field Twice Before Clicking Final Submit (No Edit Later!)",
+      "plain_text": "Check Name, Category, Qualification Percentage, and all 4 document previews carefully because IBPS normally allows zero changes after final payment.",
+      "body_html": "<p>Unlike SSC, IBPS <strong>does not open a post-submission correction window</strong>. Click <em>Save &amp; Next</em>, inspect the full Preview page word-for-word, verify each uploaded image in its preview slot, pay Rs. 850 / Rs. 175, and print two copies of your e-Receipt &amp; Application Form.</p>",
+      "warning": "Note down your IBPS Registration No. and Password carefully — they are valid ONLY for that specific exam cycle."
+    }
+  ],
+  "faqs": [
+    {"q": "What if my thumb is injured or missing?", "a": "Per official IBPS guidelines, if a candidate does not have a left thumb, they may use their right thumb impression (or follow the physical disability instruction in the notification)."},
+    {"q": "Can final-year students apply for IBPS PO or Clerk?", "a": "You must have your final Graduation result declared on or before the exact cutoff date specified in the official IBPS notification."}
+  ]
+}

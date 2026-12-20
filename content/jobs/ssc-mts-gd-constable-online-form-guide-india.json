@@ -1,0 +1,56 @@
+{
+  "slug": "ssc-mts-gd-constable-online-form-guide-india",
+  "priority": 7,
+  "channel": "jobs",
+  "category": "ssc-railway",
+  "title": "SSC MTS, Havaldar & GD Constable Online Form Guide: Force Preference, State & Domicile Rules",
+  "short_title": "SSC MTS & GD Form Guide",
+  "summary": "Step-by-step guide to filling SSC MTS, Havaldar, and Constable (GD) CAPF forms on ssc.gov.in — including force preference order, state/domicile selection, and NCC bonus.",
+  "intro": "SSC Multi-Tasking Staff (MTS), Havaldar (CBIC/CBN), and Constable GD (BSF, CISF, CRPF, SSB, ITBP, AR, SSF) are India's highest-volume Class 10th pass government jobs. Unlike CGL, both exams require locking your State/Post/Force Preferences right inside the initial form — so any careless order cannot be fixed easily later.",
+  "os": "ssc.gov.in (Live Photo + OTR)",
+  "safety": "Verify State & Force Codes",
+  "read_time": "6 min guide",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "keywords": ["ssc gd form kaise bhare", "ssc mts state preference guide", "ssc gd force preference order", "ssc mts havaldar 10th pass", "ssc gd domicile certificate rules"],
+  "exam_info": {
+    "board": "Staff Selection Commission (SSC)",
+    "portal": "https://ssc.gov.in",
+    "fee": "UR / OBC / EWS Male: Rs. 100 | Women / SC / ST / ESM: Rs. 0",
+    "age_limit": "GD: 18-23 yrs | MTS: 18-25/27 yrs (plus category relaxation)",
+    "qualification": "10th / Matriculation Pass from Recognized Board",
+    "official_url": "https://ssc.gov.in",
+    "doc_specs": "Live Photo (No Glasses) + Signature 10-20 KB JPG + Domicile/NCC Details"
+  },
+  "quick_fixes": [
+    "SSC GD Constable merit is strictly STATE-wise (and Border/Naxal area-wise) — pick your genuine permanent Domicile State/District carefully.",
+    "Never leave SSC MTS State/UT Preference boxes blank if you want maximum posting chances; fill multiple codes ending with 'All India (72)'.",
+    "Claim NCC 'A', 'B', or 'C' bonus marks in SSC GD only if you physically possess the final signed certificate before the closing date."
+  ],
+  "steps": [
+    {
+      "title": "Select Correct Domicile State & Border/Naxal District (Crucial for SSC GD)",
+      "plain_text": "Choose the State/UT for which you hold a valid PRC / Domicile Certificate issued by the Tehsildar/District authority.",
+      "body_html": "<p>State selection in SSC GD determines your cutoff and state quota:</p><ul><li>If your current postal/study address is Delhi or Kota, do <strong>NOT</strong> choose Delhi unless you legally hold a Delhi Domicile Certificate. Choose your home state (e.g., UP, Bihar, Rajasthan, WB) matching your permanent residence Domicile/PRC.</li><li>You will be required to present that original State Domicile Certificate during Physical Standard Test (PST/DV).</li></ul>"
+    },
+    {
+      "title": "Fill Force Preference Codes (GD) or State/Post Codes (MTS)",
+      "plain_text": "Write down your ordered preference list (e.g., CISF, SSF, SSB, BSF, CRPF, ITBP, AR) on paper before typing codes into the browser boxes.",
+      "body_html": "<p>Unlike SSC CGL, preferences here lock at application time:</p><ul><li><strong>SSC GD Force Codes (Check latest notice letter codes A-H):</strong> Common order preferred by many candidates starts with desk/airport-focused forces like <strong>SSF / CISF</strong> followed by <strong>SSB / ITBP / BSF / CRPF / Assam Rifles</strong> — check the official notice table for exact letters (`A`, `B`, `C`, etc.) because SSC occasionally shifts letters between cycles!</li><li><strong>SSC MTS &amp; Havaldar Codes:</strong> Number codes represent State/CCA zones (e.g., Delhi, Mumbai, Chandigarh, All India). Always enter top preferred zones first, and enter <code>X</code> only AFTER your realistic choices so you do not lose lower-cutoff All-India vacancies.</li></ul>"
+    },
+    {
+      "title": "Verify Computer-Based Exam (CBE) Language Medium",
+      "plain_text": "Choose your preferred regional exam language (Hindi, English, or 13 regional languages like Bengali, Marathi, Tamil, Telugu, Gujarati, Odia) carefully.",
+      "body_html": "<p>SSC MTS and GD exams are conducted in English, Hindi, and 13 regional languages. Double-check the dropdown so your question paper displays in your comfortable reading language.</p>"
+    },
+    {
+      "title": "Complete Live Photo, 10-20 KB Signature & Final Fee Verification",
+      "plain_text": "Capture a clear no-glasses Live Photo via webcam/mySSC app, upload your horizontal 10-20 KB signature, submit Rs. 100 fee (if applicable), and print the Final PDF.",
+      "body_html": "<p>Even 10th-pass applications get rejected in huge numbers due to side-tilted webcam photos or blurry mobile camera signatures. Always zoom into the Preview screen before pressing Final Submit.</p>"
+    }
+  ],
+  "faqs": [
+    {"q": "Can I change my SSC GD Force Preference during the Correction Window?", "a": "Check the exact notification Correction clause — most edits are allowed with Rs. 200 correction fee, while OTR state/category changes are stricter. Treat your initial preference entry as final."},
+    {"q": "Is Havaldar physical test compulsory if I also choose MTS?", "a": "You only undergo PET/PST walking/cycling standards if you are shortlisted specifically against Havaldar post codes."}
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "rrb-ntpc-group-d-alp-railway-form-zone-selection-guide",
+  "priority": 8,
+  "channel": "jobs",
+  "category": "ssc-railway",
+  "title": "RRB NTPC, Group D, Technician & ALP Railway Form Guide: Zone Choice & Fee Refund Rules",
+  "short_title": "RRB Railway Form Guide",
+  "summary": "Complete guide for Indian Railways (rrbapply.gov.in) applications — creating an RRB account, picking ONE RRB Zone wisely, entering bank details for Rs. 400 refund, and doc sizes.",
+  "intro": "Applying for Railway Recruitment Board (RRB NTPC, ALP, Technician, JE, or Group D / Level-1) on the unified rrbapply.gov.in portal requires choosing ONE single RRB Zone per CEN notification and accurately entering your own bank account details to claim the automatic CBT-1 fee refund.",
+  "os": "rrbapply.gov.in (Unified Railway Portal)",
+  "safety": "Single Zone Only Rule",
+  "read_time": "6 min guide",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "keywords": ["rrb ntpc form kaise bhare", "rrbapply.gov.in account create", "railway rrb zone selection rules", "rrb fee refund bank details", "rrb group d photo signature size"],
+  "exam_info": {
+    "board": "Railway Recruitment Boards (RRB)",
+    "portal": "https://www.rrbapply.gov.in",
+    "fee": "UR/OBC/EWS: Rs. 500 (Rs. 400 refunded after CBT) | SC/ST/Women/EBC/ESM/PwBD: Rs. 250 (Full Rs. 250 refunded)",
+    "age_limit": "Varies by CEN (typically 18-30 / 18-33 / 18-36 yrs + Govt relaxation)",
+    "qualification": "10th/ITI (Group D/ALP), 12th/Grad (NTPC), Diploma/B.Tech (JE)",
+    "official_url": "https://www.rrbapply.gov.in",
+    "doc_specs": "Photo 30-70 KB White Background | Black-Ink Signature 30-70 KB JPG"
+  },
+  "quick_fixes": [
+    "You can apply to ONLY ONE RRB Zone per CEN notification — applying to two different RRB zones under the same notification permanently disqualifies ALL your forms!",
+    "Verify your personal Bank Account Number & IFSC carefully inside the form: RRB refunds Rs. 400 / Rs. 250 ONLY if you appear in CBT-1.",
+    "Use an active Aadhaar-verified account on rrbapply.gov.in to skip manual exam-center extra verification delays."
+  ],
+  "steps": [
+    {
+      "title": "Create Account & Verify Aadhaar on rrbapply.gov.in",
+      "plain_text": "Register once on rrbapply.gov.in using Aadhaar verification (recommended by Railways) or alternate Govt ID matching your Class 10th certificate.",
+      "body_html": "<p>Indian Railways unified all 21 RRB portals onto <code>rrbapply.gov.in</code>:</p><ol><li>Click <strong>Apply</strong> &rarr; <strong>Create an Account</strong>.</li><li>Verify via Aadhaar OTP if your Aadhaar Name and DOB match your Class 10th certificate (note: RRB strongly encourages Aadhaar validation).</li><li>Never share mobile/email across two different candidates — one account belongs strictly to one aspirant.</li></ol>"
+    },
+    {
+      "title": "Choose ONE RRB Zone & Rank Post Preferences Carefully",
+      "plain_text": "Compare vacancy breakup in your chosen CEN PDF (UR/OBC/SC/ST/EWS seats, Zone work region, and medical standard like A1/B1/C1) before locking your single RRB Zone.",
+      "body_html": "<p>Before clicking a Zone (such as RRB Prayagraj, Mumbai, Secunderabad, Patna, Kolkata, Ajmer, or Chennai):</p><ul><li>Check <strong>zone-wise vacancies</strong> for your exact category AND your <strong>Post Eligibility</strong> (for example Station Master, Commercial Apprentice, or ALP).</li><li>Check <strong>Medical Standards</strong> (<code>A-1</code> 6/6 eyesight without glasses for ALP vs <code>C-2</code> for clerical NTPC posts) — never put an <code>A-1</code> post as Preference #1 if you wear heavy spectacles!</li></ul>",
+      "warning": "Once chosen and paid, RRB Zone CANNOT be changed even during the Modification/Correction Window."
+    },
+    {
+      "title": "Upload White-Background Color Photo & Black-Ink Signature (30-70 KB)",
+      "plain_text": "Upload a clear passport color photo on a plain white background (30-70 KB JPG) and a running-hand black ink signature (30-70 KB JPG) — no capital-letter signatures.",
+      "body_html": "<p>RRB explicitly rejects photos taken with dark backgrounds, selfies, or signatures written in ALL CAPITAL LETTERS:</p><ul><li><strong>Photo:</strong> Plain <strong>white background</strong>, both ears clearly visible, neutral expression, <strong>30 KB to 70 KB</strong> (JPG).</li><li><strong>Signature:</strong> Running handwriting (normal signature) in <strong>black ink</strong> on white paper, <strong>30 KB to 70 KB</strong>.</li><li><strong>SC/ST Free Travel Pass:</strong> SC/ST candidates wanting sleeper-class free exam travel authority must opt YES and upload a readable PDF of their Caste Certificate inside the form.</li></ul>"
+    },
+    {
+      "title": "Enter Accurate Bank Account Details for Fee Refund & Print Form",
+      "plain_text": "Provide your own (or family) savings bank account IFSC & account number accurately — avoid cyber-cafe operator accounts so your Rs. 400 / Rs. 250 CBT refund reaches you.",
+      "body_html": "<p>Cyber cafes sometimes enter their own UPI/bank account in the refund box! Always type <strong>your own Bank Account Number, Account Holder Name, and IFSC Code</strong>, complete fee payment, and download the final submitted PDF.</p>"
+    }
+  ],
+  "faqs": [
+    {"q": "Do I get the Rs. 400 / Rs. 250 RRB refund if I fail CBT-1 or skip the exam?", "a": "You receive the refund ONLY if you physically attend/appear in the Stage-1 CBT exam — passing is not required, just attendance! Skipping the exam forfeits the fee refund."},
+    {"q": "Can I apply for both RRB NTPC Undergraduate (12th) and Graduate posts separately?", "a": "Yes, if Railways releases two separate CEN notifications (Graduate vs 10+2), you may submit one application per separate CEN notification."}
+  ]
+}

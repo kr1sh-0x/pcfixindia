@@ -1,4 +1,4 @@
-/* PCFixIndia - Blazing fast, zero-dependency editorial CSS */
+/* MadadKaro - Fast, zero-dependency dual-channel editorial CSS */
 :root {
   --bg: #f8fafc;
   --surface: #ffffff;
@@ -773,4 +773,156 @@ kbd {
   padding: 0.08rem 0.38rem;
   font-size: 0.86em;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Dual-Channel Hub, Badges & Sarkari Exam Quick Facts */
+.badge-jobs {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--success);
+}
+
+.channel-banner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.channel-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.channel-banner.channel-jobs {
+  border-top: 4px solid var(--success);
+}
+
+.channel-banner.channel-fix {
+  border-top: 4px solid var(--primary);
+}
+
+.channel-banner h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.channel-banner p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.exam-facts {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+  margin: 1.15rem 0 1.45rem;
+}
+
+.exam-facts h2 {
+  font-size: 1.02rem;
+  margin: 0 0 0.75rem;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.7rem 1rem;
+}
+
+.fact-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+}
+
+.fact-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.fact-value {
+  font-size: 0.91rem;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.tracker-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.tracker-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tracker-table th,
+.tracker-table td {
+  text-align: left;
+  padding: 0.82rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.tracker-table th {
+  background: var(--surface-alt);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tracker-table tr:last-child td {
+  border-bottom: none;
+}
+
+.tracker-table tr:hover td {
+  background: var(--primary-soft);
+}
+
+.mini-cta {
+  display: inline-block;
+  padding: 0.34rem 0.7rem;
+  border-radius: 7px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mini-cta:hover {
+  background: var(--primary-hover);
+  text-decoration: none;
+}
+
+.cat-group-title {
+  font-size: 1.08rem;
+  margin: 1.35rem 0 0.75rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
