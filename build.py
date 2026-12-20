@@ -119,6 +119,7 @@ def render_layout(
   {extra_head}
 </head>
 <body>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
@@ -129,6 +130,7 @@ def render_layout(
         {nav_html}
       </nav>
       <div class="header-actions">
+        <button id="global-search-open" class="icon-btn search-trigger" type="button" aria-label="Search all guides">&#128269; Search <span class="kbd-hint">Ctrl K</span></button>
         <button id="theme-toggle" class="icon-btn" type="button">Dark</button>
         <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
       </div>
@@ -177,7 +179,20 @@ def render_layout(
     </div>
   </footer>
 
+  <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search MadadKaro">
+    <div class="search-modal-box">
+      <div class="search-modal-head">
+        <span aria-hidden="true">&#128269;</span>
+        <input id="modal-search-input" class="search-modal-input" type="search" placeholder="Search SSC, RRB, Photo 20KB, Fee Pending, Slow PC, Aadhaar PDF..." autocomplete="off" />
+        <button id="modal-search-close" class="icon-btn" type="button" aria-label="Close search">Esc</button>
+      </div>
+      <div id="modal-search-results" class="search-modal-results"></div>
+    </div>
+  </div>
+  <button id="back-top" class="back-top-btn" type="button" aria-label="Back to top">&uarr; Top</button>
+
   {extra_scripts}
+  <script src="/assets/search-index.js" defer></script>
   <script src="/assets/app.js" defer></script>
 </body>
 </html>
@@ -323,7 +338,10 @@ def render_guide_page(cfg: dict, guide: dict, cat_map: dict, all_guides: list) -
 
         steps_html_parts.append(
             f'<section id="{step_id}" class="step-card">'
+            f'<div class="step-card-head">'
             f'<h3><span class="step-num">{idx}</span> {esc(step["title"])}</h3>'
+            f'<button class="step-done-btn" type="button" aria-pressed="false">Mark Done</button>'
+            f'</div>'
             f'{step["body_html"]}'
             f'{cmd_block}{note_block}{warn_block}'
             f'</section>'
@@ -554,6 +572,23 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
     job_cards_html = "\n".join(render_guide_card(g, cat_map) for g in job_guides[:6])
     fix_cards_html = "\n".join(render_guide_card(g, cat_map) for g in fix_guides[:6])
 
+    exam_board_guides = [g for g in job_guides if g["category"] in ("govt-exams", "sarkari-documents")][:6]
+    err_board_guides = [g for g in guides if g["category"] in ("form-errors", "csc-portals")][:6]
+    pc_board_guides = [g for g in fix_guides if g["category"] != "csc-portals"][:6]
+
+    def render_board_items(items: list) -> str:
+        return "\n".join(
+            f'<li><a href="{esc(guide_url(g))}"><span>{esc(g["short_title"])}</span>'
+            f'<span class="board-tag">{esc(cat_map[g["category"]]["short_name"])}</span></a></li>'
+            for g in items
+        )
+
+    trending_picks = job_guides[:3] + pc_board_guides[:3]
+    trending_pills_html = "\n".join(
+        f'<a class="trending-pill" href="{esc(guide_url(g))}">{esc(g["short_title"])}</a>'
+        for g in trending_picks
+    )
+
     website_ld = '<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -567,13 +602,21 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
     body_html = f"""<section class="hero">
   <div class="container hero-grid">
     <div>
-      <span class="hero-pill">100% Free &bull; PC Fixes + Govt Job Forms for India</span>
-      <h1>Solve PC Errors &amp; Fill Govt Job Forms Without Guesswork</h1>
+      <span class="hero-pill"><span class="live-dot" aria-hidden="true"></span> Live Help Portal &bull; 100% Free for India</span>
+      <h1>Solve PC Errors &amp; <span class="hero-gradient-text">Fill Govt Job Forms</span> Without Guesswork</h1>
       <p>Your free Indian help hub: beginner-safe Windows 10/11 &amp; Aadhaar PDF repairs alongside step-by-step SSC, RRB, IBPS, UPSC &amp; India Post form-filling guides.</p>
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">&#128269;</span>
         <input id="site-search" class="search-input" type="search" placeholder="Search PC error or govt form (e.g. slow laptop, SSC OTR, photo 20KB, fee pending)..." autocomplete="off" aria-label="Search MadadKaro guides" />
         <div id="search-results" class="search-results" role="region" aria-live="polite"></div>
+      </div>
+      <div class="quick-tags" aria-label="Popular quick searches">
+        <button type="button" class="quick-tag" data-query="photo">Photo 20KB</button>
+        <button type="button" class="quick-tag" data-query="SSC">SSC OTR</button>
+        <button type="button" class="quick-tag" data-query="Railway">Railway RRB</button>
+        <button type="button" class="quick-tag" data-query="fee">Fee Pending</button>
+        <button type="button" class="quick-tag" data-query="Aadhaar">Aadhaar Green Tick</button>
+        <button type="button" class="quick-tag" data-query="slow">Slow Laptop</button>
       </div>
     </div>
 
@@ -591,6 +634,13 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
     </div>
   </div>
 </section>
+
+<div class="trending-strip">
+  <div class="container trending-inner">
+    <span class="trending-label">&#128293; Trending</span>
+    {trending_pills_html}
+  </div>
+</div>
 
 <main class="container">
   {top_ad}
@@ -612,6 +662,24 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
           <p>Fix hanging Windows laptops, JioFiber/Airtel drops, BSOD crashes, overheating, e-Aadhaar green tick signatures, and DSC EmSigner errors without formatting.</p>
         </div>
         <div><a class="gear-cta" href="/fix/">Open PC Fixes Hub ({len(fix_guides)} Guides) &rarr;</a></div>
+      </div>
+    </div>
+
+    <div class="bento-boards" aria-label="Quick notice and problem boards">
+      <div class="board-card">
+        <div class="board-head board-jobs"><span>&#127963;&#65039; Govt Exam Form Guides</span><span>{len(exam_board_guides)}</span></div>
+        <ul class="board-list">{render_board_items(exam_board_guides)}</ul>
+        <div class="board-foot"><a href="/jobs/">All Govt Form Guides &rarr;</a></div>
+      </div>
+      <div class="board-card">
+        <div class="board-head board-errors"><span>&#128228; Upload, Fee &amp; Cert Fixes</span><span>{len(err_board_guides)}</span></div>
+        <ul class="board-list">{render_board_items(err_board_guides)}</ul>
+        <div class="board-foot"><a href="/category/form-errors/">All Upload &amp; Fee Fixes &rarr;</a></div>
+      </div>
+      <div class="board-card">
+        <div class="board-head board-pc"><span>&#128187; Top PC, Wi-Fi &amp; PDF Fixes</span><span>{len(pc_board_guides)}</span></div>
+        <ul class="board-list">{render_board_items(pc_board_guides)}</ul>
+        <div class="board-foot"><a href="/fix/">All {len(fix_guides)} PC Fixes &rarr;</a></div>
       </div>
     </div>
   </section>
@@ -672,7 +740,7 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
   </section>
 </main>"""
 
-    inline_data = f"<script>{build_search_index(guides, cat_map)}\n{build_diag_data(guides)}</script>"
+    inline_data = f"<script>{build_diag_data(guides)}</script>"
     return render_layout(
         cfg,
         title=f"{cfg['site_name']} — {cfg['tagline']}",
@@ -723,7 +791,10 @@ def render_channel_hub_page(cfg: dict, channel: str, guides: list, cat_map: dict
     </div>
     {tracker_section}
     <h2 style="margin-top:2rem;">Step-by-Step Guides ({len(ch_guides)})</h2>
-    <div class="filter-bar" style="margin-top:0.9rem;">{filter_pills}</div>
+    <div class="hub-toolbar">
+      <div class="filter-bar">{filter_pills}</div>
+      <input type="search" class="hub-search-input" data-hub-search placeholder="Filter guides by keyword..." aria-label="Filter guides in this channel" />
+    </div>
     <div class="guide-grid">{cards_html}</div>
   </section>
 </main>"""
@@ -781,7 +852,10 @@ def render_all_guides_page(cfg: dict, guides: list, cat_map: dict) -> str:
     <nav class="breadcrumbs"><a href="/">Home</a> &rsaquo; <span>All Guides</span></nav>
     <h1>All {len(guides)} Guides: PC Fixes &amp; Govt Job Forms</h1>
     <p style="color:var(--text-muted); max-width:68ch;">Complete directory of free step-by-step computer troubleshooting articles, Aadhaar PDF repairs, and Sarkari form-filling guides on {esc(cfg["site_name"])}.</p>
-    <div class="filter-bar" style="margin-top:1.2rem;">{filter_pills}</div>
+    <div class="hub-toolbar" style="margin-top:1.2rem;">
+      <div class="filter-bar">{filter_pills}</div>
+      <input type="search" class="hub-search-input" data-hub-search placeholder="Filter all {len(guides)} guides..." aria-label="Filter all guides" />
+    </div>
     <div class="guide-grid">{cards_html}</div>
   </section>
 </main>"""
@@ -851,6 +925,7 @@ def main():
         '</svg>'
     )
     write_page("assets/favicon.svg", favicon_svg)
+    write_page("assets/search-index.js", build_search_index(guides, cat_map))
 
     urls_for_sitemap = []
     today = date.today().isoformat()
