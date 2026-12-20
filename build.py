@@ -30,9 +30,15 @@ def guide_url(guide: dict) -> str:
 
 
 def render_brand_wordmark(cfg: dict) -> str:
-    prefix = cfg.get("brand_prefix", "Madad")
-    suffix = cfg.get("brand_suffix", "Karo")
-    return f'{esc(prefix)}<span class="brand-sub">{esc(suffix)}</span>'
+    prefix = cfg.get("brand_prefix", "Madad").lower()
+    suffix = cfg.get("brand_suffix", "Karo").lower()
+    return (
+        f'<span class="brand-wordmark">'
+        f'<span class="brand-madad">{esc(prefix)}</span>'
+        f'<span class="brand-karo">{esc(suffix)}</span>'
+        f'<span class="brand-tld">.in</span>'
+        f'</span>'
+    )
 
 
 def render_ad_slot(cfg: dict, slot_key: str, label: str = "Advertisement") -> str:
@@ -112,9 +118,12 @@ def render_layout(
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(description)}" />
   <meta property="og:url" content="{esc(canonical)}" />
+  <meta property="og:image" content="{esc(site_url)}/assets/logo-og.png" />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="stylesheet" href="/assets/style.css?v=2" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+  <link rel="icon" type="image/png" href="/assets/logo-mark.png?v=3" />
+  <link rel="apple-touch-icon" href="/assets/logo-og.png" />
+  <link rel="stylesheet" href="/assets/style.css?v=3" />
   {ads_head}
   {extra_head}
 </head>
@@ -123,8 +132,8 @@ def render_layout(
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <span class="brand-badge">{brand_mark}</span>
-        <span>{wordmark}</span>
+        <img class="brand-logo" src="/assets/logo-mark.png?v=3" alt="{esc(site_name)}" width="56" height="28" />
+        {wordmark}
       </a>
       <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         {nav_html}
@@ -144,8 +153,8 @@ def render_layout(
       <div class="footer-grid">
         <div>
           <a class="brand" href="/">
-            <span class="brand-badge">{brand_mark}</span>
-            <span>{wordmark}</span>
+            <img class="brand-logo" src="/assets/logo-mark.png?v=3" alt="{esc(site_name)}" width="56" height="28" />
+            {wordmark}
           </a>
           <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.7rem 0 0;">
             {esc(cfg["tagline"])}. Helping Indian students, job aspirants, and families fix Windows &amp; laptop errors safely and fill SSC, RRB, IBPS, and UPSC forms cleanly without cyber-cafe mistakes.
@@ -192,8 +201,8 @@ def render_layout(
   <button id="back-top" class="back-top-btn" type="button" aria-label="Back to top">&uarr; Top</button>
 
   {extra_scripts}
-  <script src="/assets/search-index.js?v=2" defer></script>
-  <script src="/assets/app.js?v=2" defer></script>
+  <script src="/assets/search-index.js?v=3" defer></script>
+  <script src="/assets/app.js?v=3" defer></script>
 </body>
 </html>
 """
@@ -916,12 +925,23 @@ def main():
     if (DIST / "assets" / "_headers").exists():
         shutil.move(str(DIST / "assets" / "_headers"), str(DIST / "_headers"))
 
-    brand_mark = esc(cfg.get("brand_mark", "MK"))
     favicon_svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-        '<rect width="64" height="64" rx="16" fill="#1d4ed8"/>'
-        f'<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" '
-        f'font-family="Arial, sans-serif" font-weight="900" font-size="27" fill="#ffffff">{brand_mark}</text>'
+        '<defs>'
+        '<linearGradient id="mkbg" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#064e5b"/>'
+        '<stop offset="100%" stop-color="#082f49"/>'
+        '</linearGradient>'
+        '<linearGradient id="mkloop" x1="0" y1="0.5" x2="1" y2="0.5">'
+        '<stop offset="0%" stop-color="#ff6a00"/>'
+        '<stop offset="48%" stop-color="#ff9a2e"/>'
+        '<stop offset="56%" stop-color="#14b8a6"/>'
+        '<stop offset="100%" stop-color="#2dd4bf"/>'
+        '</linearGradient>'
+        '</defs>'
+        '<rect width="64" height="64" rx="16" fill="url(#mkbg)"/>'
+        '<path d="M18 41c-5.5 0-9.5-4-9.5-9s4-9 9.5-9c6.5 0 11 6.5 14 9 3-2.5 7.5-9 14-9 5.5 0 9.5 4 9.5 9s-4 9-9.5 9c-6.5 0-11-6.5-14-9-3 2.5-7.5 9-14 9z" '
+        'fill="none" stroke="url(#mkloop)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>'
         '</svg>'
     )
     write_page("assets/favicon.svg", favicon_svg)
