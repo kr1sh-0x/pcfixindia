@@ -89,19 +89,18 @@ def render_layout(
     site_name = cfg["site_name"]
     ads_head = adsense_head_script(cfg)
     wordmark = render_brand_wordmark(cfg)
-    brand_mark = esc(cfg.get("brand_mark", "MK"))
 
     nav_links = [
-        ("/", "Home", "home"),
-        ("/fix/", "PC Fixes", "channel-fix"),
-        ("/jobs/", "Govt Jobs & Forms", "channel-jobs"),
-        ("/category/form-errors/", "Form Errors", "form-errors"),
-        ("/all-guides/", "All Guides", "all"),
-        ("/about/", "About", "about"),
+        ("/", "Home", "home", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>'),
+        ("/fix/", "PC Fixes", "channel-fix", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'),
+        ("/category/form-errors/", "Form Errors", "form-errors", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 12v4M12 18h.01"/></svg>'),
+        ("/jobs/", "Govt Jobs", "channel-jobs", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>'),
+        ("/#utilities", "Tools", "tools", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'),
+        ("/all-guides/", "All Guides", "all", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'),
     ]
     nav_html = "\n        ".join(
-        f'<a href="{href}" class="{"active" if active_nav == key else ""}">{esc(label)}</a>'
-        for href, label, key in nav_links
+        f'<a href="{href}" class="{"active" if active_nav == key else ""}">{icon}{esc(label)}</a>'
+        for href, label, key, icon in nav_links
     )
 
     return f"""<!DOCTYPE html>
@@ -120,19 +119,30 @@ def render_layout(
   <meta property="og:url" content="{esc(canonical)}" />
   <meta property="og:image" content="{esc(site_url)}/assets/logo-og.jpg" />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
-  <link rel="icon" type="image/png" href="/assets/logo-mark.png?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=4" />
+  <link rel="icon" type="image/png" href="/assets/logo-mark.png?v=4" />
   <link rel="apple-touch-icon" href="/assets/logo-og.jpg" />
-  <link rel="stylesheet" href="/assets/style.css?v=3" />
+  <link rel="stylesheet" href="/assets/style.css?v=4" />
   {ads_head}
   {extra_head}
 </head>
 <body>
   <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div class="top-notice-bar">
+    <div class="top-notice-inner">
+      <span class="top-notice-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>
+      </span>
+      <span><strong>Disclaimer:</strong> Always verify final deadlines, fees, and eligibility on the official recruitment PDF before paying any application fee.</span>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <img class="brand-logo" src="/assets/logo-mark.png?v=3" alt="{esc(site_name)}" width="56" height="28" />
+        <img class="brand-logo" src="/assets/logo-mark.png?v=4" alt="{esc(site_name)}" width="54" height="27" />
         {wordmark}
       </a>
       <nav id="main-nav" class="main-nav" aria-label="Main navigation">
@@ -140,7 +150,7 @@ def render_layout(
       </nav>
       <div class="header-actions">
         <button id="global-search-open" class="icon-btn search-trigger" type="button" aria-label="Search all guides">&#128269; Search <span class="kbd-hint">Ctrl K</span></button>
-        <button id="theme-toggle" class="icon-btn" type="button">Dark</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">Dark</button>
         <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
       </div>
     </div>
@@ -153,25 +163,33 @@ def render_layout(
       <div class="footer-grid">
         <div>
           <a class="brand" href="/">
-            <img class="brand-logo" src="/assets/logo-mark.png?v=3" alt="{esc(site_name)}" width="56" height="28" />
+            <img class="brand-logo" src="/assets/logo-mark.png?v=4" alt="{esc(site_name)}" width="54" height="27" />
             {wordmark}
           </a>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.7rem 0 0;">
-            {esc(cfg["tagline"])}. Helping Indian students, job aspirants, and families fix Windows &amp; laptop errors safely and fill SSC, RRB, IBPS, and UPSC forms cleanly without cyber-cafe mistakes.
+          <p style="color: #94a3b8; font-size: 0.88rem; margin: 0.85rem 0 0; line-height: 1.6;">
+            {esc(cfg["tagline"])}. Helping Indian students, job aspirants, and families fix Windows &amp; laptop errors safely and fill SSC, RRB, IBPS, and UPSC forms cleanly.
           </p>
         </div>
         <div>
-          <h3 style="margin: 0 0 0.65rem; font-size: 1rem;">Popular Channels &amp; Guides</h3>
+          <h3>Help Channels</h3>
           <ul class="footer-links">
-            <li><a href="/jobs/">Govt Job Form &amp; Sarkari Guides</a></li>
-            <li><a href="/jobs/govt-form-photo-signature-thumb-resize-kb-guide/">Photo &amp; Signature KB Resize Rules</a></li>
-            <li><a href="/jobs/govt-job-fee-payment-deducted-showing-pending-fix/">Fee Deducted / Payment Pending Fix</a></li>
-            <li><a href="/fix/">All PC &amp; Laptop Troubleshooting</a></li>
-            <li><a href="/fix/aadhaar-pan-pdf-password-signature-not-verified-fix/">e-Aadhaar PDF Password &amp; Green Tick</a></li>
+            <li><a href="/fix/">PC &amp; Laptop Fixes</a></li>
+            <li><a href="/category/form-errors/">Student Form Error Fixes</a></li>
+            <li><a href="/jobs/">Govt Job Form Guides</a></li>
+            <li><a href="/all-guides/">Full Directory (All Guides)</a></li>
           </ul>
         </div>
         <div>
-          <h3 style="margin: 0 0 0.65rem; font-size: 1rem;">Trust &amp; Legal</h3>
+          <h3>Tools &amp; Resources</h3>
+          <ul class="footer-links">
+            <li><a href="/#utilities">Photo &amp; Signature KB Checker</a></li>
+            <li><a href="/#utilities">Age Cut-Off Calculator</a></li>
+            <li><a href="/jobs/govt-form-photo-signature-thumb-resize-kb-guide/">Photo Resize Step Guide</a></li>
+            <li><a href="/jobs/govt-job-fee-payment-deducted-showing-pending-fix/">Fee Pending Reconciliation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Trust &amp; Legal</h3>
           <ul class="footer-links">
             <li><a href="/about/">About {esc(site_name)}</a></li>
             <li><a href="/contact/">Contact Us</a></li>
@@ -182,11 +200,22 @@ def render_layout(
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; {cfg.get("founded_year", 2026)} {esc(site_name)}. All rights reserved.</span>
+        <span>&copy; {cfg.get("founded_year", 2026)} madadkaro.in &mdash; All Rights Reserved.</span>
         <span>{esc(cfg["monetization"]["affiliate_disclosure_short"])}</span>
       </div>
     </div>
   </footer>
+
+  <div id="detail-drawer" class="slide-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Guide quick preview">
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <span id="drawer-badge" class="badge badge-cat">Guide</span>
+        <button id="drawer-close" class="icon-btn" type="button" aria-label="Close preview">&times; Close</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+  </div>
 
   <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search MadadKaro">
     <div class="search-modal-box">
@@ -198,11 +227,11 @@ def render_layout(
       <div id="modal-search-results" class="search-modal-results"></div>
     </div>
   </div>
-  <button id="back-top" class="back-top-btn" type="button" aria-label="Back to top">&uarr; Top</button>
+  <button id="back-top" class="back-top-btn" type="button" aria-label="Back to top">&uarr;</button>
 
   {extra_scripts}
-  <script src="/assets/search-index.js?v=3" defer></script>
-  <script src="/assets/app.js?v=3" defer></script>
+  <script src="/assets/search-index.js?v=4" defer></script>
+  <script src="/assets/app.js?v=4" defer></script>
 </body>
 </html>
 """
@@ -211,6 +240,11 @@ def render_layout(
 def render_guide_card(guide: dict, cat_map: dict) -> str:
     cat = cat_map[guide["category"]]
     ch = guide_channel(guide)
+    cat_badge = "badge-cat"
+    if guide["category"] == "form-errors":
+        cat_badge = "badge-forms"
+    elif ch == "jobs":
+        cat_badge = "badge-jobs"
     safety = guide.get("safety", "Beginner Safe")
     if "Caution" in safety or "Verify" in safety:
         safety_class = "badge-warn"
@@ -218,11 +252,10 @@ def render_guide_card(guide: dict, cat_map: dict) -> str:
         safety_class = "badge-safe"
     href = guide_url(guide)
     footer_left = guide.get("os", "All Govt Portals" if ch == "jobs" else "Win 10 & 11")
-    footer_right = guide.get("read_time", "5 min guide")
-    return f"""<article class="guide-card" data-channel="{esc(ch)}" data-category="{esc(guide["category"])}">
+    return f"""<article class="guide-card" data-channel="{esc(ch)}" data-category="{esc(guide["category"])}" data-url="{esc(href)}">
   <div>
     <div class="card-meta">
-      <span class="badge badge-cat">{esc(cat["icon"])} {esc(cat["short_name"])}</span>
+      <span class="badge {cat_badge}">{esc(cat["icon"])} {esc(cat["short_name"])}</span>
       <span class="badge {safety_class}">{esc(safety)}</span>
     </div>
     <h3><a href="{esc(href)}">{esc(guide["title"])}</a></h3>
@@ -230,7 +263,10 @@ def render_guide_card(guide: dict, cat_map: dict) -> str:
   </div>
   <div class="card-footer">
     <span>{esc(footer_left)}</span>
-    <span>{esc(footer_right)}</span>
+    <span class="card-actions-row">
+      <button class="preview-btn" type="button" data-preview-url="{esc(href)}">Quick View</button>
+      <a class="read-link" href="{esc(href)}">Open &rarr;</a>
+    </span>
   </div>
 </article>"""
 
@@ -527,13 +563,33 @@ def render_guide_page(cfg: dict, guide: dict, cat_map: dict, all_guides: list) -
 def build_search_index(guides: list, cat_map: dict) -> str:
     items = []
     for g in guides:
+        info = g.get("exam_info")
+        compact_info = None
+        if info:
+            compact_info = {
+                "Board": info.get("board", "-"),
+                "Eligibility": info.get("qualification", "-"),
+                "Age Limit": info.get("age_limit", "-"),
+                "Fee": info.get("fee", "-"),
+                "Portal": info.get("portal", "-"),
+            }
         items.append({
             "title": g["title"],
+            "shortTitle": g.get("short_title", g["title"]),
             "summary": g["summary"],
             "keywords": " ".join(g.get("keywords", [])),
+            "channel": guide_channel(g),
+            "categorySlug": g["category"],
             "categoryName": cat_map[g["category"]]["short_name"],
+            "os": g.get("os", "All Govt Portals" if guide_channel(g) == "jobs" else "Windows 10 & 11"),
             "readTime": g.get("read_time", "5 min guide"),
             "url": guide_url(g),
+            "quickFixes": g.get("quick_fixes", [])[:3],
+            "steps": [
+                {"title": s["title"], "text": s.get("plain_text", s["title"])}
+                for s in g.get("steps", [])[:4]
+            ],
+            "examInfo": compact_info,
         })
     return "window.MADAD_INDEX = " + json.dumps(items) + ";"
 
@@ -568,35 +624,37 @@ def render_cat_cards(categories: list, guides: list) -> str:
 def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
     fix_guides = [g for g in guides if guide_channel(g) == "fix"]
     job_guides = [g for g in guides if guide_channel(g) == "jobs"]
+    form_error_guides = [g for g in guides if g["category"] == "form-errors"]
     fix_cats = [c for c in cfg["categories"] if c.get("channel") == "fix"]
     job_cats = [c for c in cfg["categories"] if c.get("channel") == "jobs"]
-
-    diag_guides = [g for g in guides if g.get("diag_key")]
-    diag_chips = "\n".join(
-        f'<button class="diag-chip{" active" if i == 0 else ""}" type="button" data-diag="{esc(g["diag_key"])}">{esc(g["diag_label"])}</button>'
-        for i, g in enumerate(diag_guides)
-    )
-    first_diag = diag_guides[0] if diag_guides else guides[0]
-
-    job_cards_html = "\n".join(render_guide_card(g, cat_map) for g in job_guides[:6])
-    fix_cards_html = "\n".join(render_guide_card(g, cat_map) for g in fix_guides[:6])
 
     exam_board_guides = [g for g in job_guides if g["category"] in ("ssc-railway", "banking-upsc")][:6]
     err_board_guides = [g for g in guides if g["category"] in ("form-errors", "certificates-rules", "digital-portals")][:6]
     pc_board_guides = [g for g in fix_guides if g["category"] != "digital-portals"][:6]
 
-    def render_board_items(items: list) -> str:
-        return "\n".join(
-            f'<li><a href="{esc(guide_url(g))}"><span>{esc(g["short_title"])}</span>'
-            f'<span class="board-tag">{esc(cat_map[g["category"]]["short_name"])}</span></a></li>'
-            for g in items
-        )
+    def render_board_items(items: list, badge_txt: str, badge_cls: str) -> str:
+        out = []
+        for idx, g in enumerate(items):
+            tag = badge_txt if idx < 2 else "GUIDE"
+            cls = badge_cls if idx < 2 else "board-tag-guide"
+            u = esc(guide_url(g))
+            out.append(
+                f'<li>'
+                f'<a href="{u}" data-preview-url="{u}">{esc(g["short_title"])}</a>'
+                f'<span class="board-tag {cls}">{tag}</span>'
+                f'</li>'
+            )
+        return "\n".join(out)
 
-    trending_picks = job_guides[:3] + pc_board_guides[:3]
-    trending_pills_html = "\n".join(
-        f'<a class="trending-pill" href="{esc(guide_url(g))}">{esc(g["short_title"])}</a>'
-        for g in trending_picks
-    )
+    # Curated initial Featured Directory mix (4 Jobs + 3 Form Errors + 5 PC Fixes = 12 cards)
+    featured_ids = set()
+    featured = []
+    for bucket in (exam_board_guides[:4], form_error_guides[:4], pc_board_guides[:4]):
+        for g in bucket:
+            if g["slug"] not in featured_ids:
+                featured_ids.add(g["slug"])
+                featured.append(g)
+    featured_cards_html = "\n".join(render_guide_card(g, cat_map) for g in featured)
 
     website_ld = '<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org",
@@ -609,128 +667,213 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
     top_ad = render_ad_slot(cfg, "top_banner", "Advertisement")
 
     body_html = f"""<section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <span class="hero-pill"><span class="live-dot" aria-hidden="true"></span> Live Help Portal &bull; 100% Free for India</span>
-      <h1>Solve PC Errors &amp; <span class="hero-gradient-text">Fill Govt Job Forms</span> Without Guesswork</h1>
-      <p>Your free Indian help hub: beginner-safe Windows 10/11 &amp; Aadhaar PDF repairs alongside step-by-step SSC, RRB, IBPS, UPSC &amp; India Post form-filling guides.</p>
-      <div class="search-wrap">
-        <span class="search-icon" aria-hidden="true">&#128269;</span>
-        <input id="site-search" class="search-input" type="search" placeholder="Search PC error or govt form (e.g. slow laptop, SSC OTR, photo 20KB, fee pending)..." autocomplete="off" aria-label="Search MadadKaro guides" />
-        <div id="search-results" class="search-results" role="region" aria-live="polite"></div>
+  <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+  <div class="container hero-centered">
+    <span class="hero-pill"><span class="live-dot" aria-hidden="true"></span> Trusted Help Hub for Students &amp; PC Users across India</span>
+    <h1>Fast Solutions for <span class="text-teal">PC Issues</span>, <span class="text-orange">Govt Forms</span> &amp; Latest Jobs</h1>
+    <p>Instant step-by-step Windows troubleshooting guides, SSC/UPSC/Railway application error fixes, and verified Sarkari form checklists &mdash; all in one searchable hub.</p>
+
+    <div class="search-wrap">
+      <div class="search-box-elevated">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input id="site-search" class="search-input" type="search" placeholder="Search PC error, SSC photo size, BSOD, RRB NTPC, payment pending..." autocomplete="off" aria-label="Search MadadKaro guides" />
+        <button id="clear-hero-search" class="clear-search-btn" type="button" aria-label="Clear search">&times;</button>
+        <kbd class="search-kbd">Ctrl+K</kbd>
       </div>
-      <div class="quick-tags" aria-label="Popular quick searches">
-        <button type="button" class="quick-tag" data-query="photo">Photo 20KB</button>
-        <button type="button" class="quick-tag" data-query="SSC">SSC OTR</button>
-        <button type="button" class="quick-tag" data-query="Railway">Railway RRB</button>
-        <button type="button" class="quick-tag" data-query="fee">Fee Pending</button>
-        <button type="button" class="quick-tag" data-query="Aadhaar">Aadhaar Green Tick</button>
-        <button type="button" class="quick-tag" data-query="slow">Slow Laptop</button>
-      </div>
+      <div id="search-results" class="search-results" role="region" aria-live="polite"></div>
     </div>
 
-    <div class="diag-card">
-      <h2>30-Second Quick Problem &amp; Form Finder</h2>
-      <p class="diag-sub">Tap what you are stuck on right now:</p>
-      <div class="diag-chips">
-        {diag_chips}
-      </div>
-      <div id="diag-output" class="diag-output">
-        <h3>{esc(first_diag["short_title"])}</h3>
-        <p>{esc(first_diag["quick_fixes"][0])}</p>
-        <a class="diag-link" href="{esc(guide_url(first_diag))}">Open Full Step-by-Step Guide &rarr;</a>
-      </div>
+    <div class="quick-tags" aria-label="Trending searches">
+      <span class="quick-tags-label">Trending:</span>
+      <button type="button" class="quick-tag" data-query="BSOD">BSOD</button>
+      <button type="button" class="quick-tag" data-query="Photo">SSC Photo Resize</button>
+      <button type="button" class="quick-tag" data-query="RRB">RRB NTPC</button>
+      <button type="button" class="quick-tag" data-query="Payment">Payment Pending</button>
+      <button type="button" class="quick-tag" data-query="Slow">Windows 11 Slow</button>
+      <button type="button" class="quick-tag" data-query="Aadhaar">e-Aadhaar PDF</button>
     </div>
   </div>
 </section>
 
-<div class="trending-strip">
-  <div class="container trending-inner">
-    <span class="trending-label">&#128293; Trending</span>
-    {trending_pills_html}
-  </div>
-</div>
-
-<main class="container">
-  {top_ad}
-
-  <section class="section" style="padding-bottom: 0.75rem;">
-    <div class="channel-banner-grid">
-      <div class="channel-banner channel-jobs">
-        <div>
-          <span class="badge badge-jobs">Channel 1 &bull; Aspirants &amp; Sarkari Forms</span>
-          <h3 style="margin-top:0.55rem;">Govt Job Forms, Upload &amp; Certificate Guides</h3>
-          <p>Step-by-step walkthroughs for SSC, Railway RRB, IBPS, UPSC &amp; India Post GDS — plus fixes for photo KB limits, fee pending errors, and OBC-NCL/EWS formats.</p>
+<section class="container hub-float-wrap" aria-label="Core channels">
+  <div class="hub-float-grid">
+    <a href="/fix/" class="hub-card hub-pc" data-hub-tab="pc">
+      <div>
+        <div class="hub-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         </div>
-        <div><a class="gear-cta" href="/jobs/">Open Govt Jobs Hub ({len(job_guides)} Guides) &rarr;</a></div>
+        <div class="hub-kicker">/fix/ &bull; {len(fix_guides)} Guides</div>
+        <h2>PC &amp; Laptop Troubleshooting</h2>
+        <p>Step-by-step guides for BSOD, slow Windows startup, Wi-Fi drops, overheating, e-Aadhaar signatures &amp; drivers.</p>
       </div>
-      <div class="channel-banner channel-fix">
-        <div>
-          <span class="badge badge-cat">Channel 2 &bull; Home &amp; Student Computers</span>
-          <h3 style="margin-top:0.55rem;">PC, Laptop, Wi-Fi &amp; Aadhaar PDF Fixes</h3>
-          <p>Fix hanging Windows laptops, JioFiber/Airtel drops, BSOD crashes, overheating, e-Aadhaar green tick signatures, and DSC EmSigner errors without formatting.</p>
+      <span class="hub-cta">Browse PC Fixes &rarr;</span>
+    </a>
+
+    <a href="/category/form-errors/" class="hub-card hub-forms" data-hub-tab="forms">
+      <div>
+        <div class="hub-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="m9 15 2 2 4-4"/></svg>
         </div>
-        <div><a class="gear-cta" href="/fix/">Open PC Fixes Hub ({len(fix_guides)} Guides) &rarr;</a></div>
+        <div class="hub-kicker">/category/form-errors/ &bull; Instant Fixes</div>
+        <h2>Student Form Error Fixes</h2>
+        <p>Instant fixes for SSC, UPSC, Railway &amp; IBPS photo/signature resize, UPI fee pending, OTR &amp; Aadhaar e-KYC errors.</p>
+      </div>
+      <span class="hub-cta">Fix Form Errors &rarr;</span>
+    </a>
+
+    <a href="/jobs/" class="hub-card hub-jobs" data-hub-tab="jobs">
+      <div>
+        <div class="hub-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </div>
+        <div class="hub-kicker">/jobs/ &bull; {len(job_guides)} Guides</div>
+        <h2>Govt Job &amp; Sarkari Guides</h2>
+        <p>Sarkari-style fee breakdowns, age limits, OBC-NCL/EWS rules, zone choices &amp; how-to-apply step checklists.</p>
+      </div>
+      <span class="hub-cta">Explore Govt Jobs &rarr;</span>
+    </a>
+  </div>
+</section>
+
+<main>
+  <div class="container">{top_ad}</div>
+
+  <section id="directory" class="container section">
+    <div class="section-head">
+      <div>
+        <h2>Live Help Directory</h2>
+        <p id="directory-count">Showing {len(featured)} featured guides ({len(guides)} total searchable) &mdash; click Quick View or Open Full Guide</p>
+      </div>
+      <div class="tab-tray" role="tablist" aria-label="Filter help directory">
+        <button class="tab-btn active" type="button" data-dir-tab="all">All ({len(guides)})</button>
+        <button class="tab-btn" type="button" data-dir-tab="pc">PC Fixes ({len(fix_guides)})</button>
+        <button class="tab-btn" type="button" data-dir-tab="forms">Form Errors ({len(form_error_guides)})</button>
+        <button class="tab-btn" type="button" data-dir-tab="jobs">Govt Jobs ({len(job_guides)})</button>
       </div>
     </div>
 
-    <div class="bento-boards" aria-label="Quick notice and problem boards">
-      <div class="board-card">
-        <div class="board-head board-jobs"><span>&#127963;&#65039; Govt Exam Form Guides</span><span>{len(exam_board_guides)}</span></div>
-        <ul class="board-list">{render_board_items(exam_board_guides)}</ul>
-        <div class="board-foot"><a href="/jobs/">All Govt Form Guides &rarr;</a></div>
+    <div id="directory-grid" class="guide-grid">
+      {featured_cards_html}
+    </div>
+    <div id="directory-empty" class="callout callout-warn" style="display:none; text-align:center; margin-top:1rem;">
+      No matching guides found. Try searching for &ldquo;BSOD&rdquo;, &ldquo;SSC&rdquo;, &ldquo;Payment&rdquo;, or &ldquo;Railway&rdquo;, or click <button id="directory-reset" class="preview-btn" type="button">Reset Filters</button>.
+    </div>
+    <div style="text-align:center; margin-top:1.5rem;">
+      <a class="btn-primary" href="/all-guides/">Browse All {len(guides)} Complete Guides &rarr;</a>
+    </div>
+  </section>
+
+  <section id="sarkari-board" class="section section-band">
+    <div class="container">
+      <div style="text-align:center; max-width:640px; margin:0 auto 2rem;">
+        <span class="hub-kicker text-orange">madadkaro.in Quick-Scan Board</span>
+        <h2 style="margin:0.2rem 0 0; font-size:clamp(1.45rem, 2.5vw, 1.9rem);">Live Recruitment &amp; Fix Board</h2>
+        <p style="color:var(--text-muted); font-size:0.93rem; margin:0.45rem 0 0;">Click any item for an instant summary preview or open the complete step-by-step guide.</p>
       </div>
-      <div class="board-card">
-        <div class="board-head board-errors"><span>&#128228; Upload, Fee &amp; Cert Fixes</span><span>{len(err_board_guides)}</span></div>
-        <ul class="board-list">{render_board_items(err_board_guides)}</ul>
-        <div class="board-foot"><a href="/category/form-errors/">All Upload &amp; Fee Fixes &rarr;</a></div>
-      </div>
-      <div class="board-card">
-        <div class="board-head board-pc"><span>&#128187; Top PC, Wi-Fi &amp; PDF Fixes</span><span>{len(pc_board_guides)}</span></div>
-        <ul class="board-list">{render_board_items(pc_board_guides)}</ul>
-        <div class="board-foot"><a href="/fix/">All {len(fix_guides)} PC Fixes &rarr;</a></div>
+
+      <div class="bento-boards" aria-label="3-column quick-scan boards">
+        <div class="board-card">
+          <div class="board-head board-jobs"><span>Govt Exam Form Guides</span><span class="board-head-pill">Updated</span></div>
+          <ul class="board-list">{render_board_items(exam_board_guides, "NEW", "board-tag-new")}</ul>
+          <div class="board-foot"><a href="/jobs/">All Govt Form Guides &rarr;</a></div>
+        </div>
+        <div class="board-card">
+          <div class="board-head board-errors"><span>Upload, Fee &amp; Cert Fixes</span><span class="board-head-pill">Live</span></div>
+          <ul class="board-list">{render_board_items(err_board_guides, "FIX", "board-tag-hot")}</ul>
+          <div class="board-foot"><a href="/category/form-errors/">All Upload &amp; Fee Fixes &rarr;</a></div>
+        </div>
+        <div class="board-card">
+          <div class="board-head board-pc"><span>PC, Laptop &amp; Wi-Fi Fixes</span><span class="board-head-pill">Windows</span></div>
+          <ul class="board-list">{render_board_items(pc_board_guides, "TOP", "board-tag-guide")}</ul>
+          <div class="board-foot"><a href="/fix/">All {len(fix_guides)} PC Fixes &rarr;</a></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top: 1rem;">
+  <section id="utilities" class="container section">
+    <div class="section-head">
+      <div>
+        <span class="hub-kicker text-teal">Free Student Tools</span>
+        <h2>Quick Utilities</h2>
+        <p>Check official KB/pixel specs &amp; exact cut-off age in seconds before opening any exam portal</p>
+      </div>
+      <a href="/jobs/govt-form-photo-signature-thumb-resize-kb-guide/" style="font-weight:700;">Full Resize Guide &rarr;</a>
+    </div>
+
+    <div class="utilities-grid">
+      <div class="util-card">
+        <div class="util-head">
+          <div class="util-icon util-icon-orange">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <div>
+            <h3>Photo &amp; Signature Specs Checker</h3>
+            <p>Select a recruitment board for exact KB &amp; pixel dimensions</p>
+          </div>
+        </div>
+        <label for="exam-spec-select" class="util-label">Choose Recruitment Portal</label>
+        <select id="exam-spec-select" class="util-select">
+          <option value="ssc">SSC (CGL / CHSL / MTS / GD)</option>
+          <option value="upsc">UPSC (IAS / NDA / CDS)</option>
+          <option value="rrb">Railway (RRB NTPC / Group D / ALP)</option>
+          <option value="ibps">IBPS / SBI (PO &amp; Clerk)</option>
+          <option value="gds">India Post GDS (Gramin Dak Sevak)</option>
+        </select>
+        <div id="specs-output" class="specs-grid"></div>
+      </div>
+
+      <div class="util-card">
+        <div class="util-head">
+          <div class="util-icon util-icon-teal">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>
+          </div>
+          <div>
+            <h3>Age Cut-Off Calculator</h3>
+            <p>Calculate exact age as on an exam notification&apos;s cut-off date</p>
+          </div>
+        </div>
+        <div class="age-inputs-row">
+          <div>
+            <label for="dob-input" class="util-label">Date of Birth</label>
+            <input id="dob-input" class="util-input" type="date" value="2002-05-15" />
+          </div>
+          <div>
+            <label for="cutoff-input" class="util-label">Age As On (Cut-off)</label>
+            <input id="cutoff-input" class="util-input" type="date" value="2026-08-01" />
+          </div>
+        </div>
+        <div class="preset-row" aria-label="Common cut-off presets">
+          <button type="button" class="preset-chip" data-cutoff="2026-08-01">Aug 1, 2026 (SSC/UPSC)</button>
+          <button type="button" class="preset-chip" data-cutoff="2026-07-01">Jul 1, 2026 (IBPS)</button>
+          <button type="button" class="preset-chip" data-cutoff="2027-01-01">Jan 1, 2027 (RRB/New)</button>
+        </div>
+        <div class="age-result-box">
+          <div>
+            <div class="age-kicker">Calculated Exact Age</div>
+            <div id="age-result-text" class="age-value">&mdash;</div>
+          </div>
+          <button id="calc-age-btn" class="btn-primary" type="button">Calculate</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" style="padding-top: 0;">
     <div class="section-head">
       <div>
         <h2>Sarkari Job Form Quick Reference Tracker</h2>
-        <p>Instant fee, eligibility, photo specs &amp; official portal directory (verify notice before applying)</p>
+        <p>Compare fees, qualification, age criteria &amp; official portal URLs at a glance</p>
       </div>
       <a href="/jobs/" style="font-weight:700;">All {len(job_guides)} Govt Form Guides &rarr;</a>
     </div>
     {render_exam_tracker_table(job_guides)}
   </section>
 
-  <section class="section" style="padding-top: 0.75rem;">
-    <div class="section-head">
-      <div>
-        <h2>Top Govt Job Form &amp; Error Guides</h2>
-        <p>Solve upload errors, fee timeouts, and apply accurately on official portals</p>
-      </div>
-      <a href="/jobs/" style="font-weight:700;">Browse Govt Channel &rarr;</a>
-    </div>
-    <div class="guide-grid">
-      {job_cards_html}
-    </div>
-  </section>
-
-  <section class="section" style="padding-top: 0.5rem;">
-    <div class="section-head">
-      <div>
-        <h2>Most Searched PC &amp; Laptop Fixes</h2>
-        <p>Verified built-in Windows fixes that protect your personal documents &amp; photos</p>
-      </div>
-      <a href="/fix/" style="font-weight:700;">Browse All {len(fix_guides)} PC Fixes &rarr;</a>
-    </div>
-    <div class="guide-grid">
-      {fix_cards_html}
-    </div>
-  </section>
-
-  <section class="section" style="padding-top: 0.5rem;">
+  <section class="container section" style="padding-top: 0.5rem;">
     <div class="section-head">
       <div>
         <h2>Browse All Topics by Category</h2>
@@ -749,7 +892,6 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
   </section>
 </main>"""
 
-    inline_data = f"<script>{build_diag_data(guides)}</script>"
     return render_layout(
         cfg,
         title=f"{cfg['site_name']} — {cfg['tagline']}",
@@ -758,7 +900,6 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
         body_html=body_html,
         extra_head=website_ld,
         active_nav="home",
-        extra_scripts=inline_data,
     )
 
 

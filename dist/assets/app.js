@@ -1,6 +1,7 @@
 (function () {
   "use strict";
 
+  // 1. Dark / Light Theme Toggle
   var THEME_KEY = "madad_theme";
   var root = document.documentElement;
   var themeBtn = document.getElementById("theme-toggle");
@@ -8,10 +9,10 @@
   function applyTheme(theme) {
     if (theme === "dark") {
       root.setAttribute("data-theme", "dark");
-      if (themeBtn) themeBtn.textContent = "Light";
+      if (themeBtn) themeBtn.textContent = "\u2600\ufe0f Light";
     } else {
       root.removeAttribute("data-theme");
-      if (themeBtn) themeBtn.textContent = "Dark";
+      if (themeBtn) themeBtn.textContent = "\ud83c\udf19 Dark";
     }
   }
 
@@ -20,7 +21,10 @@
     savedTheme = localStorage.getItem(THEME_KEY);
   } catch (e) {}
 
-  if (savedTheme === "dark" || (!savedTheme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+  if (
+    savedTheme === "dark" ||
+    (!savedTheme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+  ) {
     applyTheme("dark");
   } else {
     applyTheme("light");
@@ -36,7 +40,7 @@
     });
   }
 
-  // Mobile Menu
+  // 2. Mobile Menu
   var menuBtn = document.getElementById("mobile-menu-btn");
   var mainNav = document.getElementById("main-nav");
   if (menuBtn && mainNav) {
@@ -52,7 +56,7 @@
     });
   }
 
-  // Copy Command Buttons
+  // 3. Copy Command Buttons
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var targetId = btn.getAttribute("data-copy");
@@ -94,6 +98,18 @@
       .replace(/"/g, "&quot;");
   }
 
+  function getIndexList() {
+    return Array.isArray(window.MADAD_INDEX) ? window.MADAD_INDEX : [];
+  }
+
+  function findByUrl(url) {
+    var list = getIndexList();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].url === url) return list[i];
+    }
+    return null;
+  }
+
   function scoreIndexItem(item, terms) {
     var title = (item.title || "").toLowerCase();
     var kw = (item.keywords || "").toLowerCase();
@@ -127,7 +143,7 @@
   }
 
   function searchIndex(query, limit) {
-    var list = Array.isArray(window.MADAD_INDEX) ? window.MADAD_INDEX : [];
+    var list = getIndexList();
     var clean = String(query || "").trim().toLowerCase();
     if (!clean) return list.slice(0, limit || 6);
 
@@ -162,7 +178,7 @@
           "<strong>" +
           escHtml(it.title) +
           "</strong>" +
-          '<small>' +
+          "<small>" +
           escHtml(it.categoryName) +
           " &bull; " +
           escHtml(it.readTime) +
@@ -176,14 +192,264 @@
       .join("");
   }
 
-  // Hero Search & Quick Tags
+  // 4. Slide-Over Quick Preview Drawer
+  var drawer = document.getElementById("detail-drawer");
+  var drawerBackdrop = document.getElementById("drawer-backdrop");
+  var drawerClose = document.getElementById("drawer-close");
+  var drawerBadge = document.getElementById("drawer-badge");
+  var drawerBody = document.getElementById("drawer-body");
+
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function openDrawer(item) {
+    if (!drawer || !drawerBody || !item) return;
+
+    if (drawerBadge) {
+      var label =
+        item.categorySlug === "form-errors"
+          ? "Form Error Fix"
+          : item.channel === "jobs"
+          ? "Govt Job Guide"
+          : "PC & Tech Fix";
+      drawerBadge.textContent = label + " \u2022 " + (item.categoryName || "");
+      drawerBadge.className =
+        "badge " +
+        (item.categorySlug === "form-errors"
+          ? "badge-forms"
+          : item.channel === "jobs"
+          ? "badge-jobs"
+          : "badge-cat");
+    }
+
+    var factsHtml = "";
+    if (item.examInfo) {
+      var rows = Object.keys(item.examInfo)
+        .map(function (k) {
+          return (
+            '<div class="drawer-fact-row"><div class="drawer-fact-k">' +
+            escHtml(k) +
+            '</div><div>' +
+            escHtml(item.examInfo[k]) +
+            "</div></div>"
+          );
+        })
+        .join("");
+      factsHtml =
+        '<h4 style="margin:1rem 0 0.4rem; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Official Facts Summary</h4>' +
+        '<div class="drawer-facts">' +
+        rows +
+        "</div>";
+    }
+
+    var stepsHtml = "";
+    if (Array.isArray(item.steps) && item.steps.length) {
+      var li = item.steps
+        .map(function (st, idx) {
+          return (
+            '<li><span class="drawer-step-num">' +
+            (idx + 1) +
+            '</span><div><strong>' +
+            escHtml(st.title) +
+            '</strong><div style="color:var(--text-muted); margin-top:0.15rem;">' +
+            escHtml(st.text) +
+            "</div></div></li>"
+          );
+        })
+        .join("");
+      stepsHtml =
+        '<h4 style="margin:1rem 0 0.4rem; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Step-by-Step Solution Highlights</h4>' +
+        '<ul class="drawer-step-list">' +
+        li +
+        "</ul>";
+    }
+
+    var quickHtml = "";
+    if (Array.isArray(item.quickFixes) && item.quickFixes.length) {
+      quickHtml =
+        '<div class="quick-box" style="margin:1rem 0;"><h2>30-Second Quick Checks</h2><ul>' +
+        item.quickFixes
+          .map(function (q) {
+            return "<li>" + escHtml(q) + "</li>";
+          })
+          .join("") +
+        "</ul></div>";
+    }
+
+    drawerBody.innerHTML =
+      "<h2>" +
+      escHtml(item.title) +
+      "</h2>" +
+      '<p style="color:var(--text-muted); margin:0 0 1rem;">' +
+      escHtml(item.summary) +
+      "</p>" +
+      factsHtml +
+      quickHtml +
+      stepsHtml +
+      '<div style="margin-top:1.25rem; display:flex; gap:0.75rem; flex-wrap:wrap;">' +
+      '<a class="btn-primary btn-orange" href="' +
+      escHtml(item.url) +
+      '">Open Full Step-by-Step Guide &rarr;</a>' +
+      "</div>";
+
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeDrawer);
+  if (drawerClose) drawerClose.addEventListener("click", closeDrawer);
+
+  document.addEventListener("click", function (e) {
+    var previewTrigger = e.target.closest ? e.target.closest("[data-preview-url]") : null;
+    if (!previewTrigger) return;
+    // Allow Ctrl+Click / Shift+Click on <a> links to open full guide natively
+    if (previewTrigger.tagName === "A" && (e.ctrlKey || e.metaKey || e.shiftKey)) return;
+    var url = previewTrigger.getAttribute("data-preview-url");
+    var found = findByUrl(url);
+    if (found) {
+      e.preventDefault();
+      openDrawer(found);
+    }
+  });
+
+  // 5. Homepage Live Help Directory & Hero Search Sync
+  var dirGrid = document.getElementById("directory-grid");
+  var dirCount = document.getElementById("directory-count");
+  var dirEmpty = document.getElementById("directory-empty");
+  var dirReset = document.getElementById("directory-reset");
+  var dirTabs = document.querySelectorAll("[data-dir-tab]");
   var searchInput = document.getElementById("site-search");
+  var clearHeroBtn = document.getElementById("clear-hero-search");
   var searchResults = document.getElementById("search-results");
   var quickTags = document.querySelectorAll(".quick-tag[data-query]");
 
+  var activeDirTab = "all";
+  var initialDirHtml = dirGrid ? dirGrid.innerHTML : "";
+  var initialDirCountText = dirCount ? dirCount.textContent : "";
+
+  function cardBadgeClass(it) {
+    if (it.categorySlug === "form-errors") return "badge-forms";
+    if (it.channel === "jobs") return "badge-jobs";
+    return "badge-cat";
+  }
+
+  function renderDirectoryCard(it) {
+    return (
+      '<article class="guide-card">' +
+      "<div>" +
+      '<div class="card-meta">' +
+      '<span class="badge ' +
+      cardBadgeClass(it) +
+      '">' +
+      escHtml(it.categoryName) +
+      "</span>" +
+      '<span class="badge badge-safe">' +
+      escHtml(it.readTime) +
+      "</span>" +
+      "</div>" +
+      '<h3><a href="' +
+      escHtml(it.url) +
+      '">' +
+      escHtml(it.title) +
+      "</a></h3>" +
+      "<p>" +
+      escHtml(it.summary) +
+      "</p>" +
+      "</div>" +
+      '<div class="card-footer">' +
+      "<span>" +
+      escHtml(it.os || "") +
+      "</span>" +
+      '<span class="card-actions-row">' +
+      '<button class="preview-btn" type="button" data-preview-url="' +
+      escHtml(it.url) +
+      '">Quick View</button>' +
+      '<a class="read-link" href="' +
+      escHtml(it.url) +
+      '">Open &rarr;</a>' +
+      "</span>" +
+      "</div>" +
+      "</article>"
+    );
+  }
+
+  function filterDirectory() {
+    if (!dirGrid) return;
+    var q = searchInput ? searchInput.value.trim() : "";
+
+    if (activeDirTab === "all" && !q) {
+      dirGrid.innerHTML = initialDirHtml;
+      if (dirCount) dirCount.textContent = initialDirCountText;
+      if (dirEmpty) dirEmpty.style.display = "none";
+      return;
+    }
+
+    var base = getIndexList();
+    if (q) {
+      base = searchIndex(q, 26);
+    }
+
+    var filtered = base.filter(function (it) {
+      if (activeDirTab === "all") return true;
+      if (activeDirTab === "pc") return it.channel === "fix";
+      if (activeDirTab === "forms") return it.categorySlug === "form-errors";
+      if (activeDirTab === "jobs") return it.channel === "jobs";
+      return true;
+    });
+
+    if (dirCount) {
+      dirCount.textContent =
+        "Showing " +
+        filtered.length +
+        (filtered.length === 1 ? " solution" : " solutions") +
+        (q ? ' for "' + q + '"' : "");
+    }
+
+    if (!filtered.length) {
+      dirGrid.innerHTML = "";
+      if (dirEmpty) dirEmpty.style.display = "block";
+      return;
+    }
+
+    if (dirEmpty) dirEmpty.style.display = "none";
+    dirGrid.innerHTML = filtered.map(renderDirectoryCard).join("");
+  }
+
+  function setDirTab(tab) {
+    activeDirTab = tab || "all";
+    dirTabs.forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-dir-tab") === activeDirTab);
+    });
+    filterDirectory();
+  }
+
+  if (dirTabs.length) {
+    dirTabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setDirTab(btn.getAttribute("data-dir-tab"));
+      });
+    });
+  }
+
+  if (dirReset) {
+    dirReset.addEventListener("click", function () {
+      if (searchInput) searchInput.value = "";
+      if (clearHeroBtn) clearHeroBtn.classList.remove("visible");
+      if (searchResults) searchResults.classList.remove("open");
+      setDirTab("all");
+    });
+  }
+
   function runHeroSearch(q) {
-    if (!searchInput || !searchResults) return;
     var trimmed = String(q || "").trim();
+    if (clearHeroBtn) clearHeroBtn.classList.toggle("visible", !!trimmed);
+    filterDirectory();
+    if (!searchResults) return;
     if (!trimmed) {
       searchResults.classList.remove("open");
       searchResults.innerHTML = "";
@@ -194,15 +460,24 @@
     searchResults.classList.add("open");
   }
 
-  if (searchInput && searchResults) {
+  if (searchInput) {
     searchInput.addEventListener("input", function () {
       runHeroSearch(searchInput.value);
     });
     searchInput.addEventListener("focus", function () {
-      if (searchInput.value.trim()) {
-        runHeroSearch(searchInput.value);
-      }
+      if (searchInput.value.trim()) runHeroSearch(searchInput.value);
     });
+  }
+
+  if (clearHeroBtn && searchInput) {
+    clearHeroBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      runHeroSearch("");
+      searchInput.focus();
+    });
+  }
+
+  if (searchResults && searchInput) {
     document.addEventListener("click", function (e) {
       if (
         !searchResults.contains(e.target) &&
@@ -219,13 +494,18 @@
       tag.addEventListener("click", function () {
         var q = tag.getAttribute("data-query") || "";
         searchInput.value = q;
-        searchInput.focus();
+        activeDirTab = "all";
+        dirTabs.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-dir-tab") === "all");
+        });
         runHeroSearch(q);
+        var dirSection = document.getElementById("directory");
+        if (dirSection) dirSection.scrollIntoView({ behavior: "smooth" });
       });
     });
   }
 
-  // Universal Spotlight Search Modal (all pages)
+  // 6. Universal Spotlight Search Modal (Ctrl+K / / / Esc)
   var modal = document.getElementById("search-modal");
   var modalOpenBtn = document.getElementById("global-search-open");
   var modalCloseBtn = document.getElementById("modal-search-close");
@@ -238,7 +518,7 @@
     var matches = searchIndex(clean, clean ? 10 : 6);
     var prefix = clean
       ? ""
-      : '<div style="padding:0.4rem 0.6rem; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;">Popular Guides Right Now</div>';
+      : '<div style="padding:0.45rem 0.65rem; font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em;">Popular Guides Right Now</div>';
     modalResults.innerHTML = prefix + renderResultMarkup(matches, clean);
   }
 
@@ -261,12 +541,8 @@
     modal.setAttribute("aria-hidden", "true");
   }
 
-  if (modalOpenBtn) {
-    modalOpenBtn.addEventListener("click", openSearchModal);
-  }
-  if (modalCloseBtn) {
-    modalCloseBtn.addEventListener("click", closeSearchModal);
-  }
+  if (modalOpenBtn) modalOpenBtn.addEventListener("click", openSearchModal);
+  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeSearchModal);
   if (modal) {
     modal.addEventListener("click", function (e) {
       if (e.target === modal) closeSearchModal();
@@ -279,25 +555,25 @@
   }
 
   document.addEventListener("keydown", function (e) {
-    if (!modal) return;
     var tag = document.activeElement ? document.activeElement.tagName : "";
     var isInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      if (modal.classList.contains("open")) {
+      if (modal && modal.classList.contains("open")) {
         closeSearchModal();
       } else {
         openSearchModal();
       }
-    } else if (e.key === "/" && !isInput && !modal.classList.contains("open")) {
+    } else if (e.key === "/" && !isInput && !(modal && modal.classList.contains("open"))) {
       e.preventDefault();
       openSearchModal();
-    } else if (e.key === "Escape" && modal.classList.contains("open")) {
-      closeSearchModal();
+    } else if (e.key === "Escape") {
+      if (drawer && drawer.classList.contains("open")) closeDrawer();
+      if (modal && modal.classList.contains("open")) closeSearchModal();
     }
   });
 
-  // Hub & All-Guides Combined Category + Keyword Filtering
+  // 7. Hub & All-Guides Combined Category + Keyword Filtering
   document.querySelectorAll(".filter-bar").forEach(function (bar) {
     var section = bar.closest(".section") || bar.parentElement;
     var grid = section ? section.querySelector(".guide-grid") : null;
@@ -313,7 +589,8 @@
       emptyNotice.className = "hub-empty-notice callout callout-warn";
       emptyNotice.style.display = "none";
       emptyNotice.style.marginTop = "1rem";
-      emptyNotice.textContent = "No matching guides in this filter. Try clearing the search box or switching to All.";
+      emptyNotice.textContent =
+        "No matching guides in this filter. Try clearing the search box or switching to All.";
       grid.parentNode.insertBefore(emptyNotice, grid.nextSibling);
     }
 
@@ -356,33 +633,105 @@
     }
   });
 
-  // 30-Second Quick Problem & Form Finder
-  var diagCard = document.querySelector(".diag-card");
-  var diagOutput = document.getElementById("diag-output");
-  if (diagCard && diagOutput) {
-    var diagHeading = diagOutput.querySelector("h3");
-    var diagSummary = diagOutput.querySelector("p");
-    var diagLink = diagOutput.querySelector(".diag-link");
+  // 8. Built-in Utilities: Photo & Signature Specs Checker + Age Cut-Off Calculator
+  var PHOTO_SPECS = {
+    ssc: {
+      photo: "Live webcam / mySSC App capture required on ssc.gov.in (plain light wall, both ears visible, no spectacles/cap).",
+      sign: "10 KB - 20 KB | approx. 4.0 cm x 2.0 cm (JPG/JPEG, horizontal black or dark-blue ink on white paper)."
+    },
+    upsc: {
+      photo: "20 KB - 300 KB | 350x350 px to 1000x1000 px JPG (check latest CSE notice for Name + Date printed on photo).",
+      sign: "20 KB - 300 KB | JPG format + single PDF (20-300 KB) of Govt Photo ID card."
+    },
+    rrb: {
+      photo: "30 KB - 70 KB | 35 mm x 45 mm (min 320x240 px, plain white background, no sunglasses).",
+      sign: "30 KB - 70 KB | 50 mm x 20 mm (running black-ink handwriting, NEVER block capital letters)."
+    },
+    ibps: {
+      photo: "20 KB - 50 KB | 200 x 230 px JPG + webcam Live Photo capture at application step.",
+      sign: "10 KB - 20 KB (140x60 px) | Left Thumb: 20-50 KB (240x240 px) | Handwritten Declaration: 50-100 KB."
+    },
+    gds: {
+      photo: "Up to 50 KB | 200 x 230 px JPG (recent clear color passport photo).",
+      sign: "Up to 20 KB | 140 x 60 px JPG (clean black-ink signature on white paper)."
+    }
+  };
 
-    diagCard.querySelectorAll(".diag-chip[data-diag]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-diag");
-        var data = window.MADAD_DIAG && window.MADAD_DIAG[key];
-        if (!data) return;
+  var examSpecSelect = document.getElementById("exam-spec-select");
+  var specsOutput = document.getElementById("specs-output");
 
-        diagCard.querySelectorAll(".diag-chip").forEach(function (b) {
-          b.classList.remove("active");
-        });
-        btn.classList.add("active");
-
-        if (diagHeading) diagHeading.textContent = data.heading;
-        if (diagSummary) diagSummary.textContent = data.quickCheck;
-        if (diagLink) diagLink.setAttribute("href", data.url);
-      });
-    });
+  function updatePhotoSpecs() {
+    if (!examSpecSelect || !specsOutput) return;
+    var spec = PHOTO_SPECS[examSpecSelect.value] || PHOTO_SPECS.ssc;
+    specsOutput.innerHTML =
+      '<div class="spec-box">' +
+      '<h4 style="color:var(--accent);">Photograph</h4>' +
+      "<p>" +
+      escHtml(spec.photo) +
+      "</p>" +
+      "</div>" +
+      '<div class="spec-box">' +
+      '<h4 style="color:var(--primary);">Signature &amp; Extras</h4>' +
+      "<p>" +
+      escHtml(spec.sign) +
+      "</p>" +
+      "</div>";
   }
 
-  // Interactive Guide Step Checklist ("Mark Done")
+  if (examSpecSelect && specsOutput) {
+    examSpecSelect.addEventListener("change", updatePhotoSpecs);
+    updatePhotoSpecs();
+  }
+
+  var dobInput = document.getElementById("dob-input");
+  var cutoffInput = document.getElementById("cutoff-input");
+  var ageResultText = document.getElementById("age-result-text");
+  var calcAgeBtn = document.getElementById("calc-age-btn");
+
+  function calculateExactAge() {
+    if (!dobInput || !cutoffInput || !ageResultText) return;
+    var dobVal = dobInput.value;
+    var cutVal = cutoffInput.value;
+    if (!dobVal || !cutVal) {
+      ageResultText.textContent = "Select both dates";
+      return;
+    }
+    var dob = new Date(dobVal + "T00:00:00");
+    var cut = new Date(cutVal + "T00:00:00");
+    if (isNaN(dob.getTime()) || isNaN(cut.getTime()) || cut < dob) {
+      ageResultText.textContent = "Cut-off must be after DOB";
+      return;
+    }
+    var years = cut.getFullYear() - dob.getFullYear();
+    var months = cut.getMonth() - dob.getMonth();
+    var days = cut.getDate() - dob.getDate();
+
+    if (days < 0) {
+      months -= 1;
+      var prevMonthDays = new Date(cut.getFullYear(), cut.getMonth(), 0).getDate();
+      days += prevMonthDays;
+    }
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+    ageResultText.textContent = years + " Years, " + months + " Months, " + days + " Days";
+  }
+
+  if (dobInput && cutoffInput && ageResultText) {
+    dobInput.addEventListener("change", calculateExactAge);
+    cutoffInput.addEventListener("change", calculateExactAge);
+    if (calcAgeBtn) calcAgeBtn.addEventListener("click", calculateExactAge);
+    document.querySelectorAll(".preset-chip[data-cutoff]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        cutoffInput.value = btn.getAttribute("data-cutoff") || "2026-08-01";
+        calculateExactAge();
+      });
+    });
+    calculateExactAge();
+  }
+
+  // 9. Interactive Guide Step Checklist ("Mark Done")
   var stepBtns = document.querySelectorAll(".step-done-btn");
   if (stepBtns.length) {
     var stepStoreKey = "madad_steps:" + window.location.pathname;
@@ -415,9 +764,7 @@
         btn.setAttribute("aria-pressed", isDone ? "true" : "false");
       }
 
-      if (doneSet[card.id]) {
-        syncCard(true);
-      }
+      if (doneSet[card.id]) syncCard(true);
 
       btn.addEventListener("click", function () {
         var next = !card.classList.contains("is-done");
@@ -428,7 +775,7 @@
     });
   }
 
-  // Reading Progress Bar & Back-to-Top Button
+  // 10. Reading Progress Bar & Back-to-Top Button
   var progressBar = document.getElementById("read-progress");
   var backTopBtn = document.getElementById("back-top");
 
