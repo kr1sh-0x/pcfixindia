@@ -114,7 +114,7 @@ def render_layout(
   <meta property="og:url" content="{esc(canonical)}" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="stylesheet" href="/assets/style.css" />
+  <link rel="stylesheet" href="/assets/style.css?v=2" />
   {ads_head}
   {extra_head}
 </head>
@@ -192,8 +192,8 @@ def render_layout(
   <button id="back-top" class="back-top-btn" type="button" aria-label="Back to top">&uarr; Top</button>
 
   {extra_scripts}
-  <script src="/assets/search-index.js" defer></script>
-  <script src="/assets/app.js" defer></script>
+  <script src="/assets/search-index.js?v=2" defer></script>
+  <script src="/assets/app.js?v=2" defer></script>
 </body>
 </html>
 """
