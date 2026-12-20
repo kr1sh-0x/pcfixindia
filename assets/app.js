@@ -440,7 +440,7 @@
       progressBar.style.width = pct.toFixed(1) + "%";
     }
     if (backTopBtn) {
-      backTopBtn.classList.toggle("show", scrollTop > 360);
+      backTopBtn.classList.toggle("visible", scrollTop > 360);
     }
   }
 

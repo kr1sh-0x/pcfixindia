@@ -572,9 +572,9 @@ def render_home_page(cfg: dict, guides: list, cat_map: dict) -> str:
     job_cards_html = "\n".join(render_guide_card(g, cat_map) for g in job_guides[:6])
     fix_cards_html = "\n".join(render_guide_card(g, cat_map) for g in fix_guides[:6])
 
-    exam_board_guides = [g for g in job_guides if g["category"] in ("govt-exams", "sarkari-documents")][:6]
-    err_board_guides = [g for g in guides if g["category"] in ("form-errors", "csc-portals")][:6]
-    pc_board_guides = [g for g in fix_guides if g["category"] != "csc-portals"][:6]
+    exam_board_guides = [g for g in job_guides if g["category"] in ("ssc-railway", "banking-upsc")][:6]
+    err_board_guides = [g for g in guides if g["category"] in ("form-errors", "certificates-rules", "digital-portals")][:6]
+    pc_board_guides = [g for g in fix_guides if g["category"] != "digital-portals"][:6]
 
     def render_board_items(items: list) -> str:
         return "\n".join(
