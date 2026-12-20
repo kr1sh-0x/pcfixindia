@@ -118,11 +118,11 @@ def render_layout(
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(description)}" />
   <meta property="og:url" content="{esc(canonical)}" />
-  <meta property="og:image" content="{esc(site_url)}/assets/logo-og.png" />
+  <meta property="og:image" content="{esc(site_url)}/assets/logo-og.jpg" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
   <link rel="icon" type="image/png" href="/assets/logo-mark.png?v=3" />
-  <link rel="apple-touch-icon" href="/assets/logo-og.png" />
+  <link rel="apple-touch-icon" href="/assets/logo-og.jpg" />
   <link rel="stylesheet" href="/assets/style.css?v=3" />
   {ads_head}
   {extra_head}
